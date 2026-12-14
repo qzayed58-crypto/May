@@ -63070,8 +63070,8 @@ window.WORDS = [
         "هل يمكنك الاحتفاظ بحقيبتي قليلاً؟"
       ],
       [
-        "Aku titip beli kopi satu, ya.",
-        "أرجو أن تشتري لي كوب قهوة معك."
+        "Aku mau titip beli satu kopi, ya.",
+        "أريد أن أطلب منك شراء كوب قهوة لي، اتفقنا؟"
       ],
       [
         "Dia menitipkan kunci rumah kepada tetangganya.",
@@ -64018,8 +64018,8 @@ window.WORDS = [
     "usage": "تُستخدم للتأكد من صحة شيء أو اكتماله قبل التصرف.",
     "examples": [
       [
-        "Pastikan pintunya sudah tertutup.",
-        "تأكد من أن الباب مغلق."
+        "Saya memastikan pintu sudah terkunci sebelum tidur.",
+        "أتأكد من أن الباب قد أُقفل قبل النوم."
       ],
       [
         "Saya ingin memastikan alamatnya benar.",
@@ -64804,7 +64804,7 @@ window.WORDS = [
         "سأذهب لأخذ الحقيبة أولاً."
       ],
       [
-        "Tolong ambilkan air untuk ibu.",
+        "Tolong ngambilkan air untuk ibu.",
         "من فضلك أحضر ماءً لأمي."
       ],
       [
