@@ -46478,40 +46478,6 @@ window.WORDS = [
     ]
   },
   {
-    "word": "pihak",
-    "meaning": "طرف؛ جهة",
-    "category": "أفكار مجردة",
-    "usage": "تُستخدم لأطراف النزاع أو الاتفاق، وpihak berwenang تعني الجهة المختصة.",
-    "examples": [
-      [
-        "Kedua pihak sepakat untuk berdamai akhirnya.",
-        "اتفق الطرفان أخيراً على التصالح."
-      ],
-      [
-        "Pihak lain belum memberikan tanggapan resmi.",
-        "لم يقدم الطرف الآخر رداً رسمياً بعد."
-      ],
-      [
-        "Pihak berwenang sedang menyelidiki kasus tersebut.",
-        "تحقق الجهة المختصة في تلك القضية."
-      ]
-    ],
-    "related": [
-      [
-        "sisi",
-        "جانب"
-      ],
-      [
-        "kelompok",
-        "جماعة"
-      ],
-      [
-        "berwenang",
-        "مختص؛ ذو سلطة"
-      ]
-    ]
-  },
-  {
     "word": "kantuk",
     "meaning": "نعاس",
     "category": "حالات ومشاعر",
@@ -46546,142 +46512,6 @@ window.WORDS = [
     ]
   },
   {
-    "word": "situasi",
-    "meaning": "وضع / موقف وظروف محيطة",
-    "category": "أفكار مجردة",
-    "usage": "للوضع العام المحيط بحدث ما، كما في situasi sulit أي وضع صعب.",
-    "examples": [
-      [
-        "Situasi lalu lintas sangat padat menjelang libur panjang.",
-        "وضع حركة المرور مزدحم جداً قبيل العطلة الطويلة."
-      ],
-      [
-        "Dalam situasi sulit ini, kita harus tetap tenang.",
-        "في هذا الوضع الصعب علينا أن نبقى هادئين."
-      ],
-      [
-        "Situasi saat ini belum memungkinkan kita untuk berangkat.",
-        "الوضع الحالي لا يسمح لنا بعد بالانطلاق."
-      ]
-    ],
-    "related": [
-      [
-        "keadaan",
-        "حال / وضع"
-      ],
-      [
-        "kondisi",
-        "حالة / ظروف"
-      ],
-      [
-        "suasana",
-        "أجواء"
-      ]
-    ]
-  },
-  {
-    "word": "delima",
-    "meaning": "رمان",
-    "category": "الطعام والشراب",
-    "usage": "من أشهر الفواكه، وتُذكر بذورها الحمراء عند الحديث عن العصير والفواكه الصحية.",
-    "examples": [
-      [
-        "Saya membeli delima merah di pasar pagi.",
-        "اشتريت رماناً أحمر من السوق صباحاً."
-      ],
-      [
-        "Jus delima segar diminum setelah makan siang.",
-        "يُشرب عصير الرمان الطازج بعد الغداء."
-      ],
-      [
-        "Biji delima manis cocok untuk salad buah.",
-        "بذور الرمان الحلوة مناسبة لسلطة الفواكه."
-      ]
-    ],
-    "related": [
-      [
-        "apel",
-        "تفاح"
-      ],
-      [
-        "pisang",
-        "موز"
-      ],
-      [
-        "buah",
-        "فاكهة"
-      ]
-    ]
-  },
-  {
-    "word": "kondisi",
-    "meaning": "حالة / ظروف",
-    "category": "أفكار مجردة",
-    "usage": "لحالة جسم أو شيء أو ظرف عام، كما في dalam kondisi baik.",
-    "examples": [
-      [
-        "Kondisi tubuhnya membaik setelah beristirahat cukup lama.",
-        "تحسنت حالة جسمه بعد راحة طويلة كافية."
-      ],
-      [
-        "Jalan ini dalam kondisi baik.",
-        "هذا الطريق في حالة جيدة."
-      ],
-      [
-        "Kami menyesuaikan rencana dengan kondisi cuaca hari ini.",
-        "نكيّف الخطة مع حالة طقس اليوم."
-      ]
-    ],
-    "related": [
-      [
-        "keadaan",
-        "حال"
-      ],
-      [
-        "situasi",
-        "وضع"
-      ],
-      [
-        "berkondisi",
-        "في حالة"
-      ]
-    ]
-  },
-  {
-    "word": "nyawa",
-    "meaning": "روح؛ حياة",
-    "category": "أفكار مجردة",
-    "usage": "حياة الإنسان وروحه، وترد في عبارات مثل menyelamatkan nyawa أي إنقاذ حياة.",
-    "examples": [
-      [
-        "Petugas itu berusaha menyelamatkan nyawa korban kecelakaan.",
-        "حاول ذلك الموظف إنقاذ حياة ضحية الحادث."
-      ],
-      [
-        "Nyawa manusia jauh lebih berharga daripada harta benda.",
-        "حياة الإنسان أثمن بكثير من الممتلكات."
-      ],
-      [
-        "Dia mempertaruhkan nyawa demi menyelamatkan anak kecil itu.",
-        "خاطر بحياته من أجل إنقاذ ذلك الطفل الصغير."
-      ]
-    ],
-    "related": [
-      [
-        "jiwa",
-        "روح / نفس"
-      ],
-      [
-        "hidup",
-        "حياة / يعيش"
-      ],
-      [
-        "bernyawa",
-        "ذو روح / حي"
-      ]
-    ]
-  },
-  {
     "word": "urusan",
     "meaning": "شأن / أمر يحتاج معالجة",
     "category": "أفكار مجردة",
@@ -46712,40 +46542,6 @@ window.WORDS = [
       [
         "berurusan",
         "يتعامل / له شأن"
-      ]
-    ]
-  },
-  {
-    "word": "peristiwa",
-    "meaning": "حدث / واقعة",
-    "category": "أفكار مجردة",
-    "usage": "حدث مهم أو لافت، كما في peristiwa penting أي حدث مهم.",
-    "examples": [
-      [
-        "Peristiwa kemarin masih membekas dalam ingatan kami semua.",
-        "ما زال حدث أمس راسخاً في ذاكرتنا جميعاً."
-      ],
-      [
-        "Peristiwa penting itu terjadi tepat pada tahun lalu.",
-        "وقع ذلك الحدث المهم في العام الماضي تماماً."
-      ],
-      [
-        "Tidak ada korban dalam peristiwa kebakaran semalam itu.",
-        "لم تقع ضحايا في حادثة الحريق الليلة الماضية."
-      ]
-    ],
-    "related": [
-      [
-        "kejadian",
-        "حادثة / واقعة"
-      ],
-      [
-        "peristiwa bersejarah",
-        "حدث تاريخي"
-      ],
-      [
-        "acara",
-        "مناسبة / فعالية"
       ]
     ]
   },
@@ -46818,40 +46614,6 @@ window.WORDS = [
     ]
   },
   {
-    "word": "fakta",
-    "meaning": "حقيقة واقعة مثبتة",
-    "category": "أفكار مجردة",
-    "usage": "معلومة ثابتة بالدليل، كما في berdasarkan fakta أي بناءً على الحقائق.",
-    "examples": [
-      [
-        "Berdasarkan fakta, rencana ini memang paling masuk akal.",
-        "بناءً على الحقائق، هذه الخطة هي الأكثر منطقية فعلاً."
-      ],
-      [
-        "Fakta penting itu mengubah pandangan kami tentang masalahnya.",
-        "غيّرت تلك الحقيقة المهمة نظرتنا إلى المشكلة."
-      ],
-      [
-        "Jangan berdebat tanpa fakta yang jelas.",
-        "لا تجادل بلا حقائق واضحة."
-      ]
-    ],
-    "related": [
-      [
-        "kenyataan",
-        "واقع"
-      ],
-      [
-        "bukti",
-        "دليل"
-      ],
-      [
-        "data",
-        "بيانات"
-      ]
-    ]
-  },
-  {
     "word": "percakapan",
     "meaning": "محادثة",
     "category": "أفكار مجردة",
@@ -46882,142 +46644,6 @@ window.WORDS = [
       [
         "dialog",
         "حوار"
-      ]
-    ]
-  },
-  {
-    "word": "konflik",
-    "meaning": "نزاع / صراع",
-    "category": "أفكار مجردة",
-    "usage": "تصادم مصالح أو آراء، كما في konflik keluarga وحلّه بـ menyelesaikan konflik.",
-    "examples": [
-      [
-        "Konflik keluarga itu akhirnya diselesaikan dengan musyawarah bersama.",
-        "حُلّ ذلك النزاع العائلي أخيراً بالتشاور معاً."
-      ],
-      [
-        "Jangan biarkan konflik kecil merusak persahabatan kalian.",
-        "لا تدع نزاعاً صغيراً يفسد صداقتكم."
-      ],
-      [
-        "Konflik pendapat wajar terjadi dalam sebuah tim kerja.",
-        "نزاع الآراء طبيعي الحدوث في فريق عمل."
-      ]
-    ],
-    "related": [
-      [
-        "pertentangan",
-        "تعارض / نزاع"
-      ],
-      [
-        "perselisihan",
-        "خلاف"
-      ],
-      [
-        "damai",
-        "سلام / سلمي"
-      ]
-    ]
-  },
-  {
-    "word": "kompromi",
-    "meaning": "حل وسط / تسوية",
-    "category": "أفكار مجردة",
-    "usage": "اتفاق يتنازل فيه كل طرف قليلاً، كما في mencapai kompromi.",
-    "examples": [
-      [
-        "Kedua pihak mencapai kompromi setelah berunding cukup lama.",
-        "توصل الطرفان إلى حل وسط بعد تفاوض طويل كافٍ."
-      ],
-      [
-        "Jalan kompromi lebih baik daripada terus bertengkar hebat.",
-        "طريق التسوية أفضل من استمرار الشجار الشديد."
-      ],
-      [
-        "Dalam pernikahan, kompromi sering kali sangat diperlukan sekali.",
-        "في الزواج كثيراً ما يكون الحل الوسط ضرورياً جداً."
-      ]
-    ],
-    "related": [
-      [
-        "berkompromi",
-        "يصل إلى تسوية"
-      ],
-      [
-        "kesepakatan",
-        "اتفاق"
-      ],
-      [
-        "jalan tengah",
-        "حل وسط"
-      ]
-    ]
-  },
-  {
-    "word": "perbandingan",
-    "meaning": "مقارنة",
-    "category": "أفكار مجردة",
-    "usage": "موازنة بين شيئين، كما في perbandingan harga وsebagai perbandingan.",
-    "examples": [
-      [
-        "Perbandingan harga kedua toko itu cukup jauh berbeda.",
-        "مقارنة أسعار ذينك المتجرين مختلفة كثيراً."
-      ],
-      [
-        "Sebagai perbandingan, gaji tahun lalu jauh lebih kecil.",
-        "للمقارنة، كان راتب العام الماضي أصغر بكثير."
-      ],
-      [
-        "Perbandingan antara keduanya tidaklah adil sama sekali.",
-        "المقارنة بينهما ليست عادلة إطلاقاً."
-      ]
-    ],
-    "related": [
-      [
-        "membandingkan",
-        "يقارن"
-      ],
-      [
-        "dibandingkan dengan",
-        "مقارنةً بـ"
-      ],
-      [
-        "banding",
-        "نظير / مقارنة"
-      ]
-    ]
-  },
-  {
-    "word": "jabatan",
-    "meaning": "منصب / وظيفة رسمية",
-    "category": "أفكار مجردة",
-    "usage": "موقع رسمي في مؤسسة، كما في jabatan baru وmemegang jabatan.",
-    "examples": [
-      [
-        "Dia mendapat jabatan baru sebagai kepala bagian keuangan.",
-        "حصل على منصب جديد رئيساً لقسم المالية."
-      ],
-      [
-        "Memegang jabatan adalah amanah yang harus dijaga baik-baik.",
-        "تولي المنصب أمانة يجب الحفاظ عليها جيداً."
-      ],
-      [
-        "Jabatan tinggi tidak membuatnya sombong kepada bawahannya.",
-        "المنصب الرفيع لا يجعله متكبراً على مرؤوسيه."
-      ]
-    ],
-    "related": [
-      [
-        "pejabat",
-        "مسؤول / صاحب منصب"
-      ],
-      [
-        "posisi",
-        "موضع / منصب"
-      ],
-      [
-        "jabatan kosong",
-        "منصب شاغر"
       ]
     ]
   },
@@ -47090,142 +46716,6 @@ window.WORDS = [
     ]
   },
   {
-    "word": "kuasa",
-    "meaning": "سلطة / قدرة وسيطرة",
-    "category": "أفكار مجردة",
-    "usage": "يدل على السلطة أو القدرة على التحكم، وتعبير «di luar kuasa saya» يعني خارج قدرتي.",
-    "examples": [
-      [
-        "Keputusan itu berada di luar kuasa saya.",
-        "ذلك القرار خارج عن قدرتي."
-      ],
-      [
-        "Raja dahulu memiliki kuasa penuh atas negeri itu.",
-        "كان الملك قديمًا يملك سلطة كاملة على تلك البلاد."
-      ],
-      [
-        "Jangan menyalahgunakan kuasa untuk kepentingan pribadi saja.",
-        "لا تُسئ استعمال السلطة لمصلحة شخصية فحسب."
-      ]
-    ],
-    "related": [
-      [
-        "kekuasaan",
-        "سلطة"
-      ],
-      [
-        "berkuasa",
-        "ذو سلطة / يحكم"
-      ],
-      [
-        "wewenang",
-        "صلاحية"
-      ]
-    ]
-  },
-  {
-    "word": "komunitas",
-    "meaning": "جماعة مشتركة الاهتمام أو المكان",
-    "category": "أفكار مجردة",
-    "usage": "تدل على جماعة يجمعها مكان أو اهتمام مشترك، مثل مجتمع محلي أو مجتمع محبي القراءة.",
-    "examples": [
-      [
-        "Komunitas lokal kami membersihkan taman setiap minggu.",
-        "ينظف مجتمعنا المحلي الحديقة كل أسبوع."
-      ],
-      [
-        "Dia aktif dalam komunitas pecinta buku kota ini.",
-        "هو نشط في جماعة محبي الكتب في هذه المدينة."
-      ],
-      [
-        "Anggota komunitas saling membantu saat ada musibah.",
-        "يساعد أعضاء الجماعة بعضهم بعضًا عند وقوع مصيبة."
-      ]
-    ],
-    "related": [
-      [
-        "masyarakat",
-        "مجتمع"
-      ],
-      [
-        "anggota",
-        "عضو"
-      ],
-      [
-        "kelompok",
-        "مجموعة"
-      ]
-    ]
-  },
-  {
-    "word": "golongan",
-    "meaning": "فئة / مجموعة مصنفة",
-    "category": "أفكار مجردة",
-    "usage": "تُستخدم لتصنيف الناس أو الأشياء، وأشهر تركيب «golongan darah» أي فصيلة الدم.",
-    "examples": [
-      [
-        "Apa golongan darah kamu, A atau O?",
-        "ما فصيلة دمك، أ أم أو؟"
-      ],
-      [
-        "Buku ini cocok untuk semua golongan usia.",
-        "هذا الكتاب مناسب لجميع الفئات العمرية."
-      ],
-      [
-        "Setiap golongan masyarakat berhak mendapat pendidikan layak.",
-        "لكل فئة من المجتمع الحق في تعليم لائق."
-      ]
-    ],
-    "related": [
-      [
-        "kelompok",
-        "مجموعة"
-      ],
-      [
-        "kategori",
-        "فئة تصنيفية"
-      ],
-      [
-        "jenis",
-        "نوع"
-      ]
-    ]
-  },
-  {
-    "word": "kalangan",
-    "meaning": "أوساط / فئة اجتماعية",
-    "category": "أفكار مجردة",
-    "usage": "تدل على أوساط اجتماعية معينة، مثل أوساط الشباب أو بين الأصدقاء.",
-    "examples": [
-      [
-        "Olahraga ini populer di kalangan anak muda.",
-        "هذه الرياضة مشهورة في أوساط الشباب."
-      ],
-      [
-        "Berita itu ramai dibicarakan di kalangan warga.",
-        "يُتداول ذلك الخبر كثيرًا في أوساط السكان."
-      ],
-      [
-        "Dia dikenal baik di kalangan teman-teman kantornya.",
-        "هو معروف بالخير في أوساط زملائه في المكتب."
-      ]
-    ],
-    "related": [
-      [
-        "lingkungan",
-        "بيئة / وسط"
-      ],
-      [
-        "masyarakat",
-        "مجتمع"
-      ],
-      [
-        "golongan",
-        "فئة"
-      ]
-    ]
-  },
-  {
     "word": "generasi",
     "meaning": "جيل",
     "category": "أفكار مجردة",
@@ -47294,40 +46784,6 @@ window.WORDS = [
     ]
   },
   {
-    "word": "abad",
-    "meaning": "قرن / مئة عام",
-    "category": "أفكار مجردة",
-    "usage": "وحدة زمنية تعني مئة سنة، و«berabad-abad» تعني قرونًا طويلة.",
-    "examples": [
-      [
-        "Bangunan tua itu berusia lebih dari satu abad.",
-        "عمر ذلك البناء القديم أكثر من قرن."
-      ],
-      [
-        "Tradisi ini dijaga selama berabad-abad oleh warga.",
-        "حافظ السكان على هذا التقليد قرونًا طويلة."
-      ],
-      [
-        "Pada abad ini teknologi berkembang sangat pesat.",
-        "في هذا القرن تتطور التقنية بسرعة كبيرة."
-      ]
-    ],
-    "related": [
-      [
-        "zaman",
-        "عصر"
-      ],
-      [
-        "masa",
-        "فترة"
-      ],
-      [
-        "tahun",
-        "سنة"
-      ]
-    ]
-  },
-  {
     "word": "usia",
     "meaning": "عمر / سن",
     "category": "أفكار مجردة",
@@ -47391,74 +46847,6 @@ window.WORDS = [
       ],
       [
         "raga",
-        "جسد"
-      ]
-    ]
-  },
-  {
-    "word": "batin",
-    "meaning": "باطن / داخل النفس",
-    "category": "أفكار مجردة",
-    "usage": "يدل على ما في داخل النفس من مشاعر خفية، مثل «suara batin» صوت الضمير.",
-    "examples": [
-      [
-        "Dengarkan suara batinmu sebelum mengambil keputusan besar.",
-        "استمع إلى صوت ضميرك قبل اتخاذ قرار كبير."
-      ],
-      [
-        "Luka batinnya belum sembuh sejak peristiwa itu.",
-        "لم يشفَ جرحه الباطني منذ ذلك الحدث."
-      ],
-      [
-        "Dia merasakan ketenangan batin setelah berdoa lama.",
-        "شعر بسكينة باطنية بعد دعاء طويل."
-      ]
-    ],
-    "related": [
-      [
-        "jiwa",
-        "نفس"
-      ],
-      [
-        "hati",
-        "قلب"
-      ],
-      [
-        "lahir",
-        "ظاهر / خارجي"
-      ]
-    ]
-  },
-  {
-    "word": "roh",
-    "meaning": "روح",
-    "category": "أفكار مجردة",
-    "usage": "تدل على روح الإنسان، وتأتي في تراكيب مثل «alam roh» عالم الأرواح.",
-    "examples": [
-      [
-        "Roh manusia kembali kepada Tuhan setelah mati.",
-        "تعود روح الإنسان إلى الله بعد الموت."
-      ],
-      [
-        "Dia percaya roh leluhur menjaga keluarga mereka.",
-        "يؤمن بأن أرواح الأسلاف تحفظ أسرتهم."
-      ],
-      [
-        "Tubuh tanpa roh tidak lagi bernyawa sama sekali.",
-        "الجسد بلا روح لا حياة فيه إطلاقًا."
-      ]
-    ],
-    "related": [
-      [
-        "jiwa",
-        "نفس"
-      ],
-      [
-        "nyawa",
-        "حياة / روح"
-      ],
-      [
-        "jasad",
         "جسد"
       ]
     ]
@@ -47906,74 +47294,6 @@ window.WORDS = [
     ]
   },
   {
-    "word": "gairah",
-    "meaning": "حماس وشغف / رغبة قوية",
-    "category": "أفكار مجردة",
-    "usage": "تدل على حماس شديد لعمل ما، مثل «gairah belajar» شغف التعلم.",
-    "examples": [
-      [
-        "Gairah belajarnya tinggi meski usianya sudah lanjut.",
-        "شغفه بالتعلم عالٍ رغم تقدم سنه."
-      ],
-      [
-        "Musik itu membangkitkan gairah hidup para pendengarnya.",
-        "تثير تلك الموسيقى حماس الحياة لدى سامعيها."
-      ],
-      [
-        "Dia bekerja dengan gairah penuh setiap pagi hari.",
-        "يعمل بحماس كامل كل صباح."
-      ]
-    ],
-    "related": [
-      [
-        "semangat",
-        "حماس"
-      ],
-      [
-        "hasrat",
-        "رغبة شديدة"
-      ],
-      [
-        "lesu",
-        "فاتر الهمة"
-      ]
-    ]
-  },
-  {
-    "word": "hasrat",
-    "meaning": "رغبة شديدة / توق",
-    "category": "أفكار مجردة",
-    "usage": "تدل على رغبة قوية في تحقيق شيء، مثل «hasrat untuk sukses».",
-    "examples": [
-      [
-        "Hasrat untuk sukses mendorongnya belajar setiap malam.",
-        "تدفعه الرغبة الشديدة في النجاح إلى الدراسة كل ليلة."
-      ],
-      [
-        "Dia menahan hasrat membeli barang yang tidak perlu.",
-        "يكبح رغبته في شراء أشياء لا يحتاجها."
-      ],
-      [
-        "Hasrat besar tanpa usaha tidak akan menghasilkan apa-apa.",
-        "الرغبة الكبيرة من دون جهد لن تثمر شيئًا."
-      ]
-    ],
-    "related": [
-      [
-        "keinginan",
-        "رغبة"
-      ],
-      [
-        "gairah",
-        "شغف"
-      ],
-      [
-        "cita-cita",
-        "طموح"
-      ]
-    ]
-  },
-  {
     "word": "gengsi",
     "meaning": "اعتبار اجتماعي يخشى فقدانه / مكانة",
     "category": "أفكار مجردة",
@@ -48004,74 +47324,6 @@ window.WORDS = [
       [
         "malu",
         "خجل"
-      ]
-    ]
-  },
-  {
-    "word": "reputasi",
-    "meaning": "سمعة",
-    "category": "أفكار مجردة",
-    "usage": "تدل على صورة الشخص أو المؤسسة في أعين الناس، حسنة كانت أو سيئة.",
-    "examples": [
-      [
-        "Reputasi baik dibangun bertahun-tahun dengan kejujuran tulus.",
-        "تُبنى السمعة الحسنة سنوات بالصدق الخالص."
-      ],
-      [
-        "Berita palsu dapat merusak reputasi orang yang tidak bersalah.",
-        "قد يدمر الخبر الكاذب سمعة إنسان بريء."
-      ],
-      [
-        "Reputasi restoran itu terjaga karena masakannya selalu lezat.",
-        "سمعة ذلك المطعم محفوظة لأن أطباقه لذيذة دائمًا."
-      ]
-    ],
-    "related": [
-      [
-        "nama baik",
-        "سمعة حسنة"
-      ],
-      [
-        "citra",
-        "صورة ذهنية"
-      ],
-      [
-        "terkenal",
-        "مشهور"
-      ]
-    ]
-  },
-  {
-    "word": "prasangka",
-    "meaning": "حكم مسبق / ظنّ متحيّز",
-    "category": "أفكار مجردة",
-    "usage": "يُستخدم في prasangka buruk أي الظن السيئ، وtanpa prasangka أي دون أحكام مسبقة.",
-    "examples": [
-      [
-        "Jangan menilai orang dengan prasangka buruk.",
-        "لا تحكم على الناس بظنّ سيئ مسبق."
-      ],
-      [
-        "Kita harus mendengarkan tanpa prasangka apa pun.",
-        "علينا أن نستمع دون أي حكم مسبق."
-      ],
-      [
-        "Prasangka itu membuat hubungan mereka semakin renggang.",
-        "جعل ذلك الحكم المسبق علاقتهما أكثر تباعداً."
-      ]
-    ],
-    "related": [
-      [
-        "buruk sangka",
-        "سوء الظن"
-      ],
-      [
-        "stereotip",
-        "صورة نمطية"
-      ],
-      [
-        "berprasangka",
-        "يظنّ مسبقاً"
       ]
     ]
   },
@@ -48174,40 +47426,6 @@ window.WORDS = [
       [
         "mengidentifikasi",
         "يحدّد الهوية"
-      ]
-    ]
-  },
-  {
-    "word": "suku",
-    "meaning": "قبيلة / جماعة عرقية",
-    "category": "أفكار مجردة",
-    "usage": "جماعة عرقية كقبائل إندونيسيا، ويُقال suku bangsa وberbagai suku أي قبائل متنوعة.",
-    "examples": [
-      [
-        "Indonesia memiliki berbagai suku dan bahasa daerah.",
-        "لدى إندونيسيا قبائل متنوعة ولغات محلية."
-      ],
-      [
-        "Suku itu menjaga adat leluhurnya hingga kini.",
-        "تحافظ تلك القبيلة على عادات أسلافها حتى الآن."
-      ],
-      [
-        "Setiap suku bangsa punya pakaian adat sendiri.",
-        "لكل جماعة عرقية لباس تقليدي خاص بها."
-      ]
-    ],
-    "related": [
-      [
-        "etnis",
-        "عرقي"
-      ],
-      [
-        "bangsa",
-        "أمة / شعب"
-      ],
-      [
-        "suku bangsa",
-        "جماعة عرقية"
       ]
     ]
   },
@@ -49364,36 +48582,6 @@ window.WORDS = [
     ]
   },
   {
-    "word": "pemadam kebakaran",
-    "meaning": "رجل إطفاء؛ فرقة إطفاء",
-    "category": "الناس والعائلة والمهن",
-    "usage": "قد تعني رجل الإطفاء أو جهاز الإطفاء كله بحسب السياق.",
-    "examples": [
-      [
-        "Pemadam kebakaran tiba dengan sangat cepat.",
-        "وصل رجال الإطفاء بسرعة كبيرة."
-      ],
-      [
-        "Air disemprotkan pemadam kebakaran ke atap rumah.",
-        "يرشّ رجال الإطفاء الماء على سقف المنزل."
-      ],
-      [
-        "Warga menelepon pemadam kebakaran saat api membesar.",
-        "اتصل السكان برجال الإطفاء عندما كبرت النار."
-      ]
-    ],
-    "related": [
-      [
-        "kebakaran",
-        "حريق"
-      ],
-      [
-        "api",
-        "نار"
-      ]
-    ]
-  },
-  {
     "word": "tentara",
     "meaning": "جندي؛ جيش",
     "category": "الناس والعائلة والمهن",
@@ -50100,40 +49288,6 @@ window.WORDS = [
       [
         "dokter",
         "طبيب"
-      ]
-    ]
-  },
-  {
-    "word": "mitra",
-    "meaning": "شريك",
-    "category": "الناس والمهن",
-    "usage": "يُستخدم للشريك في العمل أو التعاون، ويُقال mitra bisnis لشريك الأعمال.",
-    "examples": [
-      [
-        "Perusahaan kami mencari mitra bisnis di luar negeri.",
-        "تبحث شركتنا عن شريك أعمال في الخارج."
-      ],
-      [
-        "Mitra kerja itu membantu memperluas jaringan penjualan.",
-        "يساعد شريك العمل ذاك على توسيع شبكة المبيعات."
-      ],
-      [
-        "Kami memperlakukan pemasok sebagai mitra jangka panjang.",
-        "نتعامل مع المورّد بوصفه شريكاً طويل الأمد."
-      ]
-    ],
-    "related": [
-      [
-        "bisnis",
-        "عمل تجاري"
-      ],
-      [
-        "kerja sama",
-        "تعاون"
-      ],
-      [
-        "perusahaan",
-        "شركة"
       ]
     ]
   },
@@ -65024,6 +64178,856 @@ window.WORDS = [
       [
         "benar",
         "صحيح"
+      ]
+    ]
+  },
+  {
+    "word": "dong",
+    "meaning": "أداة للتوكيد أو الحثّ بلطف",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تأتي غالباً بعد الطلب أو الاقتراح لتجعله أكثر إلحاحاً أو ودّية في الحديث غير الرسمي.",
+    "examples": [
+      [
+        "Tolong tutup pintunya, dong.",
+        "أغلق الباب من فضلك."
+      ],
+      [
+        "Ayo, ikut kami, dong!",
+        "هيا، انضم إلينا!"
+      ],
+      [
+        "Kasih tahu aku, dong.",
+        "أخبرني من فضلك."
+      ]
+    ],
+    "related": [
+      [
+        "tolong",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "ayo",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "ya",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "sih",
+    "meaning": "أداة للتوكيد أو إبراز المقارنة أو الاستغراب",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تأتي في الكلام غير الرسمي لتأكيد كلمة أو إظهار موقف المتحدث، ويتحدد معناها بالسياق.",
+    "examples": [
+      [
+        "Aku sih setuju dengan usulmu.",
+        "أما أنا فأوافق على اقتراحك."
+      ],
+      [
+        "Kamu sih selalu datang terlambat.",
+        "أنت دائماً تأتي متأخراً!"
+      ],
+      [
+        "Enak sih, tapi agak mahal.",
+        "هو لذيذ، لكنه غالٍ بعض الشيء."
+      ]
+    ],
+    "related": [
+      [
+        "memang",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "tetapi",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "kok",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "deh",
+    "meaning": "أداة لتلطيف الاقتراح أو إنهاء الكلام",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تأتي غالباً في نهاية الجملة غير الرسمية للتعبير عن قرار أو اقتراح بنبرة لطيفة.",
+    "examples": [
+      [
+        "Kita pulang dulu deh.",
+        "لنعد إلى البيت الآن إذن."
+      ],
+      [
+        "Coba tanya dia deh.",
+        "جرّب أن تسأله."
+      ],
+      [
+        "Aku ambil yang ini deh.",
+        "سآخذ هذا إذن."
+      ]
+    ],
+    "related": [
+      [
+        "saja",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "ya",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "dong",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "kok",
+    "meaning": "أداة للاستغراب أو الاعتراض أو التأكيد",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تُستخدم في الكلام اليومي للتعبير عن الدهشة أو الاعتراض، وقد تأتي بمعنى «كيف ذلك؟».",
+    "examples": [
+      [
+        "Kok kamu belum makan?",
+        "كيف لم تأكل بعد؟"
+      ],
+      [
+        "Kok mahal sekali?",
+        "لماذا هو غالٍ جداً؟"
+      ],
+      [
+        "Aku kok tidak melihatnya tadi.",
+        "الغريب أنني لم أره قبل قليل."
+      ]
+    ],
+    "related": [
+      [
+        "kenapa",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "mengapa",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "sih",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "kan",
+    "meaning": "أداة لطلب التأكيد أو التذكير بشيء مشترك",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تأتي غالباً في نهاية الجملة بمعنى «أليس كذلك؟» أو للتذكير بأمر يعرفه الطرفان.",
+    "examples": [
+      [
+        "Kamu sudah makan, kan?",
+        "لقد أكلت، أليس كذلك؟"
+      ],
+      [
+        "Kita bertemu besok, kan?",
+        "سنلتقي غداً، أليس كذلك؟"
+      ],
+      [
+        "Aku sudah bilang, kan?",
+        "لقد أخبرتك، أليس كذلك؟"
+      ]
+    ],
+    "related": [
+      [
+        "bukankah",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "ya",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "benar",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "nih",
+    "meaning": "أداة دارجة للتأكيد على شيء حاضر أو لفت الانتباه إليه",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تُستخدم في الحديث غير الرسمي للإشارة إلى شيء قريب أو لتأكيد أن الأمر يحدث الآن.",
+    "examples": [
+      [
+        "Ini nih, kunci yang kamu cari.",
+        "ها هو المفتاح الذي تبحث عنه."
+      ],
+      [
+        "Aku lagi sibuk nih.",
+        "أنا مشغول الآن."
+      ],
+      [
+        "Coba lihat foto ini nih.",
+        "ألقِ نظرة على هذه الصورة."
+      ]
+    ],
+    "related": [
+      [
+        "ini",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "itu",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "tuh",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "tuh",
+    "meaning": "أداة دارجة للإشارة إلى شيء أو تذكير المخاطب به",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تأتي غالباً بعد اسم الإشارة أو في نهاية الكلام للتنبيه إلى شيء معروف أو ظاهر.",
+    "examples": [
+      [
+        "Itu tuh rumah teman saya.",
+        "ذلك هو بيت صديقي."
+      ],
+      [
+        "Sudah kubilang, tuh!",
+        "لقد قلت لك ذلك!"
+      ],
+      [
+        "Lihat tuh, busnya datang.",
+        "انظر، الحافلة وصلت."
+      ]
+    ],
+    "related": [
+      [
+        "itu",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "ini",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "nih",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "lah",
+    "meaning": "أداة للتوكيد أو الحثّ بحسب السياق",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تُلحق بالكلمة أو الفعل في الكلام غير الرسمي لتقوية الطلب أو التأكيد، ولا تُترجم دائماً بكلمة مستقلة.",
+    "examples": [
+      [
+        "Pergilah sekarang kalau sudah siap.",
+        "اذهب الآن إن كنت مستعداً."
+      ],
+      [
+        "Sudahlah, jangan bertengkar lagi.",
+        "كفى، لا تتشاجروا بعد الآن."
+      ],
+      [
+        "Pilihlah yang kamu suka.",
+        "اختر ما يعجبك."
+      ]
+    ],
+    "related": [
+      [
+        "saja",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "ayo",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "dong",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "enggak",
+    "meaning": "لا؛ ليس",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة للنفي في الإندونيسية اليومية، وتُستخدم بدلاً من tidak في الحديث غير الرسمي.",
+    "examples": [
+      [
+        "Aku enggak tahu.",
+        "لا أعرف."
+      ],
+      [
+        "Dia enggak datang hari ini.",
+        "لم يأتِ اليوم."
+      ],
+      [
+        "Enggak apa-apa, saya bisa menunggu.",
+        "لا بأس، يمكنني الانتظار."
+      ]
+    ],
+    "related": [
+      [
+        "tidak",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "bukan",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "nggak",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "gimana",
+    "meaning": "كيف؛ ماذا عن",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من bagaimana، تُستخدم في السؤال عن الحال أو الطريقة أو الرأي.",
+    "examples": [
+      [
+        "Gimana kabarmu?",
+        "كيف حالك؟"
+      ],
+      [
+        "Menurutmu, gimana kalau kita pergi besok?",
+        "ما رأيك أن نذهب غداً؟"
+      ],
+      [
+        "Kamu tahu gimana cara menggunakannya?",
+        "هل تعرف كيف تستخدمه؟"
+      ]
+    ],
+    "related": [
+      [
+        "bagaimana",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "kenapa",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "apa",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "kayak",
+    "meaning": "مثل؛ كأنّ",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من seperti، تُستخدم للتشبيه أو تقريب وصف شيء في الحديث.",
+    "examples": [
+      [
+        "Wajahnya kayak ayahnya.",
+        "وجهه يشبه وجه أبيه."
+      ],
+      [
+        "Rasanya kayak di rumah sendiri.",
+        "أشعر وكأنني في بيتي."
+      ],
+      [
+        "Jangan bicara kayak begitu.",
+        "لا تتحدث بهذه الطريقة."
+      ]
+    ],
+    "related": [
+      [
+        "seperti",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "mirip",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "begitu",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "gitu",
+    "meaning": "هكذا؛ بهذا الشكل",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية من begitu، تُستخدم للإشارة إلى طريقة أو حالة سبق ذكرها.",
+    "examples": [
+      [
+        "Jangan lakukan gitu lagi.",
+        "لا تفعل ذلك مرة أخرى."
+      ],
+      [
+        "Oh, gitu ceritanya.",
+        "آه، هكذا إذن كانت القصة."
+      ],
+      [
+        "Kalau gitu, kita berangkat sekarang.",
+        "إذاً، لننطلق الآن."
+      ]
+    ],
+    "related": [
+      [
+        "begitu",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "begini",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "seperti",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "udah",
+    "meaning": "قد؛ بالفعل؛ انتهى",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من sudah، وتُستخدم للدلالة على اكتمال الفعل أو انتهاء الأمر.",
+    "examples": [
+      [
+        "Kamu udah makan?",
+        "هل أكلت؟"
+      ],
+      [
+        "Aku udah selesai.",
+        "لقد انتهيت."
+      ],
+      [
+        "Udah, jangan dipikirkan lagi.",
+        "كفى، لا تفكر في الأمر بعد الآن."
+      ]
+    ],
+    "related": [
+      [
+        "sudah",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "belum",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "selesai",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "aja",
+    "meaning": "فقط؛ فحسب",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية من saja، وتُستخدم لتبسيط الاختيار أو تقليل الأمر أو الحث على فعل شيء.",
+    "examples": [
+      [
+        "Duduk di sini aja.",
+        "اجلس هنا فحسب."
+      ],
+      [
+        "Pakai punyaku aja.",
+        "استخدم ما أملكه فحسب."
+      ],
+      [
+        "Kita makan di rumah aja.",
+        "لنتناول الطعام في البيت فحسب."
+      ]
+    ],
+    "related": [
+      [
+        "saja",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "cuma",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "hanya",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "doang",
+    "meaning": "فقط؛ لا غير",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تعبير محكي غير رسمي يأتي غالباً بعد الاسم أو العدد لتحديده وحصره.",
+    "examples": [
+      [
+        "Aku punya satu hari doang.",
+        "ليس لدي إلا يوم واحد."
+      ],
+      [
+        "Dia bercanda doang.",
+        "إنه يمزح فقط."
+      ],
+      [
+        "Harganya sepuluh ribu doang.",
+        "سعره عشرة آلاف فقط."
+      ]
+    ],
+    "related": [
+      [
+        "cuma",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "hanya",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "saja",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "gapapa",
+    "meaning": "لا بأس؛ لا مشكلة",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية مختصرة من tidak apa-apa، تُستخدم للطمأنة أو قبول الاعتذار.",
+    "examples": [
+      [
+        "Gapapa, saya tidak marah.",
+        "لا بأس، أنا لست غاضباً."
+      ],
+      [
+        "Kalau kamu terlambat, gapapa.",
+        "لا بأس إن تأخرت."
+      ],
+      [
+        "Dia bilang semuanya gapapa.",
+        "قال إن كل شيء على ما يرام."
+      ]
+    ],
+    "related": [
+      [
+        "tidak apa-apa",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "enggak",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "maaf",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "yaudah",
+    "meaning": "حسناً إذن؛ لا بأس، فلنفعل ذلك",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية من ya sudah، تُستخدم لقبول الأمر أو إنهاء النقاش والانتقال إلى الخطوة التالية.",
+    "examples": [
+      [
+        "Yaudah, kita berangkat sekarang.",
+        "حسناً إذن، لننطلق الآن."
+      ],
+      [
+        "Kalau kamu tidak mau, yaudah.",
+        "إذا كنت لا تريد، فلا بأس إذن."
+      ],
+      [
+        "Yaudah, nanti kita bicara lagi.",
+        "حسناً، سنتحدث لاحقاً."
+      ]
+    ],
+    "related": [
+      [
+        "baiklah",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "sudah",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "jadi",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "bareng",
+    "meaning": "معاً؛ برفقة",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من bersama، تُستخدم عند القيام بشيء مع شخص آخر.",
+    "examples": [
+      [
+        "Besok kita pergi bareng.",
+        "سنذهب معاً غداً."
+      ],
+      [
+        "Aku datang bareng adikku.",
+        "جئت برفقة أخي الأصغر."
+      ],
+      [
+        "Mau makan bareng kami?",
+        "هل تريد تناول الطعام معنا؟"
+      ]
+    ],
+    "related": [
+      [
+        "bersama",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "sama-sama",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "teman",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "pengen",
+    "meaning": "يريد؛ يرغب",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من ingin، وتُستخدم للتعبير عن الرغبة في فعل شيء أو الحصول عليه.",
+    "examples": [
+      [
+        "Aku pengen minum es teh.",
+        "أريد شرب شاي مثلج."
+      ],
+      [
+        "Kamu pengen pergi ke mana?",
+        "إلى أين تريد الذهاب؟"
+      ],
+      [
+        "Dia pengen beli ponsel baru.",
+        "يريد شراء هاتف جديد."
+      ]
+    ],
+    "related": [
+      [
+        "ingin",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "mau",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "butuh",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "ngerti",
+    "meaning": "يفهم؛ يستوعب",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من mengerti، وتُستخدم للسؤال عن الفهم أو الإخبار به.",
+    "examples": [
+      [
+        "Kamu ngerti maksud saya?",
+        "هل تفهم قصدي؟"
+      ],
+      [
+        "Aku enggak ngerti penjelasannya.",
+        "لم أفهم شرحه."
+      ],
+      [
+        "Sekarang saya mulai ngerti.",
+        "بدأت أفهم الآن."
+      ]
+    ],
+    "related": [
+      [
+        "mengerti",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "paham",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "jelas",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "ngomong",
+    "meaning": "يتكلم؛ يتحدث",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من berbicara، وتُستخدم في الحديث اليومي عن الكلام مع شخص.",
+    "examples": [
+      [
+        "Kita perlu ngomong sebentar.",
+        "نحتاج إلى التحدث قليلاً."
+      ],
+      [
+        "Dia sedang ngomong dengan bosnya.",
+        "إنه يتحدث مع مديره."
+      ],
+      [
+        "Jangan ngomong terlalu keras.",
+        "لا تتحدث بصوت مرتفع جداً."
+      ]
+    ],
+    "related": [
+      [
+        "bicara",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "berbicara",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "bilang",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "ngasih",
+    "meaning": "يعطي؛ يمنح",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من memberi، وتُستخدم عند الحديث عن إعطاء شيء لشخص.",
+    "examples": [
+      [
+        "Ibu ngasih saya uang.",
+        "أعطتني أمي مالاً."
+      ],
+      [
+        "Dia mau ngasih hadiah untuk temannya.",
+        "يريد أن يعطي هدية لصديقه."
+      ],
+      [
+        "Jangan lupa ngasih tahu dia.",
+        "لا تنسَ إخباره."
+      ]
+    ],
+    "related": [
+      [
+        "memberi",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "kasih",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "menerima",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "ngambil",
+    "meaning": "يأخذ؛ يلتقط",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من mengambil، وتُستخدم عند أخذ شيء أو إحضاره من مكان.",
+    "examples": [
+      [
+        "Aku mau ngambil tas dulu.",
+        "سأذهب لأخذ الحقيبة أولاً."
+      ],
+      [
+        "Tolong ngambilkan air untuk ibu.",
+        "من فضلك أحضر ماءً لأمي."
+      ],
+      [
+        "Dia ngambil kunci dari meja.",
+        "أخذ المفتاح من الطاولة."
+      ]
+    ],
+    "related": [
+      [
+        "mengambil",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "membawa",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "taruh",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "nyari",
+    "meaning": "يبحث عن",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من mencari، وتُستخدم عند البحث عن شخص أو شيء.",
+    "examples": [
+      [
+        "Aku lagi nyari dompet.",
+        "أبحث عن المحفظة الآن."
+      ],
+      [
+        "Dia nyari kerja baru.",
+        "يبحث عن عمل جديد."
+      ],
+      [
+        "Kamu nyari siapa?",
+        "عمّن تبحث؟"
+      ]
+    ],
+    "related": [
+      [
+        "mencari",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "cari",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "menemukan",
+        "تعبير مرتبط بالاستعمال"
+      ]
+    ]
+  },
+  {
+    "word": "nanya",
+    "meaning": "يسأل؛ يستفسر",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "صيغة محكية شائعة من bertanya، وتُستخدم عند طرح سؤال على شخص.",
+    "examples": [
+      [
+        "Aku mau nanya sesuatu.",
+        "أريد أن أسأل عن شيء."
+      ],
+      [
+        "Dia nanya alamat rumah saya.",
+        "سألني عن عنوان بيتي."
+      ],
+      [
+        "Kalau tidak tahu, nanya saja.",
+        "إذا كنت لا تعرف، فاسأل فحسب."
+      ]
+    ],
+    "related": [
+      [
+        "bertanya",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "tanya",
+        "تعبير مرتبط بالاستعمال"
+      ],
+      [
+        "menjawab",
+        "تعبير مرتبط بالاستعمال"
       ]
     ]
   }
