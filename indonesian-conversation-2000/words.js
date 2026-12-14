@@ -62930,16 +62930,16 @@ window.WORDS = [
     "usage": "تُستخدم في الحديث لربط النتيجة بما قيل قبلها، وأحياناً للتنبيه أو اللوم الخفيف.",
     "examples": [
       [
-        "Makanya, jangan tidur terlalu malam.",
-        "لهذا أقول لك: لا تسهر كثيراً."
-      ],
-      [
-        "Aku sudah bilang, makanya bawa payung.",
-        "قلت لك ذلك، ولهذا أحضر مظلة."
+        "Aku sudah bilang dari tadi, makanya kamu harus bawa payung.",
+        "لقد أخبرتك منذ قليل، ولهذا عليك أن تحضر مظلة."
       ],
       [
         "Jalannya licin, makanya hati-hati.",
         "الطريق زلق، لذلك انتبه."
+      ],
+      [
+        "Dia tidak belajar, makanya nilainya jelek.",
+        "لم يدرس، ولذلك كانت علامته سيئة."
       ]
     ],
     "related": [
@@ -63338,7 +63338,7 @@ window.WORDS = [
     "usage": "تُستخدم عندما يتبادل الأشخاص القيام بشيء أو يأخذ كل واحد دوره.",
     "examples": [
       [
-        "Kita menyetir gantian agar tidak lelah.",
+        "Kita menyetir bergantian agar tidak lelah.",
         "سنتناوب على القيادة حتى لا نتعب."
       ],
       [
@@ -63346,8 +63346,8 @@ window.WORDS = [
         "حان دورك الآن، ثم نتبادل الأدوار."
       ],
       [
-        "Mereka membersihkan rumah secara gantian.",
-        "يتناوبون على تنظيف المنزل."
+        "Mereka memakai kamar mandi secara bergantian.",
+        "يتناوبون على استخدام الحمام."
       ]
     ],
     "related": [
@@ -63407,15 +63407,15 @@ window.WORDS = [
     "examples": [
       [
         "Aku sudah terlanjur membeli tiketnya.",
-        "لقد اشتريت التذكرة بالفعل."
+        "لقد اشتريت التذكرة بالفعل، ولم يعد بإمكاني التراجع."
       ],
       [
-        "Jangan bilang begitu, nanti dia terlanjur marah.",
-        "لا تقل ذلك، فقد يغضب بالفعل."
+        "Dia sudah terlanjur marah, jadi sulit diajak bicara.",
+        "لقد غضب بالفعل، لذلك يصعب التحدث معه."
       ],
       [
         "Kami terlanjur berangkat terlalu pagi.",
-        "لقد انطلقنا مبكراً أكثر مما ينبغي."
+        "كنا قد انطلقنا مبكراً أكثر مما ينبغي."
       ]
     ],
     "related": [
@@ -63580,12 +63580,12 @@ window.WORDS = [
         "تناولنا ما توفر في البيت."
       ],
       [
-        "Sajikan saja makanan seadanya.",
-        "قدّم الطعام المتاح فحسب."
+        "Kalau tamu datang, sajikan makanan seadanya.",
+        "إذا جاء الضيوف، فقدم ما هو متاح من الطعام."
       ],
       [
-        "Dia menerima keadaan seadanya.",
-        "تقبّل الوضع كما هو."
+        "Kami tinggal di penginapan sederhana dengan fasilitas seadanya.",
+        "أقمنا في نُزل بسيط بإمكانات محدودة."
       ]
     ],
     "related": [
@@ -64162,8 +64162,8 @@ window.WORDS = [
         "لماذا هو غالٍ جداً؟"
       ],
       [
-        "Aku kok tidak melihatnya tadi.",
-        "الغريب أنني لم أره قبل قليل."
+        "Kok bisa begitu?",
+        "كيف حدث ذلك؟"
       ]
     ],
     "related": [
@@ -64260,8 +64260,8 @@ window.WORDS = [
         "ذلك هو بيت صديقي."
       ],
       [
-        "Sudah kubilang, tuh!",
-        "لقد قلت لك ذلك!"
+        "Itu tuh yang saya cari.",
+        "هذا هو الشيء الذي أبحث عنه."
       ],
       [
         "Lihat tuh, busnya datang.",
@@ -64400,7 +64400,7 @@ window.WORDS = [
         "أشعر وكأنني في بيتي."
       ],
       [
-        "Jangan bicara kayak begitu.",
+        "Jangan ngomong kayak begitu.",
         "لا تتحدث بهذه الطريقة."
       ]
     ],
@@ -64937,7 +64937,7 @@ window.WORDS = [
     "examples": [
       [
         "Ayah menjemput saya di stasiun.",
-        "أبي سيأتي لإحضاري من المحطة."
+        "أبي يستقبلني في المحطة."
       ],
       [
         "Bisa jemput aku setelah kerja?",
@@ -65008,7 +65008,7 @@ window.WORDS = [
         "أوصل أخي الأصغر إلى المدرسة."
       ],
       [
-        "Bisa antar paket ini ke rumahnya?",
+        "Bisa mengantar paket ini ke rumahnya?",
         "هل يمكنك توصيل هذه الطرد إلى بيته؟"
       ],
       [
