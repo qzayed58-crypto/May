@@ -40,3 +40,27 @@
 .bottom-controls{grid-template-columns:1fr 1fr;direction:ltr}
 @media(max-width:760px){.related-visual-panel{min-height:250px}.top-related-list{padding:8px 10px}.word-panel h1{font-size:clamp(23px,6vw,40px)}.usage-panel{padding:9px 13px}.usage-panel p{font-size:clamp(14px,2.4vw,17px)}.bottom-controls{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.related-visual-panel{min-height:190px}.related-heading{min-width:0}.top-related-list{padding:5px 6px}.top-related-list .related-item{padding:6px 2px;gap:4px}.top-related-list .related-word{font-size:clamp(15px,4.2vw,18px)}.top-related-list .related-meaning{font-size:clamp(11px,3vw,13px)}.word-panel h1{font-size:clamp(18px,6.4vw,30px)}.usage-panel{margin-top:8px;padding:8px 10px;min-height:0}.usage-panel p{font-size:clamp(13px,3.5vw,15px);line-height:1.5}.bottom-controls{grid-template-columns:1fr 1fr}}
+
+
+/* Full vocabulary drawer: a separate overlay that leaves the lesson card intact. */
+.word-list-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,94vw);max-width:94vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border:0;padding:0;background:transparent;color:var(--ink);overflow:visible;box-shadow:none}
+.word-list-dialog::backdrop{background:#08250da3;backdrop-filter:blur(3px)}
+.word-list-panel{height:100%;min-height:0;display:flex;flex-direction:column;direction:rtl;background:linear-gradient(145deg,#f7fff6,#fff);border-left:4px solid var(--green);border-radius:24px 0 0 24px;padding:clamp(16px,4vw,24px);box-shadow:-12px 0 30px #125a2025;animation:word-list-in .18s ease-out both}
+@keyframes word-list-in{from{transform:translateX(20px);opacity:.85}to{transform:translateX(0);opacity:1}}
+.word-list-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--green-border);flex:0 0 auto}
+.word-list-header h2{margin:0;color:var(--green-dark);font-size:clamp(22px,4vw,28px);font-weight:800;line-height:1.3}
+.word-list-count{margin:3px 0 0;color:var(--muted);font-size:14px}
+.word-list-items{min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:12px 2px 24px;list-style:none;direction:ltr;scrollbar-color:var(--green) #e8f5e5;scrollbar-width:thin}
+.word-list-entry{margin:0 0 4px;padding:0}
+.word-list-row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;border:1px solid transparent;border-bottom-color:#dfecdb;border-radius:12px;padding:10px 8px;background:#fff;color:var(--ink);font:inherit;text-align:initial;direction:ltr;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.word-list-row:hover{background:#f0faed;border-color:#cce9c4}
+.word-list-row:active{transform:scale(.99)}
+.word-list-row[aria-current=true]{background:var(--green-soft);border-color:var(--green-border);box-shadow:inset 3px 0 0 var(--green)}
+.word-list-term{display:flex;align-items:center;gap:9px;min-width:0;direction:ltr;text-align:left}
+.word-list-number{min-width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e4f6df;color:var(--green-dark);font:700 14px Nunito,'IBM Plex Sans Arabic',sans-serif;direction:ltr;flex:0 0 auto}
+.word-list-indonesian{min-width:0;color:#176c25;font:700 clamp(14px,2vw,17px) Nunito,'IBM Plex Sans Arabic',sans-serif;line-height:1.35;direction:ltr;unicode-bidi:isolate;text-align:left;overflow-wrap:anywhere}
+.word-list-meaning{min-width:0;color:var(--ink);font-size:clamp(13px,1.8vw,16px);font-weight:500;line-height:1.5;direction:rtl;unicode-bidi:plaintext;text-align:right;overflow-wrap:anywhere}
+@media(max-width:540px){.word-list-panel{padding:16px 12px}.word-list-row{gap:8px;padding:9px 5px}.word-list-term{gap:6px}.word-list-number{min-width:30px;height:30px;font-size:13px}.word-list-indonesian{font-size:14px}.word-list-meaning{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.word-list-panel{animation:none}}
+
+@media(min-width:761px) and (max-width:900px){.topbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding-inline:14px}.top-actions{gap:3px}.top-actions .icon-button{width:46px;height:46px}.top-actions .icon-button svg{width:31px;height:31px}.brand{gap:9px}.flag{width:48px;height:36px;flex-basis:48px}.brand strong{font-size:clamp(16px,2.5vw,20px)}.top-count{min-width:124px;padding-inline:14px;font-size:22px}}

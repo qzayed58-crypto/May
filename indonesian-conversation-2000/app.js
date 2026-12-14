@@ -69,6 +69,26 @@
       node.append(term,gloss);$('related').append(node);
     });
   }
+  function renderWordList(){
+    const list=$('wordListItems'),fragment=document.createDocumentFragment(),currentIndex=visible[index];
+    words.forEach((entry,i)=>{
+      const item=document.createElement('li');item.className='word-list-entry';
+      const button=document.createElement('button');button.type='button';button.className='word-list-row';button.dataset.wordIndex=String(i);
+      button.setAttribute('aria-label',`${i+1}: ${entry.word} — ${entry.meaning}`);
+      if(i===currentIndex)button.setAttribute('aria-current','true');
+      const term=document.createElement('span');term.className='word-list-term';
+      const number=document.createElement('span');number.className='word-list-number';number.textContent=String(i+1);
+      const word=document.createElement('span');word.className='word-list-indonesian';word.lang='id';word.dir='ltr';word.textContent=entry.word;
+      const meaning=document.createElement('span');meaning.className='word-list-meaning';meaning.textContent=entry.meaning;
+      term.append(number,word);button.append(term,meaning);item.append(button);fragment.append(item);
+    });
+    list.replaceChildren(fragment);$('wordListCount').textContent=`${words.length} كلمة`;
+  }
+  function selectWord(sourceIndex){
+    if(!Number.isInteger(sourceIndex)||sourceIndex<0||sourceIndex>=words.length)return;
+    onlyFavorites=false;$('favoritesFilter').setAttribute('aria-pressed','false');$('favoritesFilter').textContent='عرض المفضلة';
+    $('searchInput').value='';visible=words.map((_,i)=>i);index=sourceIndex;closeWordList();render();window.scrollTo({top:0,behavior:'smooth'});
+  }
   function refreshFilter(){
     const q=normalize($('searchInput').value.trim());
     visible=words.map((w,i)=>({w,i})).filter(({w,i})=>{
@@ -102,8 +122,15 @@
   dialog.addEventListener('close',()=>$('settingsToggle').setAttribute('aria-expanded','false'));
   $('speechRate').value=String(speechRate);$('speechRateValue').value=`${speechRate.toFixed(2)}×`;
   $('speechRate').addEventListener('input',event=>{speechRate=Number(event.target.value);$('speechRateValue').value=`${speechRate.toFixed(2)}×`;try{localStorage.setItem(storage.rate,String(speechRate))}catch{}});
+  const wordListDialog=$('wordListDialog'),wordListToggle=$('wordListToggle');
+  function closeWordList(){if(typeof wordListDialog.close==='function'&&wordListDialog.open)wordListDialog.close();else{wordListDialog.removeAttribute('open');wordListToggle.setAttribute('aria-expanded','false')}}
+  wordListToggle.addEventListener('click',()=>{renderWordList();if(typeof wordListDialog.showModal==='function')wordListDialog.showModal();else wordListDialog.setAttribute('open','');wordListToggle.setAttribute('aria-expanded','true')});
+  $('closeWordList').addEventListener('click',closeWordList);
+  wordListDialog.addEventListener('close',()=>wordListToggle.setAttribute('aria-expanded','false'));
+  wordListDialog.addEventListener('click',event=>{if(event.target===wordListDialog)closeWordList()});
+  $('wordListItems').addEventListener('click',event=>{const row=event.target.closest('.word-list-row[data-word-index]');if(row)selectWord(Number(row.dataset.wordIndex))});
   document.addEventListener('keydown',event=>{
-    if(event.target.matches('input,textarea,select')||dialog.open)return;
+    if(event.target.matches('input,textarea,select')||dialog.open||wordListDialog.open)return;
     if(event.key==='ArrowRight'){if(index<visible.length-1){index++;render()}}
     else if(event.key==='ArrowLeft'){if(index>0){index--;render()}}
     else if(event.key==='/'){event.preventDefault();if($('searchPanel').hidden)$('searchToggle').click();else $('searchInput').focus()}

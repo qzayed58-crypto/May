@@ -28,6 +28,9 @@
     <button id="homeButton" class="icon-button" type="button" aria-label="العودة إلى أول كلمة" title="البداية">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.8 9-7.5 9 7.5"/><path d="M5.5 9.5v10h5.1v-6h2.8v6h5.1v-10"/></svg>
     </button>
+    <button id="wordListToggle" class="icon-button word-list-toggle" type="button" aria-label="فتح قائمة الكلمات" aria-controls="wordListDialog" aria-expanded="false" title="قائمة الكلمات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
   </nav>
 </header>
 
@@ -97,6 +100,18 @@
     <input id="speechRate" type="range" min="0.6" max="1.2" step="0.04" value="0.88">
     <p>تُحفظ السرعة على هذا الجهاز، ويعتمد الصوت المتاح على المتصفح.</p>
   </form>
+</dialog>
+<dialog id="wordListDialog" class="word-list-dialog" aria-labelledby="wordListTitle">
+  <section class="word-list-panel" dir="rtl">
+    <header class="word-list-header">
+      <div>
+        <h2 id="wordListTitle">قائمة الكلمات</h2>
+        <p id="wordListCount" class="word-list-count"></p>
+      </div>
+      <button id="closeWordList" class="close-dialog" type="button" aria-label="إغلاق قائمة الكلمات" title="إغلاق">×</button>
+    </header>
+    <ul id="wordListItems" class="word-list-items" aria-label="الكلمات الإندونيسية وترجماتها العربية"></ul>
+  </section>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
