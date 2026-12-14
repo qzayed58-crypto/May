@@ -22,3 +22,21 @@
 .speech-controls button{direction:ltr}
 .speech-controls button span{direction:rtl;unicode-bidi:plaintext;text-align:center}
 @media(max-width:540px){.panel-title svg{left:10px;right:auto}}
+
+/* Follow-up layout: related words replace the former picture panel. */
+.related-visual-panel{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;min-height:292px;background:linear-gradient(145deg,#fbf5ff,#f2fae9);border-color:var(--purple-border)}
+.related-visual-panel:before,.related-visual-panel:after,.related-visual-panel .visual-orbit,.related-visual-panel .visual-icon,.related-visual-panel .visual-category{display:none!important}
+.related-heading{margin-top:0;width:min(100%,320px)}
+.top-related-list{padding:10px 18px 14px;display:flex;flex:1;flex-direction:column;justify-content:center;gap:4px;min-height:0}
+.top-related-list .related-item{border:0;border-bottom:1px solid #e6d9ef;border-radius:10px;padding:9px 5px;background:transparent;cursor:default}
+.top-related-list .related-item:last-child{border-bottom:0}
+.top-related-list .related-item.is-link{cursor:pointer}
+.top-related-list .related-word{font-size:clamp(18px,2.5vw,26px)}
+.top-related-list .related-meaning{font-size:clamp(13px,1.8vw,17px)}
+.top-related-list .empty-related{margin:0;padding:10px;text-align:center;color:#5d5862;font-size:15px}
+.word-panel h1{font-size:clamp(30px,5.2vw,56px);white-space:nowrap;overflow-wrap:normal;flex:0 1 auto;min-width:0}
+.usage-panel{margin-top:10px;padding:10px 18px;min-height:64px;display:flex;align-items:center;justify-content:center}
+.usage-panel p{margin:0;text-align:center;font-size:clamp(15px,1.8vw,19px);font-weight:400;line-height:1.55}
+.bottom-controls{grid-template-columns:1fr 1fr;direction:ltr}
+@media(max-width:760px){.related-visual-panel{min-height:250px}.top-related-list{padding:8px 10px}.word-panel h1{font-size:clamp(23px,6vw,40px)}.usage-panel{padding:9px 13px}.usage-panel p{font-size:clamp(14px,2.4vw,17px)}.bottom-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.related-visual-panel{min-height:190px}.related-heading{min-width:0}.top-related-list{padding:5px 6px}.top-related-list .related-item{padding:6px 2px;gap:4px}.top-related-list .related-word{font-size:clamp(15px,4.2vw,18px)}.top-related-list .related-meaning{font-size:clamp(11px,3vw,13px)}.word-panel h1{font-size:clamp(18px,6.4vw,30px)}.usage-panel{margin-top:8px;padding:8px 10px;min-height:0}.usage-panel p{font-size:clamp(13px,3.5vw,15px);line-height:1.5}.bottom-controls{grid-template-columns:1fr 1fr}}

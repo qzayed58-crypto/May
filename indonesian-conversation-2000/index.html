@@ -46,14 +46,13 @@
 
   <article class="lesson-card" aria-live="polite">
     <div id="cardContent">
-      <section class="hero-grid" aria-label="الكلمة ومعناها">
-        <div class="visual-panel" aria-hidden="true">
-          <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
-          <span id="visualIcon" class="visual-icon">📖</span>
-          <span id="visualCategory" class="visual-category"></span>
-        </div>
+      <section class="hero-grid" aria-label="الكلمة والكلمات المرتبطة بها">
+        <section class="visual-panel related-visual-panel" aria-labelledby="relatedTitle">
+          <h2 class="section-ribbon purple-ribbon related-heading" id="relatedTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5a2.5 2.5 0 1 1 4.9.6h4a2 2 0 0 1 2 2v4a2.5 2.5 0 1 1 0 4.9v4a2 2 0 0 1-2 2h-4a2.5 2.5 0 1 1-4.9 0h-4a2 2 0 0 1-2-2v-4a2.5 2.5 0 1 1 0-4.9v-4a2 2 0 0 1 2-2h4Z"/></svg><span>كلمات مرتبطة</span></h2>
+          <div id="related" class="top-related-list"></div>
+        </section>
         <div class="vocab-stack">
-          <div class="word-panel">
+          <div class="word-panel" id="wordPanel">
             <h1 id="word" lang="id" dir="ltr"></h1>
             <button id="speakWord" class="round-sound" type="button" aria-label="استمع إلى الكلمة" title="استمع إلى الكلمة">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
@@ -66,8 +65,7 @@
         </div>
       </section>
 
-      <section class="usage-panel" aria-labelledby="usageTitle">
-        <h2 class="section-ribbon blue-ribbon" id="usageTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-20a7 7 0 0 0-4.2 12.6c.8.6 1.2 1.4 1.2 2.4h6c0-1 .4-1.8 1.2-2.4A7 7 0 0 0 12 1Z"/></svg><span>متى تُستخدم؟</span></h2>
+      <section class="usage-panel" aria-label="تعريف الكلمة">
         <p id="usage"></p>
       </section>
 
@@ -76,24 +74,8 @@
         <div id="examples" class="example-list"></div>
       </section>
 
-      <div class="details-grid">
-        <section class="detail-panel related-panel" aria-labelledby="relatedTitle">
-          <h2 class="section-ribbon purple-ribbon" id="relatedTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5a2.5 2.5 0 1 1 4.9.6h4a2 2 0 0 1 2 2v4a2.5 2.5 0 1 1 0 4.9v4a2 2 0 0 1-2 2h-4a2.5 2.5 0 1 1-4.9 0h-4a2 2 0 0 1-2-2v-4a2.5 2.5 0 1 1 0-4.9v-4a2 2 0 0 1 2-2h4Z"/></svg><span>كلمات مرتبطة</span></h2>
-          <div id="related" class="related-list"></div>
-        </section>
-        <section class="detail-panel extra-panel" aria-labelledby="extraTitle">
-          <h2 class="section-ribbon orange-ribbon" id="extraTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.3 6.2-.8 9 1.2v13c-2.8-2-5.8-2.5-9-1.2v-13Zm18 0c-3.2-1.3-6.2-.8-9 1.2v13c2.8-2 5.8-2.5 9-1.2v-13Z"/></svg><span>معلومات إضافية</span></h2>
-          <div class="category-info"><span>التصنيف:</span><strong id="category"></strong></div>
-        </section>
-      </div>
-
-      <div class="bottom-controls" aria-label="التنقل والنطق">
+      <div class="bottom-controls" aria-label="التنقل بين الكلمات">
         <button id="prev" class="nav-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>السابق</span></button>
-        <div class="speech-controls">
-          <button id="speakWordControl" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>النطق<br>(الكلمة)</span></button>
-          <span class="speech-divider" aria-hidden="true"></span>
-          <button id="speakExample" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>النطق<br>(المثال)</span></button>
-        </div>
         <button id="next" class="nav-button" type="button"><span>التالي</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
       </div>
     </div>

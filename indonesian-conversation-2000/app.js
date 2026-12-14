@@ -10,11 +10,20 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const normalize=s=>String(s??'').toLocaleLowerCase('id').normalize('NFKC');
   const soundIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
-  const categoryIcons=[
-    [/طعام|أكل|شراب|الطعام/,'🍽️'],[/وقت|تكرار/,'⏰'],[/صحة|جسدي/,'🩺'],[/تعلّم|مدرسة/,'📚'],[/مال|تسوّق/,'🛍️'],[/أماكن|حركة/,'📍'],[/عائلة|علاقات|أشخاص/,'👥'],[/مشاعر|تفضيلات/,'💛'],[/تواصل|محادثة/,'💬'],[/ضمائر|الإشارة/,'👤'],[/سؤال/,'❔'],[/منزل|نظافة/,'🏠'],[/صفات/,'✨'],[/ربط/,'🔗'],[/أفعال|روتين/,'⚡'],[/طلب|إذن/,'🤝']
-  ];
-  function iconFor(category){const found=categoryIcons.find(([pattern])=>pattern.test(category||''));return found?found[1]:'📖'}
   function say(text){if(!text||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='id-ID';utterance.rate=speechRate;window.speechSynthesis.speak(utterance)}
+  function fitWordToLine(){
+    const title=$('word'),panel=$('wordPanel'),speaker=$('speakWord');
+    if(!title||!panel||!speaker||!title.textContent)return;
+    title.style.fontSize='';
+    const style=getComputedStyle(title),panelStyle=getComputedStyle(panel);
+    const available=Math.max(12,panel.clientWidth-parseFloat(panelStyle.paddingLeft)-parseFloat(panelStyle.paddingRight)-speaker.offsetWidth-parseFloat(panelStyle.gap||0));
+    const canvas=fitWordToLine.canvas||(fitWordToLine.canvas=document.createElement('canvas'));
+    const context=canvas.getContext('2d');
+    if(!context)return;
+    let size=parseFloat(style.fontSize)||32;
+    while(size>12){context.font=`${style.fontWeight} ${size}px ${style.fontFamily}`;if(context.measureText(title.textContent).width<=available)break;size-=.5}
+    title.style.fontSize=`${Math.max(12,size)}px`;
+  }
   function notify(message){const node=$('toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),1800)}
   function persistFavorites(){try{localStorage.setItem(storage.favorites,JSON.stringify([...favorites]))}catch{}}
   function highlight(text,term){const safe=esc(text);const clean=String(term||'').trim();if(!clean)return safe;const pattern=clean.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(!pattern)return safe;return safe.replace(new RegExp(pattern,'giu',),match=>`<mark>${match}</mark>`)}
@@ -30,7 +39,7 @@
     index=Math.max(0,Math.min(index,visible.length-1));
     const sourceIndex=visible[index],w=words[sourceIndex];
     $('word').textContent=w.word;$('meaning').textContent=w.meaning;$('usage').textContent=w.usage;
-    $('category').textContent=w.category;$('visualCategory').textContent=w.category;$('visualIcon').textContent=iconFor(w.category);
+    fitWordToLine();
     $('counter').textContent=`${index+1} / ${visible.length}`;
     const favorite=favorites.has(sourceIndex);$('favToggle').setAttribute('aria-pressed',String(favorite));
     $('favToggle').setAttribute('aria-label',favorite?'إزالة الكلمة من المفضلة':'حفظ هذه الكلمة في المفضلة');
@@ -50,7 +59,7 @@
     });
     $('related').replaceChildren();
     const related=Array.isArray(w.related)?w.related:[];
-    if(!related.length){const empty=document.createElement('p');empty.className='empty-related';empty.textContent='لا توجد كلمات مرتبطة في بيانات هذه البطاقة.';$('related').append(empty)}
+    if(!related.length){const empty=document.createElement('p');empty.className='empty-related';empty.textContent='لا توجد كلمات مرتبطة لهذه الكلمة.';$('related').append(empty)}
     related.forEach(item=>{
       const [word,meaning]=item;const match=words.findIndex(entry=>normalize(entry.word)===normalize(word));
       const node=document.createElement(match>=0?'button':'div');node.className='related-item'+(match>=0?' is-link':'');
@@ -88,8 +97,6 @@
   $('homeButton').addEventListener('click',()=>{$('searchInput').value='';onlyFavorites=false;$('favoritesFilter').setAttribute('aria-pressed','false');$('favoritesFilter').textContent='عرض المفضلة';visible=words.map((_,i)=>i);index=0;$('searchPanel').hidden=true;$('searchToggle').setAttribute('aria-expanded','false');render();window.scrollTo({top:0,behavior:'smooth'})});
   $('resetView').addEventListener('click',()=>{$('searchInput').value='';onlyFavorites=false;$('favoritesFilter').setAttribute('aria-pressed','false');$('favoritesFilter').textContent='عرض المفضلة';refreshFilter()});
   $('speakWord').addEventListener('click',()=>visible.length&&say(words[visible[index]].word));
-  $('speakWordControl').addEventListener('click',()=>visible.length&&say(words[visible[index]].word));
-  $('speakExample').addEventListener('click',()=>visible.length&&say((words[visible[index]].examples||[])[0]?.[0]));
   const dialog=$('settingsDialog');
   $('settingsToggle').addEventListener('click',()=>{if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');$('settingsToggle').setAttribute('aria-expanded','true')});
   dialog.addEventListener('close',()=>$('settingsToggle').setAttribute('aria-expanded','false'));
@@ -102,5 +109,7 @@
     else if(event.key==='/'){event.preventDefault();if($('searchPanel').hidden)$('searchToggle').click();else $('searchInput').focus()}
     else if(event.key==='Escape'&&!$('searchPanel').hidden){$('searchPanel').hidden=true;$('searchToggle').setAttribute('aria-expanded','false')}
   });
+  window.addEventListener('resize',fitWordToLine);
+  if(document.fonts?.ready)document.fonts.ready.then(fitWordToLine);
   render();
 })();
