@@ -1,26 +1,124 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#176b4b"><title>الإندونيسية للمحادثة</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12aa2d">
+<meta name="description" content="بطاقات تفاعلية لتعلّم مفردات الإندونيسية مع المعنى والاستخدام والأمثلة المنطوقة.">
+<title>تعلّم اللغة الإندونيسية — بطاقات المفردات</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header class="top"><div class="brand"><span class="mark">ب</span><div><strong>الإندونيسية للمحادثة</strong><small>كلمات عملية للحياة اليومية</small></div></div><button id="favToggle" class="ghost">♡ المفضلة</button></header>
-<main>
-<section class="intro"><p class="eyebrow">تعلّم خطوة بخطوة</p><h1>كلمات تحتاجها في محادثاتك اليومية</h1><p>معنى واضح، متى تستخدم الكلمة، وأمثلة تسمعها بنطق إندونيسي.</p>
-<div class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن كلمة أو معناها بالعربية..."></div>
-<div class="progress"><div><span id="counter">1 / 92</span><span id="percent">1%</span></div><div class="track"><i id="bar" style="width:1%"></i></div></div></section>
-<section class="lesson">
-<div class="card-head"><span id="category" class="tag">أساسيات المحادثة</span><span id="number" class="number">01</span></div>
-<div class="wordline"><div><h2 id="word">saya</h2><p id="meaning">أنا</p></div><button id="speakWord" class="sound" aria-label="استمع إلى الكلمة">🔊</button></div>
-<div class="usage"><h3>متى تُستخدم؟</h3><p id="usage"></p></div>
-<div class="examples"><h3>أمثلة في المحادثة</h3><div id="examples"></div></div>
-<div id="relatedWrap" class="related"><h3>كلمات مرتبطة</h3><div id="related"></div></div>
-<div class="actions"><button id="prev" class="secondary">السابق</button><button id="next" class="primary">التالي ←</button></div>
-</section>
-<p class="hint">يمكنك الضغط على رمز الصوت لسماع الكلمة أو أي مثال. احفظ الكلمات التي تريد مراجعتها لاحقاً.</p>
+<header class="topbar">
+  <div class="brand" aria-label="تعلّم اللغة الإندونيسية">
+    <span class="flag" aria-hidden="true"></span>
+    <strong>تعلّم اللغة الإندونيسية</strong>
+  </div>
+  <div class="top-count" aria-live="polite"><span id="counter">— / —</span></div>
+  <nav class="top-actions" aria-label="أدوات البطاقات">
+    <button id="favToggle" class="icon-button favorite-button" type="button" aria-label="حفظ هذه الكلمة في المفضلة" aria-pressed="false" title="حفظ الكلمة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.37l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93L12 2.8Z"/></svg>
+    </button>
+    <button id="searchToggle" class="icon-button" type="button" aria-label="فتح البحث" aria-expanded="false" title="بحث">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg>
+    </button>
+    <button id="settingsToggle" class="icon-button" type="button" aria-label="إعدادات النطق" aria-expanded="false" title="الإعدادات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.4 1.1-1.5 2.7-1.7-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.8h-3.1l-.3-1.8a7.8 7.8 0 0 1-1.5-.9l-1.7.6-1.5-2.7 1.4-1.1a7.9 7.9 0 0 1 0-1.8l-1.4-1.1 1.5-2.7 1.7.6a7.8 7.8 0 0 1 1.5-.9l.3-1.8h3.1l.3 1.8a7.8 7.8 0 0 1 1.5.9l1.7-.6 1.5 2.7-1.4 1.1a7.9 7.9 0 0 1 0 1.8Z" transform="translate(-1.5 -1.5) scale(1.13)"/></svg>
+    </button>
+    <button id="homeButton" class="icon-button" type="button" aria-label="العودة إلى أول كلمة" title="البداية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.8 9-7.5 9 7.5"/><path d="M5.5 9.5v10h5.1v-6h2.8v6h5.1v-10"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="page-shell">
+  <section id="searchPanel" class="search-panel" aria-label="البحث في الكلمات" hidden>
+    <label for="searchInput">ابحث في الكلمات ومعانيها وأمثلتها</label>
+    <div class="search-controls">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="اكتب كلمة إندونيسية أو معنى عربيًا">
+        <button id="clearSearch" type="button" aria-label="مسح البحث" title="مسح">×</button>
+      </div>
+      <button id="favoritesFilter" class="filter-button" type="button" aria-pressed="false">عرض المفضلة</button>
+    </div>
+  </section>
+
+  <article class="lesson-card" aria-live="polite">
+    <div id="cardContent">
+      <section class="hero-grid" aria-label="الكلمة ومعناها">
+        <div class="visual-panel" aria-hidden="true">
+          <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
+          <span id="visualIcon" class="visual-icon">📖</span>
+          <span id="visualCategory" class="visual-category"></span>
+        </div>
+        <div class="vocab-stack">
+          <div class="word-panel">
+            <h1 id="word" lang="id" dir="ltr"></h1>
+            <button id="speakWord" class="round-sound" type="button" aria-label="استمع إلى الكلمة" title="استمع إلى الكلمة">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+            </button>
+          </div>
+          <section class="meaning-panel" aria-labelledby="meaningTitle">
+            <div class="panel-title" id="meaningTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.3 6.2-.8 9 1.2v13c-2.8-2-5.8-2.5-9-1.2v-13Zm18 0c-3.2-1.3-6.2-.8-9 1.2v13c2.8-2 5.8-2.5 9-1.2v-13Z"/></svg><span>المعنى</span></div>
+            <p id="meaning"></p>
+          </section>
+        </div>
+      </section>
+
+      <section class="usage-panel" aria-labelledby="usageTitle">
+        <h2 class="section-ribbon blue-ribbon" id="usageTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-20a7 7 0 0 0-4.2 12.6c.8.6 1.2 1.4 1.2 2.4h6c0-1 .4-1.8 1.2-2.4A7 7 0 0 0 12 1Z"/></svg><span>متى تُستخدم؟</span></h2>
+        <p id="usage"></p>
+      </section>
+
+      <section class="examples-panel" aria-labelledby="examplesTitle">
+        <h2 class="section-ribbon green-ribbon" id="examplesTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.37l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93L12 2.8Z"/></svg><span>أمثلة متعددة</span></h2>
+        <div id="examples" class="example-list"></div>
+      </section>
+
+      <div class="details-grid">
+        <section class="detail-panel related-panel" aria-labelledby="relatedTitle">
+          <h2 class="section-ribbon purple-ribbon" id="relatedTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5a2.5 2.5 0 1 1 4.9.6h4a2 2 0 0 1 2 2v4a2.5 2.5 0 1 1 0 4.9v4a2 2 0 0 1-2 2h-4a2.5 2.5 0 1 1-4.9 0h-4a2 2 0 0 1-2-2v-4a2.5 2.5 0 1 1 0-4.9v-4a2 2 0 0 1 2-2h4Z"/></svg><span>كلمات مرتبطة</span></h2>
+          <div id="related" class="related-list"></div>
+        </section>
+        <section class="detail-panel extra-panel" aria-labelledby="extraTitle">
+          <h2 class="section-ribbon orange-ribbon" id="extraTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3.2-1.3 6.2-.8 9 1.2v13c-2.8-2-5.8-2.5-9-1.2v-13Zm18 0c-3.2-1.3-6.2-.8-9 1.2v13c2.8-2 5.8-2.5 9-1.2v-13Z"/></svg><span>معلومات إضافية</span></h2>
+          <div class="category-info"><span>التصنيف:</span><strong id="category"></strong></div>
+        </section>
+      </div>
+
+      <div class="bottom-controls" aria-label="التنقل والنطق">
+        <button id="prev" class="nav-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>السابق</span></button>
+        <div class="speech-controls">
+          <button id="speakWordControl" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>النطق<br>(الكلمة)</span></button>
+          <span class="speech-divider" aria-hidden="true"></span>
+          <button id="speakExample" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>النطق<br>(المثال)</span></button>
+        </div>
+        <button id="next" class="nav-button" type="button"><span>التالي</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-symbol" aria-hidden="true">⌕</div>
+      <h2 id="emptyTitle">لا توجد نتائج</h2>
+      <p id="emptyMessage">جرّب كلمة أخرى أو ألغِ فلتر المفضلة.</p>
+      <button id="resetView" class="filter-button" type="button">عرض جميع الكلمات</button>
+    </div>
+  </article>
+  <p class="page-note">اضغط رمز الصوت لسماع النطق الإندونيسي. تُحفظ المفضلة على هذا الجهاز.</p>
 </main>
-<footer>الإندونيسية للمحادثة · نسخة أولية قابلة للتوسّع</footer>
-<script src="./words.js"></script><script src="./app.js"></script>
-</body></html>
+
+<dialog id="settingsDialog" class="settings-dialog">
+  <form method="dialog" class="settings-content">
+    <div class="settings-head"><h2>إعدادات النطق</h2><button class="close-dialog" aria-label="إغلاق الإعدادات">×</button></div>
+    <label for="speechRate">سرعة الصوت <output id="speechRateValue">0.88×</output></label>
+    <input id="speechRate" type="range" min="0.6" max="1.2" step="0.04" value="0.88">
+    <p>تُحفظ السرعة على هذا الجهاز، ويعتمد الصوت المتاح على المتصفح.</p>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./words.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
