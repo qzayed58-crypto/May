@@ -65009,7 +65009,7 @@ window.WORDS = [
       ],
       [
         "Bisa mengantar paket ini ke rumahnya?",
-        "هل يمكنك توصيل هذه الطرد إلى بيته؟"
+        "هل يمكنك توصيل هذا الطرد إلى بيته؟"
       ],
       [
         "Dia mengantar ibunya ke dokter.",
