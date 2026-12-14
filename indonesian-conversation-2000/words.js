@@ -62896,8 +62896,8 @@ window.WORDS = [
     "usage": "تُستخدم في المحادثة لتقديم سبب أو تفسير، وغالباً تأتي في بداية الجملة الثانية.",
     "examples": [
       [
-        "Aku tidak ikut, soalnya sedang sakit.",
-        "لن أشارك لأنني مريض."
+        "Aku tidak ikut, soalnya sedang kurang sehat.",
+        "لن أشارك لأنني لست بصحة جيدة."
       ],
       [
         "Kita harus cepat, soalnya tokonya mau tutup.",
@@ -62930,8 +62930,8 @@ window.WORDS = [
     "usage": "تُستخدم في الحديث لربط النتيجة بما قيل قبلها، وأحياناً للتنبيه أو اللوم الخفيف.",
     "examples": [
       [
-        "Aku sudah bilang dari tadi, makanya kamu harus bawa payung.",
-        "لقد أخبرتك منذ قليل، ولهذا عليك أن تحضر مظلة."
+        "Aku sudah bilang dari tadi. Makanya, bawa payung.",
+        "لقد أخبرتك منذ قليل؛ لذلك أحضر مظلة."
       ],
       [
         "Jalannya licin, makanya hati-hati.",
@@ -63036,12 +63036,12 @@ window.WORDS = [
         "أستأذنكم الآن، فقد تأخر الوقت."
       ],
       [
-        "Dia pamit kepada tuan rumah sebelum pulang.",
-        "استأذن المضيف قبل العودة."
+        "Sebelum pulang, dia pamit kepada tuan rumah.",
+        "قبل العودة، استأذن المضيف."
       ],
       [
-        "Aku harus pamit karena besok kerja.",
-        "يجب أن أستأذن لأن لدي عملاً غداً."
+        "Aku harus pamit karena besok mulai kerja pagi.",
+        "يجب أن أستأذن لأنني سأبدأ العمل مبكراً غداً."
       ]
     ],
     "related": [
@@ -63066,16 +63066,16 @@ window.WORDS = [
     "usage": "تُستخدم عندما تطلب من شخص أن يحتفظ بشيء لك أو يشتريه أو يوصله نيابة عنك.",
     "examples": [
       [
-        "Tolong titip tas saya sebentar.",
-        "من فضلك احتفظ بحقيبتي قليلاً."
+        "Bisa titip tas saya sebentar?",
+        "هل يمكنك الاحتفاظ بحقيبتي قليلاً؟"
       ],
       [
-        "Aku titip beli kopi, ya.",
-        "أرجو أن تشتري لي قهوة معك."
+        "Aku titip beli kopi satu, ya.",
+        "أرجو أن تشتري لي كوب قهوة معك."
       ],
       [
-        "Dia menitipkan kunci kepada tetangganya.",
-        "أودع المفتاح لدى جاره."
+        "Dia menitipkan kunci rumah kepada tetangganya.",
+        "أودع مفتاح البيت لدى جاره."
       ]
     ],
     "related": [
@@ -63210,8 +63210,8 @@ window.WORDS = [
         "سأمرّ على المتجر قبل العودة."
       ],
       [
-        "Dia mampir sebentar untuk mengambil buku.",
-        "مرّ قليلاً ليأخذ الكتاب."
+        "Kalau lewat daerah sini, mampir saja.",
+        "إذا مررت بهذه المنطقة، فتعال لزيارتنا."
       ]
     ],
     "related": [
@@ -63338,16 +63338,16 @@ window.WORDS = [
     "usage": "تُستخدم عندما يتبادل الأشخاص القيام بشيء أو يأخذ كل واحد دوره.",
     "examples": [
       [
-        "Kita menyetir bergantian agar tidak lelah.",
-        "سنتناوب على القيادة حتى لا نتعب."
+        "Kita gantian menyetir supaya tidak cepat lelah.",
+        "سنتناوب على القيادة حتى لا نتعب بسرعة."
       ],
       [
         "Sekarang giliran kamu, nanti kita gantian.",
         "حان دورك الآن، ثم نتبادل الأدوار."
       ],
       [
-        "Mereka memakai kamar mandi secara bergantian.",
-        "يتناوبون على استخدام الحمام."
+        "Kalau kamu sudah selesai, kita gantian pakai komputer.",
+        "عندما تنتهي، نتناوب على استخدام الحاسوب."
       ]
     ],
     "related": [
@@ -63581,11 +63581,11 @@ window.WORDS = [
       ],
       [
         "Kalau tamu datang, sajikan makanan seadanya.",
-        "إذا جاء الضيوف، فقدم ما هو متاح من الطعام."
+        "إذا جاء الضيوف، فقدّم ما هو متاح من الطعام."
       ],
       [
-        "Kami tinggal di penginapan sederhana dengan fasilitas seadanya.",
-        "أقمنا في نُزل بسيط بإمكانات محدودة."
+        "Dia tetap tersenyum meski hidupnya sederhana dan serba seadanya.",
+        "ظل مبتسماً رغم أن حياته بسيطة وإمكاناته محدودة."
       ]
     ],
     "related": [
@@ -63644,16 +63644,16 @@ window.WORDS = [
     "usage": "تُستخدم لربط فعل بمدة استمرار ظرف أو حالة معينة.",
     "examples": [
       [
-        "Selagi menunggu, aku membaca buku.",
-        "أقرأ كتاباً أثناء الانتظار."
+        "Selagi menunggu bus, kita duduk di sini.",
+        "لنجلس هنا بينما ننتظر الحافلة."
       ],
       [
         "Selagi masih ada waktu, mari kita bicara.",
         "ما دام هناك وقت، فلنتحدث."
       ],
       [
-        "Kamu bisa tinggal di sini selagi perlu.",
-        "يمكنك البقاء هنا ما دمت تحتاج إلى ذلك."
+        "Kamu boleh memakai mobil ini selagi saya di kantor.",
+        "يمكنك استخدام هذه السيارة ما دمت في المكتب."
       ]
     ],
     "related": [
@@ -63746,16 +63746,16 @@ window.WORDS = [
     "usage": "تعبير دارج شائع لوصف الضيق أو الملل أو الانزعاج في الحديث غير الرسمي.",
     "examples": [
       [
-        "Aku bete menunggu terlalu lama.",
-        "أنا متضايق من طول الانتظار."
+        "Aku bete karena harus menunggu lama.",
+        "أنا متضايق لأن عليّ الانتظار طويلاً."
       ],
       [
-        "Dia sedang bete karena pekerjaannya banyak.",
-        "إنه متضايق لأن لديه أعمالاً كثيرة."
+        "Dia lagi bete, jadi biarkan dia istirahat dulu.",
+        "إنه متضايق الآن، لذا دعه يستريح أولاً."
       ],
       [
-        "Jangan bete, kita cari tempat lain.",
-        "لا تنزعج، لنبحث عن مكان آخر."
+        "Jangan bete, kita masih punya banyak waktu.",
+        "لا تنزعج، فما زال لدينا وقت كثير."
       ]
     ],
     "related": [
@@ -63849,15 +63849,15 @@ window.WORDS = [
     "examples": [
       [
         "Saya sudah membayar separuh, selebihnya besok.",
-        "دفعت النصف، والباقي غداً."
+        "دفعت النصف، وسأدفع الباقي غداً."
       ],
       [
         "Selebihnya terserah kamu.",
         "أما الباقي فالأمر متروك لك."
       ],
       [
-        "Dia mengurus makanan, selebihnya saya siapkan.",
-        "هو يتولى الطعام، وأنا أجهز الباقي."
+        "Saya urus tiketnya, selebihnya kamu yang atur.",
+        "سأتولى التذاكر، وأنت رتّب بقية الأمور."
       ]
     ],
     "related": [
@@ -63916,16 +63916,16 @@ window.WORDS = [
     "usage": "تُستخدم عند طلب دفع مال مستحق أو تذكير شخص بدين أو فاتورة.",
     "examples": [
       [
-        "Pemilik kos menagih uang sewa.",
-        "يطالب صاحب السكن بدفع الإيجار."
+        "Pemilik kos menagih uang sewa bulan ini.",
+        "يطالب صاحب السكن بإيجار هذا الشهر."
       ],
       [
         "Saya harus menagih uang yang dia pinjam.",
         "يجب أن أطالب بالمال الذي اقترضه."
       ],
       [
-        "Jangan lupa menagih pembayaran pelanggan.",
-        "لا تنسَ مطالبة الزبون بالدفع."
+        "Pihak toko menagih pembayaran yang belum lunas.",
+        "يطالب المتجر بسداد المبلغ المتبقي."
       ]
     ],
     "related": [
@@ -63958,8 +63958,8 @@ window.WORDS = [
         "نحتاج إلى إعادة ملء ماء الشرب."
       ],
       [
-        "Dia mengisi ulang kartu transportasinya.",
-        "أعاد شحن بطاقة المواصلات."
+        "Dia mengisi ulang kartu transportasinya sebelum naik bus.",
+        "أعاد شحن بطاقة المواصلات قبل ركوب الحافلة."
       ]
     ],
     "related": [
@@ -63984,16 +63984,16 @@ window.WORDS = [
     "usage": "تُستخدم كثيراً في الحديث اليومي عند مراجعة شيء أو التأكد منه، مثل الوقت أو الرسائل أو الحجز.",
     "examples": [
       [
-        "Aku mau mengecek jadwal kereta.",
-        "أريد التحقق من جدول القطار."
+        "Aku mau mengecek jadwal kereta sebelum berangkat.",
+        "أريد التحقق من جدول القطار قبل الانطلاق."
       ],
       [
-        "Tolong cek apakah pintunya sudah terkunci.",
-        "من فضلك تحقق هل الباب مقفل."
+        "Sebelum tidur, dia mengecek pintu dan jendela.",
+        "قبل النوم، يتفقد الأبواب والنوافذ."
       ],
       [
-        "Dia mengecek pesan di ponselnya.",
-        "يتحقق من الرسائل في هاتفه."
+        "Saya akan mengecek pesan setelah rapat.",
+        "سأراجع الرسائل بعد الاجتماع."
       ]
     ],
     "related": [
@@ -64256,16 +64256,16 @@ window.WORDS = [
     "usage": "تأتي غالباً بعد اسم الإشارة أو في نهاية الكلام للتنبيه إلى شيء معروف أو ظاهر.",
     "examples": [
       [
-        "Itu tuh rumah teman saya.",
-        "ذلك هو بيت صديقي."
+        "Tuh, ada kucing di depan rumah!",
+        "انظر، هناك قطة أمام البيت!"
       ],
       [
-        "Itu tuh yang saya cari.",
-        "هذا هو الشيء الذي أبحث عنه."
+        "Aku sudah bilang begitu, tuh.",
+        "ألم أقل لك ذلك؟"
       ],
       [
-        "Lihat tuh, busnya datang.",
-        "انظر، الحافلة وصلت."
+        "Lihat tuh, temanmu sudah datang.",
+        "انظر، صديقك قد وصل."
       ]
     ],
     "related": [
@@ -64284,36 +64284,36 @@ window.WORDS = [
     ]
   },
   {
-    "word": "lah",
-    "meaning": "أداة للتوكيد أو الحثّ بحسب السياق",
-    "category": "المحادثة اليومية (غير رسمي)",
-    "usage": "تُلحق بالكلمة أو الفعل في الكلام غير الرسمي لتقوية الطلب أو التأكيد، ولا تُترجم دائماً بكلمة مستقلة.",
+    "word": "barusan",
+    "meaning": "قبل قليل؛ للتو",
+    "category": "المحادثة اليومية",
+    "usage": "تُستخدم للإشارة إلى شيء حدث منذ وقت قصير جداً، وغالباً تأتي قبل الفعل أو بعده.",
     "examples": [
       [
-        "Pergilah sekarang kalau sudah siap.",
-        "اذهب الآن إن كنت مستعداً."
+        "Aku barusan bertemu dengan tetanggamu.",
+        "التقيت بجارك قبل قليل."
       ],
       [
-        "Sudahlah, jangan bertengkar lagi.",
-        "كفى، لا تتشاجروا بعد الآن."
+        "Dia menelepon saya barusan.",
+        "اتصل بي للتو."
       ],
       [
-        "Pilihlah yang kamu suka.",
-        "اختر ما يعجبك."
+        "Tadi siapa yang datang? Temanmu barusan.",
+        "من الذي جاء قبل قليل؟ صديقك للتو."
       ]
     ],
     "related": [
       [
-        "sudahlah",
-        "كفى؛ دع الأمر"
+        "tadi",
+        "قبل قليل؛ منذ وقت"
       ],
       [
-        "silakan",
-        "تفضل"
+        "baru saja",
+        "للتو"
       ],
       [
-        "pilih",
-        "اختر"
+        "sekarang",
+        "الآن"
       ]
     ]
   },
@@ -64392,16 +64392,16 @@ window.WORDS = [
     "usage": "صيغة محكية شائعة من seperti، تُستخدم للتشبيه أو تقريب وصف شيء في الحديث.",
     "examples": [
       [
-        "Wajahnya kayak ayahnya.",
-        "وجهه يشبه وجه أبيه."
+        "Wajah anak itu kayak ibunya.",
+        "وجه ذلك الطفل يشبه وجه أمه."
       ],
       [
         "Rasanya kayak di rumah sendiri.",
         "أشعر وكأنني في بيتي."
       ],
       [
-        "Jangan ngomong kayak begitu.",
-        "لا تتحدث بهذه الطريقة."
+        "Bentuk awan itu kayak kapas.",
+        "شكل تلك السحابة يشبه القطن."
       ]
     ],
     "related": [
@@ -64426,8 +64426,8 @@ window.WORDS = [
     "usage": "صيغة محكية من begitu، تُستخدم للإشارة إلى طريقة أو حالة سبق ذكرها.",
     "examples": [
       [
-        "Jangan lakukan gitu lagi.",
-        "لا تفعل ذلك مرة أخرى."
+        "Jangan gitu lagi, ya.",
+        "لا تفعل ذلك مرة أخرى، اتفقنا؟"
       ],
       [
         "Oh, gitu ceritanya.",
@@ -64804,7 +64804,7 @@ window.WORDS = [
         "سأذهب لأخذ الحقيبة أولاً."
       ],
       [
-        "Tolong ngambilkan air untuk ibu.",
+        "Tolong ambilkan air untuk ibu.",
         "من فضلك أحضر ماءً لأمي."
       ],
       [
@@ -64876,8 +64876,8 @@ window.WORDS = [
         "سألني عن عنوان بيتي."
       ],
       [
-        "Kalau tidak tahu, nanya saja.",
-        "إذا كنت لا تعرف، فاسأل فحسب."
+        "Kalau masih belum jelas, kamu boleh nanya lagi.",
+        "إذا لم يكن الأمر واضحاً بعد، يمكنك أن تسأل مرة أخرى."
       ]
     ],
     "related": [
