@@ -63570,36 +63570,36 @@ window.WORDS = [
     ]
   },
   {
-    "word": "seadanya",
-    "meaning": "حسب المتاح؛ بما هو موجود",
-    "category": "المحادثة اليومية",
-    "usage": "تُستخدم عندما تقدم أو تستخدم ما هو متوفر دون تكلف أو تجهيز خاص.",
+    "word": "ribet",
+    "meaning": "معقّد؛ متعب لكثرة التفاصيل؛ مزعج",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تُستخدم كثيراً في الكلام اليومي لوصف أمر معقّد أو يحتاج إلى خطوات كثيرة ويسبب الإزعاج.",
     "examples": [
       [
-        "Kami makan seadanya di rumah.",
-        "تناولنا ما توفر في البيت."
+        "Urusan ini ribet sekali.",
+        "هذا الأمر معقّد ومزعج جداً."
       ],
       [
-        "Kalau tamu datang, sajikan makanan seadanya.",
-        "إذا جاء الضيوف، فقدّم ما هو متاح من الطعام."
+        "Cara daftar di aplikasi itu agak ribet.",
+        "طريقة التسجيل في ذلك التطبيق معقّدة بعض الشيء."
       ],
       [
-        "Dia tetap tersenyum meski hidupnya sederhana dan serba seadanya.",
-        "ظل مبتسماً رغم أن حياته بسيطة وإمكاناته محدودة."
+        "Jangan bikin masalah jadi ribet.",
+        "لا تجعل المشكلة أكثر تعقيداً."
       ]
     ],
     "related": [
       [
-        "apa adanya",
-        "كما هو؛ دون تكلف"
+        "rumit",
+        "معقّد"
+      ],
+      [
+        "repot",
+        "متعب؛ يسبب عناء"
       ],
       [
         "sederhana",
         "بسيط"
-      ],
-      [
-        "tersedia",
-        "متاح"
       ]
     ]
   },
@@ -63842,36 +63842,36 @@ window.WORDS = [
     ]
   },
   {
-    "word": "selebihnya",
-    "meaning": "ما تبقى؛ الباقي",
-    "category": "المحادثة اليومية",
-    "usage": "تُستخدم للإشارة إلى الجزء المتبقي بعد أخذ جزء أو إنجاز شيء.",
+    "word": "lagian",
+    "meaning": "ثم إن؛ وفوق ذلك؛ على أي حال",
+    "category": "المحادثة اليومية (غير رسمي)",
+    "usage": "تُستخدم لإضافة سبب أو حجة أخرى، أو لتبرير موقف في الحديث اليومي، ويتحدد معناها بالسياق.",
     "examples": [
       [
-        "Saya sudah membayar separuh, selebihnya besok.",
-        "دفعت النصف، وسأدفع الباقي غداً."
+        "Aku tidak mau pergi. Lagian, cuacanya buruk.",
+        "لا أريد الذهاب؛ ثم إن الطقس سيئ."
       ],
       [
-        "Selebihnya terserah kamu.",
-        "أما الباقي فالأمر متروك لك."
+        "Lagian, kita masih punya banyak waktu.",
+        "وفوق ذلك، ما زال لدينا وقت كثير."
       ],
       [
-        "Saya urus tiketnya, selebihnya kamu yang atur.",
-        "سأتولى التذاكر، وأنت رتّب بقية الأمور."
+        "Kenapa kamu marah? Lagian aku cuma bercanda.",
+        "لماذا أنت غاضب؟ أنا كنت أمزح على أي حال."
       ]
     ],
     "related": [
       [
-        "sisanya",
-        "الباقي"
+        "selain itu",
+        "بالإضافة إلى ذلك"
       ],
       [
-        "sisa",
-        "بقية"
+        "pula",
+        "أيضاً"
       ],
       [
-        "sebagian",
-        "جزء"
+        "toh",
+        "على أي حال؛ أليس كذلك"
       ]
     ]
   },
@@ -64298,8 +64298,8 @@ window.WORDS = [
         "اتصل بي للتو."
       ],
       [
-        "Tadi siapa yang datang? Temanmu barusan.",
-        "من الذي جاء قبل قليل؟ صديقك للتو."
+        "Aku melihat dia barusan di depan toko.",
+        "رأيته قبل قليل أمام المتجر."
       ]
     ],
     "related": [
@@ -64559,7 +64559,7 @@ window.WORDS = [
     "word": "gapapa",
     "meaning": "لا بأس؛ لا مشكلة",
     "category": "المحادثة اليومية (غير رسمي)",
-    "usage": "صيغة محكية مختصرة من tidak apa-apa، تُستخدم للطمأنة أو قبول الاعتذار.",
+    "usage": "اختصار كتابي محكي لعبارة tidak apa-apa، شائع في الرسائل والمحادثات غير الرسمية بمعنى «لا بأس». في الكتابة القياسية تُكتب tidak apa-apa.",
     "examples": [
       [
         "Gapapa, saya tidak marah.",
