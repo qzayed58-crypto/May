@@ -7208,8 +7208,8 @@ window.WORDS = [
         "تعال لإحضاري من المطار من فضلك."
       ],
       [
-        "Dia menjemput anaknya dari sekolah.",
-        "ذهب لإحضار طفله من المدرسة."
+        "Besok pagi, tolong jemput adik di rumah nenek.",
+        "غداً صباحاً، من فضلك اذهب لإحضار أخي الأصغر من بيت جدتي."
       ],
       [
         "Saya akan jemput kamu jam tujuh.",
@@ -17390,8 +17390,8 @@ window.WORDS = [
         "انحشر إصبعي في الباب."
       ],
       [
-        "Dia memakai cincin di jari manis.",
-        "يرتدي خاتماً في البنصر."
+        "Anak kecil itu melukai jarinya saat bermain.",
+        "جرح ذلك الطفل إصبعه أثناء اللعب."
       ],
       [
         "Hitung dengan jari jika sulit mengingat angka.",
@@ -19192,8 +19192,8 @@ window.WORDS = [
         "لا تُحدث ضجيجاً في المكتبة، حسناً؟"
       ],
       [
-        "Jangan lupa membawa payung hari ini.",
-        "لا تنسَ إحضار المظلة اليوم."
+        "Jangan menaruh tas di lantai yang basah.",
+        "لا تضع الحقيبة على الأرض المبللة."
       ],
       [
         "Jangan memaksakan diri kalau badan terasa lelah.",
@@ -50722,8 +50722,8 @@ window.WORDS = [
         "يبرق خاتم أمي الذهبي تحت ضوء المصباح."
       ],
       [
-        "Dia memakai cincin di jari manis.",
-        "ترتدي خاتماً في بنصرها."
+        "Dia memakai cincin pemberian ibunya.",
+        "ترتدي خاتماً أهدتها إياه أمها."
       ],
       [
         "Cincin pernikahan disimpan di kotak merah kecil berlapis beludru.",
@@ -58986,8 +58986,8 @@ window.WORDS = [
     "usage": "المدينة الرئيسة للدولة أو المحافظة، وتُكتب كلمتين منفصلتين.",
     "examples": [
       [
-        "Jakarta adalah ibu kota Indonesia.",
-        "جاكرتا عاصمة إندونيسيا."
+        "Kami tiba di ibu kota menjelang malam.",
+        "وصلنا إلى العاصمة قبيل المساء."
       ],
       [
         "Ibu kota baru dibangun secara bertahap.",
