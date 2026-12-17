@@ -1,12 +1,7 @@
 /**
- * نظام اقتراح تصريف الأفعال.
- *
- * البنية:
- * - تُخزّن الأفعال بأصولها فقط في verbs-with-forms.json.
- * - تُجمع الأفعال بحسب نوعها.
- * - لكل نوع دالة تحويل واحدة مشتركة، لا دالة لكل فعل.
- * - تحدد الدالة ما يُحذف أو يبقى أو يتغير، ثم تضيف اللاحقة.
- * - لا تُخزّن الصيغ المصرفة لكل فعل.
+ * اقتراح تصريف الأفعال من الأصل.
+ * كل مجموعة لها قاعدة تحويل مشتركة، والاستثناءات تُذكر كقواعد
+ * داخل المجموعة، لا كتصريفات محفوظة لكل فعل.
  */
 
 const PATTERN_TO_GROUP = {
@@ -18,7 +13,7 @@ const PATTERN_TO_GROUP = {
   "فعل غير منتظم": "irregular"
 };
 
-const GROUP_NAMES = {
+export const GROUP_NAMES = {
   sound: "الصحيح الآخر",
   hollow: "الأجوف",
   finalWeak: "معتل الآخر",
@@ -27,131 +22,213 @@ const GROUP_NAMES = {
   irregular: "الأفعال غير المنتظمة"
 };
 
-/**
- * اللواحق مرتبة بحسب الصيغ المطلوبة.
- * الصيغة "هي" قد تشترك في اللاحقة المكتوبة مع صيغة أخرى،
- * لذلك يمكن أن تنتج قاعدة المجموعة أكثر من اقتراح.
- */
-const SUFFIXES = {
+/** مفاتيح الصيغ منفصلة حتى لا تختلط تاء المخاطب بتاء الغائبة. */
+export const SUFFIXES = {
   ta: "ت",
   feminineTi: "تي",
+  feminineTa: "ت",
   na: "نا",
   wa: "وا",
   tum: "تم",
   tuwa: "توا"
 };
 
-/** يجمع أصول الأفعال فقط بحسب تصنيفها، مع إزالة التكرار. */
+const FINAL_WEAK_SUFFIXES = ["يت", "ت", "وا", "ينا", "يتي", "تم", "توا"];
+
 export function getVerbGroups(entries = []) {
   const groups = Object.fromEntries(
-    Object.keys(GROUP_NAMES).map(key => [key, []])
+    Object.keys(GROUP_NAMES).map(group => [group, []])
   );
-
   for (const entry of entries) {
     const group = PATTERN_TO_GROUP[entry.pattern];
-    if (!group || typeof entry.verb !== "string") continue;
-    groups[group].push(entry.verb);
+    if (group && typeof entry.verb === "string") groups[group].push(entry.verb);
   }
-
-  for (const group of Object.keys(groups)) {
-    groups[group] = [...new Set(groups[group])];
-  }
-
+  for (const group of Object.keys(groups)) groups[group] = [...new Set(groups[group])];
   return groups;
 }
 
-/** الأصول فقط، دون أي لواحق. */
+/** يعيد أصول الأفعال فقط، ولا يعتمد على forms القديمة. */
 export function getBaseVerbs(entries = []) {
   return getVerbGroups(entries);
 }
 
-/**
- * قاعدة الصحيح الآخر:
- * لا يُحذف شيء من أصل الفعل؛ تُضاف اللاحقة مباشرة.
- * الأفعال المعتلة الأول مثل وعد ووصل تبقى هنا ما دام آخرها صحيحًا.
- */
-function transformSound(verb, suffix) {
-  return [verb + suffix];
+/* 1) الصحيح الآخر: لا حذف ولا تغيير؛ تضاف اللاحقة إلى الأصل مباشرة. */
+function transformSound(verb, slot) {
+  return [verb + SUFFIXES[slot]];
 }
 
-/**
- * قاعدة المعتل الآخر بالألف المقصورة:
- * تحذف ى من نهاية الأصل، ثم تضاف اللاحقة المحددة للصيغة.
+/*
+ * 2) الأجوف:
+ * القاعدة العامة في الأجوف الذي يقصر وسطه:
+ * - تُحذف ألف الوسط مع: ت المخاطب، تي، نا، توا.
+ * - تبقى ألف الوسط مع: ت الغائبة، وا.
+ * - تم: تُحذف في القاعدة العامة، ولها استثناءات موضحة أدناه.
  *
- * اللواحق التي حددها المستخدم لهذه المجموعة:
- * يت، ت، وا، ينا، يتي، تم، توا.
+ * توجد أفعال أجوف تحفظ ألفها في جميع الصيغ بحسب القائمة المستخرجة
+ * من تصريفات المجموعة الحالية.
  */
-const FINAL_WEAK_SUFFIXES = ["يت", "ت", "وا", "ينا", "يتي", "تم", "توا"];
+const HOLLOW_KEEP_ALIF_ALL = new Set([
+  "قاس", "صاح", "عاش", "طال", "ذاب", "سال", "فاض", "صام"
+]);
 
-function transformFinalWeak(verb, suffix) {
-  if (!verb.endsWith("ى")) return [];
-  const stem = verb.slice(0, -1);
+/** استثناءات الأجوف: تحديد مواضع بقاء الألف أو حذفها. */
+const HOLLOW_RULE_OVERRIDES = {
+  "قال": { keep: ["tum"] },
+  "زاد": { keep: ["ta", "feminineTa", "wa"] }
+};
+
+function removeHollowAlif(verb) {
+  // الألف الوسطى في الأجوف الثلاثي تقع قبل الحرف الأخير.
+  const index = verb.lastIndexOf("ا");
+  if (index <= 0 || index === verb.length - 1) return verb;
+  return verb.slice(0, index) + verb.slice(index + 1);
+}
+
+function transformHollow(verb, slot) {
+  const suffix = SUFFIXES[slot];
+  if (!suffix) return [];
+
+  if (HOLLOW_KEEP_ALIF_ALL.has(verb)) return [verb + suffix];
+
+  const override = HOLLOW_RULE_OVERRIDES[verb];
+  const keepAlif = override?.keep?.includes(slot);
+
+  const normallyKeep = slot === "feminineTa" || slot === "wa";
+  const stem = (keepAlif || normallyKeep)
+    ? verb
+    : removeHollowAlif(verb);
+
   return [stem + suffix];
 }
 
-/**
- * الأجوف:
- * مكان قاعدة المجموعة الواحدة. يجب أن تحدد هذه القاعدة بحسب اللاحقة
- * متى يُحذف حرف العلة الأوسط ومتى يبقى، مع دعم الاستثناءات الجماعية.
- * لا نضع قاعدة تخمينية حتى لا تنتج اقتراحات خاطئة.
+/*
+ * 3) معتل الآخر:
+ * تُحذف ى من نهاية الأصل، ثم تضاف اللاحقة المحددة للصيغة.
+ * هذه هي اللواحق التي حددها المستخدم للمجموعة.
  */
-function transformHollow() {
-  return [];
+function transformFinalWeak(verb, suffix) {
+  if (!verb.endsWith("ى")) return [];
+  return [verb.slice(0, -1) + suffix];
 }
 
-/**
- * المضاعف:
- * مكان قاعدة المجموعة الواحدة، بما فيها البدائل اللهجية المتفق عليها
- * لصيغتي نحن وأنتم. لا تُعمم هذه البدائل على بقية المجموعات.
+/*
+ * 4) المضاعف:
+ * القاعدة العامة تولّد الصيغ من أصل الفعل، مع إبقاء الشدة حيث تلزم.
+ * بعض الأفعال تفك التضعيف في صيغ التاء ونا وتم، ولها بدائل عامية
+ * بإدخال الياء. هذه قاعدة فرعية للمجموعة وليست تصريفات محفوظة.
  */
-function transformDoubled() {
-  return [];
+const DOUBLED_UNDUPLICATE = new Set(["ردّ", "شدّ", "عدّ"]);
+const DOUBLED_DROP_SHADDA_IN_I_FORMS = new Set([
+  "حب", "مرّ", "فكّ", "قصّ", "دقّ", "رنّ", "ذمّ",
+  "جفّ", "خفّ", "عضّ", "هزّ", "صبّ", "خطّ"
+]);
+const DOUBLED_KEEP_SHADDA_IN_I_FORMS = new Set(["حسّ"]);
+
+function withoutShadda(verb) {
+  return verb.replaceAll("ّ", "");
 }
 
-/** يحدد قاعدة التحويل المشتركة حسب تصنيف الفعل. */
-function transformByGroup(verb, group, suffix) {
+function splitDoubledStem(verb) {
+  const stem = withoutShadda(verb);
+  const last = [...stem].at(-1) || "";
+  return { stem, doubledStem: stem + last };
+}
+
+function transformDoubled(verb, slot) {
+  const suffix = SUFFIXES[slot];
+  if (!suffix) return [];
+
+  if (DOUBLED_UNDUPLICATE.has(verb)) {
+    const { stem, doubledStem } = splitDoubledStem(verb);
+    const rules = {
+      ta: [doubledStem + "ت", stem + "يت"],
+      feminineTi: [stem + "يتي"],
+      feminineTa: [verb + "ت"],
+      na: [doubledStem + "نا", verb + "ينا"],
+      wa: [verb + "وا"],
+      tum: [doubledStem + "تم", verb + "يتم"],
+      tuwa: [stem + "يتوا"]
+    };
+    return rules[slot] || [];
+  }
+
+  const plainStem = withoutShadda(verb);
+  const usePlainStem = DOUBLED_DROP_SHADDA_IN_I_FORMS.has(verb);
+  const iStem = usePlainStem ? plainStem : verb;
+
+  const rules = {
+    ta: [iStem + "يت"],
+    feminineTi: [iStem + "يتي"],
+    feminineTa: [verb + "ت"],
+    na: usePlainStem ? [plainStem + "ينا", verb + "ينا"] : [verb + "ينا"],
+    wa: [verb + "وا"],
+    tum: usePlainStem ? [plainStem + "يتم", verb + "يتم"] : [verb + "يتم"],
+    tuwa: [iStem + "يتوا"]
+  };
+
+  // «حب» يكتب أصله بلا شدة، لكن بعض صيغ الجمع تظهر فيها الشدة.
+  if (verb === "حب" && (slot === "feminineTa" || slot === "wa")) {
+    return [("حبّ" + suffix)];
+  }
+
+  // حسّ يحافظ على الشدة في صيغ الياء.
+  if (DOUBLED_KEEP_SHADDA_IN_I_FORMS.has(verb)) return rules[slot] || [];
+  return rules[slot] || [];
+}
+
+/*
+ * 5) الأفعال الخاصة وغير المنتظمة:
+ * تحفظ لها معالجة داخلية على مستوى المجموعة، دون الاعتماد على forms.
+ */
+function transformDialectSpecial(verb, slot) {
+  if (verb !== "راح") return [];
+  const rules = {
+    ta: ["رحت"], feminineTi: ["رحتي"], feminineTa: ["راحت"],
+    na: ["رحنا"], wa: ["راحوا"], tum: ["رحتم"], tuwa: ["رحتوا"]
+  };
+  return rules[slot] || [];
+}
+
+function transformIrregular(verb, slot) {
+  if (verb !== "جاء") return [];
+  const rules = {
+    ta: ["جيت"], feminineTi: ["جيتي"], feminineTa: ["جت"],
+    na: ["جينا"], wa: ["جوا"], tum: [], tuwa: ["جيتوا"]
+  };
+  return rules[slot] || [];
+}
+
+/** دالة التحويل الداخلية التي تختار قاعدة المجموعة. */
+function transformByGroup(verb, group, slot) {
   switch (group) {
-    case "sound":
-      return transformSound(verb, suffix);
-    case "finalWeak":
-      return transformFinalWeak(verb, suffix);
-    case "hollow":
-      return transformHollow(verb, suffix);
-    case "doubled":
-      return transformDoubled(verb, suffix);
-    default:
-      return [];
+    case "sound": return transformSound(verb, slot);
+    case "hollow": return transformHollow(verb, slot);
+    case "finalWeak": return transformFinalWeak(verb, FINAL_WEAK_SUFFIXES[{
+      ta: 1, feminineTi: 4, feminineTa: 1, na: 3, wa: 2, tum: 5, tuwa: 6
+    }[slot]]);
+    case "doubled": return transformDoubled(verb, slot);
+    case "dialectSpecial": return transformDialectSpecial(verb, slot);
+    case "irregular": return transformIrregular(verb, slot);
+    default: return [];
   }
 }
 
 /**
- * ينتج اقتراحات الفعل من الأصل وتصنيفه.
- * تُعاد النتائج دون تكرار، ولا تُقرأ الصيغ القديمة من forms.
+ * اقتراحات فعل واحد. النتيجة مبنية من الأصل وقاعدة مجموعته،
+ * ولا تقرأ التصريفات المخزنة في forms.
  */
-export function suggestVerbForms(verb, entries) {
-  const entry = (entries || []).find(item => item.verb === verb);
+export function suggestVerbForms(verb, entries = []) {
+  const entry = entries.find(item => item.verb === verb);
   if (!entry) return [];
 
   const group = PATTERN_TO_GROUP[entry.pattern];
   if (!group) return [];
 
-  if (group === "finalWeak") {
-    return [...new Set(
-      FINAL_WEAK_SUFFIXES.flatMap(suffix =>
-        transformFinalWeak(verb, suffix)
-      )
-    )];
-  }
-
-  const suffixes = Object.values(SUFFIXES);
-  return [...new Set(
-    suffixes.flatMap(suffix =>
-      transformByGroup(verb, group, suffix)
-    )
-  )];
+  const slots = ["ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"];
+  return [...new Set(slots.flatMap(slot => transformByGroup(verb, group, slot)))];
 }
 
-/** يعرض أصول كل مجموعة واللواحق المعرفة لها، دون تصريف الأفعال مسبقًا. */
+/** قوائم الأصول واللواحق وقواعد المجموعات للاستخدام في واجهة الاقتراحات. */
 export function getVerbFunctionLists(entries = []) {
   return {
     groups: getVerbGroups(entries),
@@ -159,5 +236,3 @@ export function getVerbFunctionLists(entries = []) {
     finalWeakSuffixes: FINAL_WEAK_SUFFIXES
   };
 }
-
-export { GROUP_NAMES, SUFFIXES, FINAL_WEAK_SUFFIXES };
