@@ -178,8 +178,17 @@ function transformDoubled(verb, slot) {
   };
 
   // «حب» يكتب أصله بلا شدة، لكن بعض صيغ الجمع تظهر فيها الشدة.
-  if (verb === "حب" && (slot === "feminineTa" || slot === "wa")) {
-    return [("حبّ" + suffix)];
+  if (verb === "حب") {
+    const loveRules = {
+      ta: ["حبيت"],
+      feminineTi: ["حبيتي"],
+      feminineTa: ["حبّت"],
+      na: ["حبينا", "حبّينا"],
+      wa: ["حبّوا"],
+      tum: ["حبيتم", "حبّيتم"],
+      tuwa: ["حبيتوا"]
+    };
+    return loveRules[slot] || [];
   }
 
   // حسّ يحافظ على الشدة في صيغ الياء.
