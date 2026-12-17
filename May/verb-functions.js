@@ -435,7 +435,7 @@ function transformSound(verb, slot) {
   "اعترف",
   "شهد",
   "أقسم",
-  "حلف"
+  "حلف",
   "استيقظ",
   "نهض",
   "سهر",
@@ -601,6 +601,21 @@ function transformSound(verb, slot) {
   "تكيّف",
   "تهاوش",
   "تعارك",
+  "جرف",
+  "صفّف",
+  "سلخ",
+  "حلب",
+  "حرث",
+  "غرز",
+  "أرشف",
+  "وثب",
+  "أبحر",
+  "انقرض",
+  "انشطر",
+  "انحسر",
+  "أسرف",
+  "ناضل",
+  "تواعد",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -643,7 +658,7 @@ function transformHollow(verb, slot) {
   "زار",
   "صام",
   "أراد",
-  "عاد"
+  "عاد",
   "ساق",
   "طار",
   "مال",
@@ -676,6 +691,14 @@ function transformHollow(verb, slot) {
   "أزال",
   "انحاز",
   "استفاد",
+  "رام",
+  "زاغ",
+  "فاق",
+  "هاب",
+  "عاب",
+  "زاح",
+  "ساح",
+  "غار",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -739,7 +762,7 @@ function transformFinalWeak(verb, suffix) {
   "غطى",
   "خبّى",
   "أخفى",
-  "تهجّى"
+  "تهجّى",
   "تأنّى",
   "اهتدى",
   "استغنى",
@@ -777,6 +800,14 @@ function transformFinalWeak(verb, suffix) {
   "تسمّى",
   "ارتقى",
   "قلى",
+  "استقصى",
+  "استوفى",
+  "تصاغى",
+  "تسامى",
+  "استعلى",
+  "تقاضى",
+  "تهادى",
+  "ارتضى",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb)) return [];
@@ -835,6 +866,10 @@ function transformDoubled(verb, slot) {
   "حطّ",
   "بلّ",
   "رشّ",
+  "غمّ",
+  "سلّ",
+  "بثّ",
+  "حثّ",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
