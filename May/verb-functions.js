@@ -960,7 +960,8 @@ function transformFinalWeak(verb, suffix) {
   "تجرّى",
   "تقهّوى",
   "غثّى",
-  "زكى",];
+  "زكى",
+  "فضى",];
   if (verb == null) return roots;
   if (!roots.includes(verb)) return [];
   if (verb.endsWith("ى")) return [verb.slice(0, -1) + suffix];
