@@ -1,14 +1,22 @@
 /**
- * قوائم الأفعال بحسب دوال التصريف.
- * كل قسم يحتوي أصول الأفعال فقط، ولا يحتوي صيغًا مصرفة.
- * تُرتب الأفعال داخل كل دالة بحسب القسم الذي تنتمي إليه.
+ * دوال تصريف الأفعال.
+ * كل دالة تجمع أصول الأفعال التي تقبل الصيغة المحددة.
+ * لا تُكتب الصيغ المصرفة هنا؛ تُخزّن الأفعال بأصولها فقط.
  *
- * الأقسام: صحيح، أجوف، ناقص، مضاعف، وأفعال خاصة/غير منتظمة.
- * مصدر الأفعال: verbs-with-forms.json؛ لا تُضاف صيغة إلا إذا كانت
- * موجودة بالفعل في قائمة صيغ الفعل.
+ * الدوال:
+ * 1) الأصل
+ * 2) ت
+ * 3) تي للمؤنث المخاطب
+ * 4) نا
+ * 5) وا
+ * 6) تم
+ * 7) توا
+ *
+ * تُقسّم الأصول داخل كل دالة بحسب قسم الفعل، لأن بعض الأقسام
+ * تحتاج إلى تغيير في بنية الفعل قبل إلحاق الحرف.
  */
 
-const SECTION_KEYS = {
+const SECTIONS = {
   "صحيح": "sound",
   "أجوف/معتل الوسط": "hollow",
   "ناقص/معتل الآخر": "finalWeak",
@@ -17,19 +25,8 @@ const SECTION_KEYS = {
   "فعل غير منتظم": "irregular"
 };
 
-// مواقع الصيغ في قائمة كل فعل داخل ملف البيانات.
-// null تعني أن هذا الموضع غير معتمد لهذا القسم.
-const FORM_INDEX = {
-  "صحيح": [0, 1, 2, null, 3, 4, 5, 6],
-  "أجوف/معتل الوسط": [0, 1, 2, 3, 4, 5, 6, 7],
-  "ناقص/معتل الآخر": [0, 1, 2, 3, 4, 5, 6, null],
-  "مضاعف": [0, 1, 3, 4, 5, 7, 8, 9, 10],
-  "فعل لهجي خاص": [0, 1, 2, 3, 4, 5, 6, 7],
-  "فعل غير منتظم": [0, 1, 2, 3, 4, 5, 6, 7]
-};
-
-function buildSectionLists(entries, slot) {
-  const sections = {
+function makeLists(entries, indexesForEntry) {
+  const result = {
     sound: [],
     hollow: [],
     finalWeak: [],
@@ -39,69 +36,110 @@ function buildSectionLists(entries, slot) {
   };
 
   for (const entry of entries || []) {
-    const section = SECTION_KEYS[entry.pattern];
-    const index = FORM_INDEX[entry.pattern]?.[slot];
+    const section = SECTIONS[entry.pattern];
+    if (!section || !Array.isArray(entry.forms)) continue;
 
-    if (!section || index == null) continue;
-    if (!Array.isArray(entry.forms) || typeof entry.forms[index] !== "string") continue;
+    const indexes = indexesForEntry(entry);
+    if (!indexes.some(index => index != null && typeof entry.forms[index] === "string")) continue;
 
-    // نخزن أصل الفعل فقط، ولا نضع الصيغة المصرفة في هذه القوائم.
-    sections[section].push(entry.verb);
+    result[section].push(entry.verb);
   }
 
-  for (const key of Object.keys(sections)) {
-    sections[key] = [...new Set(sections[key])];
+  for (const key of Object.keys(result)) {
+    result[key] = [...new Set(result[key])];
   }
-  return sections;
+  return result;
 }
 
-/** أصل الفعل كما هو، دون لاحقة. */
+/** الأصول فقط، دون أي لاحقة أو تصريف. */
 export function getBaseVerbs(entries) {
-  return buildSectionLists(entries, 0);
+  return makeLists(entries, () => [0]);
 }
 
-/** الأفعال التي تقبل صيغة التاء. */
+/** الأفعال التي تقبل لاحقة التاء. تشمل اختلاف بنية الأجوف والمضاعف. */
 export function getTaVerbs(entries) {
-  return buildSectionLists(entries, 1);
+  return makeLists(entries, entry => {
+    switch (entry.pattern) {
+      case "صحيح": return [1];
+      case "أجوف/معتل الوسط": return [1, 3];
+      case "ناقص/معتل الآخر": return [1, 3];
+      case "مضاعف": return [1, 2, 4];
+      default: return [1, 3];
+    }
+  });
 }
 
-/** أفعال المخاطبة المؤنثة: تاء بعدها ياء، مثل كتبتي. */
+/** الأفعال التي تقبل ياء المخاطبة المؤنثة: مثل كتبتي. */
 export function getFeminineTiVerbs(entries) {
-  return buildSectionLists(entries, 2);
-}
-
-/** أفعال الغائبة: تاء التأنيث، مثل كتبت. */
-export function getThirdPersonFeminineVerbs(entries) {
-  return buildSectionLists(entries, 3);
+  return makeLists(entries, entry => {
+    switch (entry.pattern) {
+      case "صحيح": return [2];
+      case "أجوف/معتل الوسط": return [2];
+      case "ناقص/معتل الآخر": return [2];
+      case "مضاعف": return [3];
+      default: return [2];
+    }
+  });
 }
 
 /** الأفعال التي تقبل نا. */
 export function getNaVerbs(entries) {
-  return buildSectionLists(entries, 4);
+  return makeLists(entries, entry => {
+    switch (entry.pattern) {
+      case "صحيح": return [3];
+      case "أجوف/معتل الوسط": return [4];
+      case "ناقص/معتل الآخر": return [4];
+      case "مضاعف": return [5, 6];
+      default: return [4];
+    }
+  });
 }
 
 /** الأفعال التي تقبل وا. */
 export function getWaVerbs(entries) {
-  return buildSectionLists(entries, 5);
+  return makeLists(entries, entry => {
+    switch (entry.pattern) {
+      case "صحيح": return [4];
+      case "أجوف/معتل الوسط": return [5];
+      case "ناقص/معتل الآخر": return [5];
+      case "مضاعف": return [7];
+      default: return [5];
+    }
+  });
 }
 
 /** الأفعال التي تقبل تم. */
 export function getTumVerbs(entries) {
-  return buildSectionLists(entries, 6);
+  return makeLists(entries, entry => {
+    switch (entry.pattern) {
+      case "صحيح": return [5];
+      case "أجوف/معتل الوسط": return [6];
+      case "ناقص/معتل الآخر": return [6];
+      case "مضاعف": return [8, 9];
+      default: return [6];
+    }
+  });
 }
 
 /** الأفعال التي تقبل توا. */
 export function getTuwaVerbs(entries) {
-  return buildSectionLists(entries, 7);
+  return makeLists(entries, entry => {
+    switch (entry.pattern) {
+      case "صحيح": return [6];
+      case "أجوف/معتل الوسط": return [7];
+      case "ناقص/معتل الآخر": return [6];
+      case "مضاعف": return [10];
+      default: return [7];
+    }
+  });
 }
 
-/** يسترجع كل الدوال في بنية واحدة؛ القيم داخل الأقسام أصول الأفعال فقط. */
+/** الدوال السبع مجتمعة؛ كل قيمة تحتوي أصول الأفعال فقط. */
 export function getAllVerbFunctionLists(entries) {
   return {
     base: getBaseVerbs(entries),
     ta: getTaVerbs(entries),
     feminineTi: getFeminineTiVerbs(entries),
-    thirdPersonFeminine: getThirdPersonFeminineVerbs(entries),
     na: getNaVerbs(entries),
     wa: getWaVerbs(entries),
     tum: getTumVerbs(entries),
