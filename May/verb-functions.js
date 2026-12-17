@@ -80,7 +80,7 @@ function transformSound(verb, slot) {
   "وافق",
   "رفض",
   "وعد",
-  "نسي",
+
   "تذكر",
   "عرف",
   "فهم",
