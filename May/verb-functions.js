@@ -928,12 +928,6 @@ function transformFinalWeak(verb, suffix) {
   "استعلى",
   "تقاضى",
   "ارتضى",
-  "انمحى",
-  "اننسى",
-  "انشرى",
-  "انثنى",
-  "انزوى",
-  "انبرى",
   "ارتوى",
   "تغاضى",
   "تجرّى",
@@ -941,6 +935,12 @@ function transformFinalWeak(verb, suffix) {
   "غثّى",
   "زكى",
   "فضى",
+  "محى",
+  "نسى",
+  "شرى",
+  "ثنى",
+  "زوى",
+  "برى",
   ];
   if (verb == null) return roots;
   if (!roots.includes(verb)) return [];
@@ -958,7 +958,7 @@ function transformFinalWeak(verb, suffix) {
 
 /* مجموعة انـ التابعة لمعتل الآخر: تستخدم قاعدة حذف ى نفسها. */
 function getFinalWeakInForms() {
-  const eligible = new Set(["حكى","بنى"]);
+  const eligible = new Set(["حكى","بنى","محى","نسى","شرى","ثنى","زوى","برى"]);
   return transformFinalWeak().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
 }
 function transformFinalWeakIn(verb, suffix) {
