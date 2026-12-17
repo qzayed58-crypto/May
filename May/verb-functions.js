@@ -1096,6 +1096,30 @@ function findGroup(verb) {
 }
 
 /** توليد صيغ فعل واحد من أصله، دون البحث في JSON أو قراءة forms. */
+/**
+ * مولّد صيغ «انـ» لفعل أصلي واحد.
+ * لا يعمل إلا إذا كان الأصل مدرجاً في مجموعة القبول الخاصة بقسمه.
+ * يستدعي دالة التصريف التابعة للقسم نفسه لتوليد صيغ الضمائر.
+ */
+export function suggestInForms(verb) {
+  const group = findGroup(verb);
+  const transforms = {
+    sound: { fn: transformSoundIn, suffixes: SLOTS },
+    hollow: { fn: transformHollowIn, suffixes: SLOTS },
+    finalWeak: { fn: transformFinalWeakIn, suffixes: FINAL_WEAK_SUFFIXES },
+    doubled: { fn: transformDoubledIn, suffixes: SLOTS },
+    dialectSpecial: { fn: transformDialectSpecialIn, suffixes: SLOTS },
+    irregular: { fn: transformIrregularIn, suffixes: SLOTS },
+    alifHamza: { fn: transformAlifHamzaIn, suffixes: SLOTS }
+  };
+  const config = transforms[group];
+  if (!config) return [];
+  return [
+    ...config.fn(verb),
+    ...config.suffixes.flatMap(suffix => config.fn(verb, suffix))
+  ];
+}
+
 export function suggestVerbForms(verb) {
   const group = findGroup(verb);
   if (!group) return [];
@@ -1107,11 +1131,7 @@ export function suggestVerbForms(verb) {
 
   if (group === "finalWeak") {
     const ordinary = FINAL_WEAK_SUFFIXES.flatMap(suffix => transformFinalWeak(verb, suffix));
-    const linked = [
-      ...transformFinalWeakIn(verb),
-      ...FINAL_WEAK_SUFFIXES.flatMap(suffix => transformFinalWeakIn(verb, suffix))
-    ];
-    return [...new Set([...ordinary, ...linked])];
+    return [...new Set([...ordinary, ...suggestInForms(verb)])];
   }
 
   const transforms = {
@@ -1123,19 +1143,7 @@ export function suggestVerbForms(verb) {
     alifHamza: transformAlifHamza
   };
   const ordinary = SLOTS.flatMap(slot => transforms[group](verb, slot));
-  const inTransforms = {
-    sound: transformSoundIn,
-    hollow: transformHollowIn,
-    finalWeak: transformFinalWeakIn,
-    doubled: transformDoubledIn,
-    dialectSpecial: transformDialectSpecialIn,
-    irregular: transformIrregularIn,
-    alifHamza: transformAlifHamzaIn
-  };
-  const linked = inTransforms[group]
-    ? [ ...inTransforms[group](verb), ...SLOTS.flatMap(slot => inTransforms[group](verb, slot)) ]
-    : [];
-  return [...new Set([...ordinary, ...linked])];
+  return [...new Set([...ordinary, ...suggestInForms(verb)])];
 }
 
 /**
