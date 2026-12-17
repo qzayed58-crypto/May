@@ -1,20 +1,11 @@
 /**
- * اقتراح تصريف الأفعال من الأصل.
- * كل مجموعة لها قاعدة تحويل مشتركة، والاستثناءات تُذكر كقواعد
- * داخل المجموعة، لا كتصريفات محفوظة لكل فعل.
+ * محرك اقتراحات الأفعال:
+ * تُخزّن أصول الأفعال فقط داخل دوال مجموعاتها.
+ * التصريفات تُولّد عند الطلب ولا تُقرأ من قوائم forms.
  */
 
-const PATTERN_TO_GROUP = {
-  "صحيح": "sound",
-  "أجوف/معتل الوسط": "hollow",
-  "ناقص/معتل الآخر": "finalWeak",
-  "مضاعف": "doubled",
-  "فعل لهجي خاص": "dialectSpecial",
-  "فعل غير منتظم": "irregular"
-};
-
 export const GROUP_NAMES = {
-  sound: "الصحيح الآخر",
+  sound: "الصحيح",
   hollow: "الأجوف",
   finalWeak: "معتل الآخر",
   doubled: "المضاعف",
@@ -22,7 +13,6 @@ export const GROUP_NAMES = {
   irregular: "الأفعال غير المنتظمة"
 };
 
-/** مفاتيح الصيغ منفصلة حتى لا تختلط تاء المخاطب بتاء الغائبة. */
 export const SUFFIXES = {
   ta: "ت",
   feminineTi: "تي",
@@ -33,85 +23,531 @@ export const SUFFIXES = {
   tuwa: "توا"
 };
 
+const SLOTS = ["ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"];
 const FINAL_WEAK_SUFFIXES = ["يت", "ت", "وا", "ينا", "يتي", "تم", "توا"];
 
-export function getVerbGroups(entries = []) {
-  const groups = Object.fromEntries(
-    Object.keys(GROUP_NAMES).map(group => [group, []])
-  );
-  for (const entry of entries) {
-    const group = PATTERN_TO_GROUP[entry.pattern];
-    if (group && typeof entry.verb === "string") groups[group].push(entry.verb);
-  }
-  for (const group of Object.keys(groups)) groups[group] = [...new Set(groups[group])];
-  return groups;
-}
-
-/** يعيد أصول الأفعال فقط، ولا يعتمد على forms القديمة. */
-export function getBaseVerbs(entries = []) {
-  return getVerbGroups(entries);
-}
-
-/* 1) الصحيح الآخر: لا حذف ولا تغيير؛ تضاف اللاحقة إلى الأصل مباشرة. */
+/* 1) الصحيح: أصول المجموعة موجودة هنا، والتصريف يُولّد بإضافة النهاية. */
 function transformSound(verb, slot) {
+  const roots = [
+  "رجع",
+  "وصل",
+  "دخل",
+  "خرج",
+  "طلع",
+  "نزل",
+  "سافر",
+  "قعد",
+  "جلس",
+  "وقف",
+  "أكل",
+  "شرب",
+  "طبخ",
+  "غسل",
+  "نظف",
+  "لبس",
+  "خلع",
+  "فتح",
+  "قفل",
+  "مسك",
+  "ترك",
+  "حط",
+  "شال",
+  "أخذ",
+  "دفع",
+  "حسب",
+  "صرف",
+  "كسب",
+  "خسر",
+  "اشتغل",
+  "درس",
+  "تعلم",
+  "علّم",
+  "قرأ",
+  "كتب",
+  "رسم",
+  "لعب",
+  "بدأ",
+  "خلص",
+  "استمر",
+  "حاول",
+  "قدر",
+  "احتاج",
+  "كره",
+  "فضّل",
+  "اختار",
+  "قرر",
+  "وافق",
+  "رفض",
+  "وعد",
+  "نسي",
+  "تذكر",
+  "عرف",
+  "فهم",
+  "ظن",
+  "فكر",
+  "زعل",
+  "فرح",
+  "ضحك",
+  "تعب",
+  "مرض",
+  "طالع",
+  "تفرج",
+  "سمع",
+  "شمّ",
+  "لمس",
+  "كان",
+  "تكلم",
+  "سأل",
+  "جاوب",
+  "سكت",
+  "انتظر",
+  "قابل",
+  "طلب",
+  "أعاد",
+  "كرر",
+  "أكمل",
+  "جهز",
+  "حضر",
+  "تأخر",
+  "استعجل",
+  "تقدم",
+  "تأكد",
+  "جرب",
+  "استخدم",
+  "أغلق",
+  "شغل",
+  "تحرك",
+  "عبر",
+  "فات",
+  "هرب",
+  "ظهر",
+  "طاح",
+  "وقع",
+  "رفع",
+  "سحب",
+  "جذب",
+  "ربط",
+  "قطع",
+  "كسر",
+  "صلح",
+  "أصلح",
+  "هدم",
+  "حفر",
+  "زرع",
+  "حصد",
+  "جمع",
+  "فرّق",
+  "وزع",
+  "خلط",
+  "فصل",
+  "رتب",
+  "نظم",
+  "نظّف",
+  "مسح",
+  "كنس",
+  "نشر",
+  "خزن",
+  "حفظ",
+  "ضيّع",
+  "فقد",
+  "وجد",
+  "دور",
+  "بحث",
+  "فتش",
+  "اكتشف",
+  "لاحظ",
+  "راقب",
+  "تابع",
+  "راجع",
+  "قارن",
+  "اختبر",
+  "فحص",
+  "وزن",
+  "سجّل",
+  "نسخ",
+  "لصق",
+  "طبع",
+  "أرسل",
+  "استلم",
+  "بعث",
+  "اتصل",
+  "حوّل",
+  "نقل",
+  "شارك",
+  "أضاف",
+  "حذف",
+  "ثبت",
+  "نزّل",
+  "حمّل",
+  "عرض",
+  "شرح",
+  "وضح",
+  "فسر",
+  "ترجم",
+  "نطق",
+  "لفظ",
+  "همس",
+  "صرخ",
+  "استفسر",
+  "ناقش",
+  "جادل",
+  "أقنع",
+  "نصح",
+  "حذر",
+  "اعتذر",
+  "شكر",
+  "مدح",
+  "انتقد",
+  "اعتبر",
+  "توقع",
+  "اعتقد",
+  "صدّق",
+  "كذّب",
+  "شكّ",
+  "تأمل",
+  "تخيل",
+  "ركز",
+  "انتبه",
+  "استوعب",
+  "درّب",
+  "تمرّن",
+  "ذاكر",
+  "بغض",
+  "أعجب",
+  "استمتع",
+  "انبسط",
+  "تضايق",
+  "انزعج",
+  "استغرب",
+  "اندهش",
+  "خجل",
+  "ارتاح",
+  "اطمأن",
+  "قلق",
+  "توتر",
+  "غضب",
+  "عصّب",
+  "هدأ",
+  "حزن",
+  "ابتسم",
+  "تنفس",
+  "عطس",
+  "سعل",
+  "تثاءب",
+  "جاع",
+  "عطش",
+  "شبع",
+  "برد",
+  "حرّ",
+  "سخن",
+  "دفا",
+  "شفي",
+  "مات",
+  "كبر",
+  "صغر",
+  "نقص",
+  "قصر",
+  "ثقل",
+  "قوي",
+  "ضعف",
+  "نشط",
+  "تحسن",
+  "ساء",
+  "تغير",
+  "تبدل",
+  "نضج",
+  "فسد",
+  "خرب",
+  "علق",
+  "انكسر",
+  "انفتح",
+  "انقفل",
+  "اشتعل",
+  "تجمد",
+  "طفح",
+  "نشف",
+  "بلل",
+  "اتسخ",
+  "توسخ",
+  "لمع",
+  "اجتمع",
+  "تفرق",
+  "اتفق",
+  "اختلف",
+  "تناسب",
+  "توفر",
+  "استحق",
+  "نفع",
+  "ضرّ",
+  "فاد",
+  "ساعد",
+  "عاون",
+  "خدم",
+  "اهتم",
+  "استقبل",
+  "ودع",
+  "صاحب",
+  "رافق",
+  "تبع",
+  "لحق",
+  "سبق",
+  "نافس",
+  "تعادل",
+  "استسلم",
+  "انتصر",
+  "انهزم",
+  "هدد",
+  "سيطر",
+  "حكم",
+  "أمر",
+  "سمح",
+  "منع",
+  "أجبر",
+  "تجاهل",
+  "احترم",
+  "أطاع",
+  "خالف",
+  "التزم",
+  "تهرب",
+  "عجز",
+  "استطاع",
+  "استحال",
+  "أمكن",
+  "سهل",
+  "خطط",
+  "قصد",
+  "أراد",
+  "استبدل",
+  "بدل",
+  "عدل",
+  "صحح",
+  "طور",
+  "أنشأ",
+  "اخترع",
+  "ابتكر",
+  "صنع",
+  "فعل",
+  "أدار",
+  "أشرف",
+  "استثمر",
+  "وفر",
+  "ادخر",
+  "استدان",
+  "أقرض",
+  "سدد",
+  "كلف",
+  "استأجر",
+  "أجر",
+  "امتلك",
+  "ملك",
+  "احتفظ",
+  "حجز",
+  "استعار",
+  "استلف",
+  "وهب",
+  "تبرع",
+  "ساهم",
+  "انسحب",
+  "غادر",
+  "سكن",
+  "انتقل",
+  "هاجر",
+  "اقترب",
+  "ابتعد",
+  "تجاوز",
+  "اجتاز",
+  "لجأ",
+  "استضاف",
+  "رحب",
+  "صافح",
+  "عانق",
+  "قبّل",
+  "ضرب",
+  "رفس",
+  "صفع",
+  "خدش",
+  "جرح",
+  "قتل",
+  "أنقذ",
+  "دافع",
+  "هاجم",
+  "حارب",
+  "قاتل",
+  "تمدد",
+  "اهتز",
+  "ارتجف",
+  "لوّح",
+  "أشار",
+  "حضن",
+  "حلق",
+  "اغتسل",
+  "استحم",
+  "توضأ",
+  "أفطر",
+  "حجّ",
+  "اعتمر",
+  "احتفل",
+  "هنأ",
+  "بارك",
+  "تزين",
+  "تجمل",
+  "تناول",
+  "ذاق",
+  "تذوق",
+  "بلع",
+  "مضغ",
+  "قلي",
+  "شوي",
+  "سلق",
+  "خبز",
+  "عجن",
+  "عصر",
+  "سكب",
+  "ملأ",
+  "فرغ",
+  "شطف",
+  "جفف",
+  "صفّ",
+  "كدس",
+  "رصّ",
+  "دهَن",
+  "زين",
+  "علّق",
+  "فكك",
+  "شبك",
+  "شحن",
+  "فرّغ",
+  "عبأ",
+  "ولّع",
+  "أطفأ",
+  "كشف",
+  "ستر",
+  "أظهر",
+  "أضاء",
+  "أنار",
+  "أظلم",
+  "صور",
+  "التقط",
+  "لوّن",
+  "حلّ",
+  "استنتج",
+  "خمّن",
+  "قيّم",
+  "أنكر",
+  "اعترف",
+  "شهد",
+  "أقسم",
+  "حلف"
+];
+  if (verb == null) return roots;
+  if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
   return [verb + SUFFIXES[slot]];
 }
 
 /*
- * 2) الأجوف:
- * القاعدة العامة في الأجوف الذي يقصر وسطه:
- * - تُحذف ألف الوسط مع: ت المخاطب، تي، نا، توا.
- * - تبقى ألف الوسط مع: ت الغائبة، وا.
- * - تم: تُحذف في القاعدة العامة، ولها استثناءات موضحة أدناه.
- *
- * توجد أفعال أجوف تحفظ ألفها في جميع الصيغ بحسب القائمة المستخرجة
- * من تصريفات المجموعة الحالية.
+ * 2) الأجوف: أصول المجموعة موجودة هنا.
+ * نولّد جذراً فرعياً بحذف ألف الوسط من كل أصل.
+ * نستخدم الأصل المحتفظ بالألف لضمير هي (ت) وهم (وا) فقط.
+ * بقية الضمائر تُصرّف من الجذر الفرعي.
  */
-const HOLLOW_KEEP_ALIF_ALL = new Set([
-  "قاس", "صاح", "عاش", "طال", "ذاب", "سال", "فاض", "صام"
-]);
-
-/** استثناءات الأجوف: تحديد مواضع بقاء الألف أو حذفها. */
-const HOLLOW_RULE_OVERRIDES = {
-  "قال": { keep: ["tum"] },
-  "زاد": { keep: ["ta", "feminineTa", "wa"] }
-};
-
 function removeHollowAlif(verb) {
-  // الألف الوسطى في الأجوف الثلاثي تقع قبل الحرف الأخير.
   const index = verb.lastIndexOf("ا");
   if (index <= 0 || index === verb.length - 1) return verb;
   return verb.slice(0, index) + verb.slice(index + 1);
 }
 
 function transformHollow(verb, slot) {
-  const suffix = SUFFIXES[slot];
-  if (!suffix) return [];
+  const roots = [
+  "قام",
+  "نام",
+  "جاب",
+  "باع",
+  "فاز",
+  "خاف",
+  "شاف",
+  "صار",
+  "قال",
+  "غاب",
+  "بان",
+  "قاس",
+  "صاح",
+  "عاش",
+  "زاد",
+  "طال",
+  "ذاب",
+  "سال",
+  "فاض",
+  "زار",
+  "صام"
+];
+  if (verb == null) return roots;
+  if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
 
-  if (HOLLOW_KEEP_ALIF_ALL.has(verb)) return [verb + suffix];
-
-  const override = HOLLOW_RULE_OVERRIDES[verb];
-  const keepAlif = override?.keep?.includes(slot);
-
-  const normallyKeep = slot === "feminineTa" || slot === "wa";
-  const stem = (keepAlif || normallyKeep)
-    ? verb
-    : removeHollowAlif(verb);
-
-  return [stem + suffix];
+  const derivedRoot = removeHollowAlif(verb);
+  const keepOriginalFor = ["feminineTa", "wa"];
+  const stem = keepOriginalFor.includes(slot) ? verb : derivedRoot;
+  return [stem + SUFFIXES[slot]];
 }
 
-/*
- * 3) معتل الآخر:
- * تُحذف ى من نهاية الأصل، ثم تضاف اللاحقة المحددة للصيغة.
- * هذه هي اللواحق التي حددها المستخدم للمجموعة.
- */
+/* 3) معتل الآخر: تُحذف ى، ثم تُضاف النهاية المناسبة. */
 function transformFinalWeak(verb, suffix) {
-  if (verb.endsWith("ى")) {
-    return [verb.slice(0, -1) + suffix];
-  }
+  const roots = [
+  "مشى",
+  "جرى",
+  "صحى",
+  "أعطى",
+  "ودّى",
+  "اشترى",
+  "انتهى",
+  "بغى",
+  "تمنى",
+  "بكى",
+  "بقى",
+  "حكى",
+  "نادى",
+  "أنهى",
+  "طفّى",
+  "عدى",
+  "اختفى",
+  "رمى",
+  "بنى",
+  "كوى",
+  "طوى",
+  "لقى",
+  "اشتكى",
+  "استحى",
+  "تعافى",
+  "استوى",
+  "انطفى",
+  "كفى",
+  "اعتنى",
+  "رعى",
+  "التقى",
+  "نوى",
+  "سوى",
+  "ألغى",
+  "تخطى",
+  "احتمى",
+  "آذى",
+  "حمى",
+  "انحنى",
+  "استلقى",
+  "صلى",
+  "عزّى",
+  "دعا",
+  "ارتدى",
+  "طلى",
+  "عبّى",
+  "دفّى",
+  "غطى",
+  "خبّى",
+  "أخفى",
+  "تهجّى"
+];
+  if (verb == null) return roots;
+  if (!roots.includes(verb)) return [];
+  if (verb.endsWith("ى")) return [verb.slice(0, -1) + suffix];
   if (verb.endsWith("ا")) {
-    // الألف القائمة لها جذران داخليان: ياء في مجموعة صيغ، وواو في أخرى.
     const stem = verb.slice(0, -1);
     const yStemSuffixes = new Set(["يت", "يتي", "ينا", "يتوا"]);
     const wStemSuffixes = new Set(["ت", "تي", "نا", "تم"]);
@@ -123,95 +559,69 @@ function transformFinalWeak(verb, suffix) {
 }
 
 /*
- * 4) المضاعف:
- * القاعدة العامة تولّد الصيغ من أصل الفعل، مع إبقاء الشدة حيث تلزم.
- * بعض الأفعال تفك التضعيف في صيغ التاء ونا وتم، ولها بدائل عامية
- * بإدخال الياء. هذه قاعدة فرعية للمجموعة وليست تصريفات محفوظة.
+ * 4) المضاعف: قاعدة موحدة للمجموعة، مع اقتراح صيغ الياء البديلة.
+ * لا توجد قوائم استثناءات داخلية لكل فعل.
  */
-const DOUBLED_UNDUPLICATE = new Set(["ردّ", "شدّ", "عدّ"]);
-const DOUBLED_DROP_SHADDA_IN_I_FORMS = new Set([
-  "حب", "مرّ", "فكّ", "قصّ", "دقّ", "رنّ", "ذمّ",
-  "جفّ", "خفّ", "عضّ", "هزّ", "صبّ", "خطّ"
-]);
-const DOUBLED_KEEP_SHADDA_IN_I_FORMS = new Set(["حسّ"]);
-
 function withoutShadda(verb) {
   return verb.replaceAll("ّ", "");
 }
 
-function splitDoubledStem(verb) {
-  const stem = withoutShadda(verb);
-  const last = [...stem].at(-1) || "";
-  return { stem, doubledStem: stem + last };
-}
-
 function transformDoubled(verb, slot) {
-  const suffix = SUFFIXES[slot];
-  if (!suffix) return [];
+  const roots = [
+  "حب",
+  "حسّ",
+  "ردّ",
+  "مرّ",
+  "شدّ",
+  "فكّ",
+  "قصّ",
+  "عدّ",
+  "دقّ",
+  "رنّ",
+  "ذمّ",
+  "جفّ",
+  "خفّ",
+  "عضّ",
+  "هزّ",
+  "صبّ",
+  "خطّ"
+];
+  if (verb == null) return roots;
+  if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
 
-  if (DOUBLED_UNDUPLICATE.has(verb)) {
-    const { stem, doubledStem } = splitDoubledStem(verb);
-    const rules = {
-      ta: [doubledStem + "ت", stem + "يت"],
-      feminineTi: [stem + "يتي"],
-      feminineTa: [verb + "ت"],
-      na: [doubledStem + "نا", verb + "ينا"],
-      wa: [verb + "وا"],
-      tum: [doubledStem + "تم", verb + "يتم"],
-      tuwa: [stem + "يتوا"]
-    };
-    return rules[slot] || [];
-  }
-
-  const plainStem = withoutShadda(verb);
-  const usePlainStem = DOUBLED_DROP_SHADDA_IN_I_FORMS.has(verb);
-  const iStem = usePlainStem ? plainStem : verb;
-
+  const plain = withoutShadda(verb);
+  const last = [...plain].at(-1) || "";
+  const doubled = plain + last;
   const rules = {
-    ta: [iStem + "يت"],
-    feminineTi: [iStem + "يتي"],
+    ta: [doubled + "ت", plain + "يت"],
+    feminineTi: [plain + "يتي"],
     feminineTa: [verb + "ت"],
-    na: usePlainStem ? [plainStem + "ينا", verb + "ينا"] : [verb + "ينا"],
+    na: [doubled + "نا", verb + "ينا"],
     wa: [verb + "وا"],
-    tum: usePlainStem ? [plainStem + "يتم", verb + "يتم"] : [verb + "يتم"],
-    tuwa: [iStem + "يتوا"]
+    tum: [doubled + "تم", verb + "يتم"],
+    tuwa: [plain + "يتوا"]
   };
-
-  // «حب» يكتب أصله بلا شدة، لكن بعض صيغ الجمع تظهر فيها الشدة.
-  if (verb === "حب") {
-    const loveRules = {
-      ta: ["حبيت"],
-      feminineTi: ["حبيتي"],
-      feminineTa: ["حبّت"],
-      na: ["حبينا", "حبّينا"],
-      wa: ["حبّوا"],
-      tum: ["حبيتم", "حبّيتم"],
-      tuwa: ["حبيتوا"]
-    };
-    return loveRules[slot] || [];
-  }
-
-  // حسّ يحافظ على الشدة في صيغ الياء.
-  if (DOUBLED_KEEP_SHADDA_IN_I_FORMS.has(verb)) return rules[slot] || [];
   return rules[slot] || [];
 }
 
-/*
- * 5) الأفعال الخاصة وغير المنتظمة:
- * تحفظ لها معالجة داخلية على مستوى المجموعة، دون الاعتماد على forms.
- */
+/* 5) الأفعال اللهجية الخاصة: الأصول داخل الدالة نفسها. */
 function transformDialectSpecial(verb, slot) {
-  if (verb !== "راح") return [];
-  // يتغير الجذر إلى «رح» في الصيغ القصيرة، ويبقى «راح» مع وا وتاء الغائبة.
-  const stem = ["ta", "feminineTi", "na", "tum", "tuwa"].includes(slot)
-    ? "رح"
-    : "راح";
+  const roots = [
+  "راح"
+];
+  if (verb == null) return roots;
+  if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
+  const stem = ["ta", "feminineTi", "na", "tum", "tuwa"].includes(slot) ? "رح" : "راح";
   return [stem + SUFFIXES[slot]];
 }
 
+/* 6) الأفعال غير المنتظمة: الأصول داخل الدالة نفسها. */
 function transformIrregular(verb, slot) {
-  if (verb !== "جاء") return [];
-  // جذور الصيغ غير المنتظمة، ثم تُضاف اللاحقة؛ لا نخزن التصريف الكامل.
+  const roots = [
+  "جاء"
+];
+  if (verb == null) return roots;
+  if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
   const stems = {
     ta: "جي", feminineTi: "جي", feminineTa: "ج",
     na: "جي", wa: "ج", tum: null, tuwa: "جي"
@@ -220,28 +630,33 @@ function transformIrregular(verb, slot) {
   return stem == null ? [] : [stem + SUFFIXES[slot]];
 }
 
-/** دالة التحويل الداخلية التي تختار قاعدة المجموعة. */
-function transformByGroup(verb, group, slot) {
-  switch (group) {
-    case "sound": return transformSound(verb, slot);
-    case "hollow": return transformHollow(verb, slot);
-    case "finalWeak": return []; // تُعالج لواحق المعتل الآخر كاملة في suggestVerbForms.
-    case "doubled": return transformDoubled(verb, slot);
-    case "dialectSpecial": return transformDialectSpecial(verb, slot);
-    case "irregular": return transformIrregular(verb, slot);
-    default: return [];
-  }
+/** تُستخرج قوائم الأصول من الدوال نفسها، دون الرجوع إلى ملف JSON. */
+export function getVerbGroups() {
+  return {
+    sound: transformSound(),
+    hollow: transformHollow(),
+    finalWeak: transformFinalWeak(),
+    doubled: transformDoubled(),
+    dialectSpecial: transformDialectSpecial(),
+    irregular: transformIrregular()
+  };
 }
 
-/**
- * اقتراحات فعل واحد. النتيجة مبنية من الأصل وقاعدة مجموعته،
- * ولا تقرأ التصريفات المخزنة في forms.
- */
-export function suggestVerbForms(verb, entries = []) {
-  const entry = entries.find(item => item.verb === verb);
-  if (!entry) return [];
+export function getBaseVerbs() {
+  return getVerbGroups();
+}
 
-  const group = PATTERN_TO_GROUP[entry.pattern];
+function findGroup(verb) {
+  const groups = getVerbGroups();
+  for (const [group, roots] of Object.entries(groups)) {
+    if (roots.includes(verb)) return group;
+  }
+  return null;
+}
+
+/** توليد صيغ فعل واحد من أصله، دون البحث في JSON أو قراءة forms. */
+export function suggestVerbForms(verb) {
+  const group = findGroup(verb);
   if (!group) return [];
 
   if (group === "finalWeak") {
@@ -250,14 +665,39 @@ export function suggestVerbForms(verb, entries = []) {
     ))];
   }
 
-  const slots = ["ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"];
-  return [...new Set(slots.flatMap(slot => transformByGroup(verb, group, slot)))];
+  const transforms = {
+    sound: transformSound,
+    hollow: transformHollow,
+    doubled: transformDoubled,
+    dialectSpecial: transformDialectSpecial,
+    irregular: transformIrregular
+  };
+  return [...new Set(SLOTS.flatMap(slot => transforms[group](verb, slot)))];
 }
 
-/** قوائم الأصول واللواحق وقواعد المجموعات للاستخدام في واجهة الاقتراحات. */
-export function getVerbFunctionLists(entries = []) {
+/**
+ * اقتراحات أثناء الكتابة:
+ * يطابق النص مع الأصول والتصريفات المولّدة لحظياً.
+ */
+export function suggestVerbCandidates(prefix) {
+  const groups = getVerbGroups();
+  const candidates = [];
+  for (const [group, roots] of Object.entries(groups)) {
+    for (const root of roots) {
+      const forms = group === "finalWeak"
+        ? suggestVerbForms(root)
+        : suggestVerbForms(root);
+      for (const word of [root, ...forms]) {
+        if (word.startsWith(prefix) && !candidates.includes(word)) candidates.push(word);
+      }
+    }
+  }
+  return candidates;
+}
+
+export function getVerbFunctionLists() {
   return {
-    groups: getVerbGroups(entries),
+    groups: getVerbGroups(),
     suffixes: SUFFIXES,
     finalWeakSuffixes: FINAL_WEAK_SUFFIXES
   };
