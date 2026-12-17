@@ -651,6 +651,51 @@ function transformSound(verb, slot) {
   "انطبع",
   "انضبط",
   "انقتل",
+
+  "غرق",
+  "خطف",
+  "قهر",
+  "ظلم",
+  "دعس",
+  "دهس",
+  "سحق",
+  "طمر",
+  "قصف",
+  "خنق",
+  "هزم",
+  "صدم",
+  "حرق",
+  "حبس",
+  "سجن",
+  "طعن",
+  "خدع",
+  "كبّس",
+  "طرد",
+  "رجم",
+  "ركل",
+  "جلد",
+  "نقع",
+  "خزق",
+  "كتم",
+  "قحم",
+  "طمس",
+  "فصم",
+  "قصم",
+  "خرم",
+  "خرق",
+  "ثقب",
+  "ثلم",
+  "شرخ",
+  "شلع",
+  "قلب",
+  "صعق",
+  "لسع",
+  "قرص",
+  "لدغ",
+  "جلط",
+  "شلح",
+  "فحم",
+  "خمد",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -659,7 +704,7 @@ function transformSound(verb, slot) {
 
 /* مجموعة انـ التابعة للصحيح: لا تضم إلا أصولاً موجودة في مجموعة الصحيح. */
 function getSoundInForms() {
-  const eligible = new Set(["شرب","طبخ","غسل","لبس","فتح","قفل","مسك","ترك","حط","شال","قرأ","كتب","عرف","فهم","طلب","ربط","قطع","كسر","مسح","حذف","جرح","حجز","كشف","فجر"]);
+  const eligible = new Set(["شرب","طبخ","غسل","لبس","فتح","قفل","مسك","ترك","حط","شال","قرأ","كتب","عرف","فهم","طلب","ربط","قطع","كسر","مسح","حذف","جرح","حجز","كشف","فجر","غرق","خطف","قهر","ظلم","دعس","دهس","سحق","طمر","قصف","خنق","هزم","صدم","حرق","حبس","سجن","طعن","خدع","طرد","رجم","ركل","جلد","خزق","كتم","قحم","طمس","فصم","قصم","خرم","خرق","ثقب","ثلم","شرخ","شلع","قلب","صعق","لسع","قرص","لدغ","جلط","شلح","خمد"]);
   return transformSound().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
 }
 function transformSoundIn(verb, slot) {
@@ -748,6 +793,8 @@ function transformHollow(verb, slot) {
   "ساح",
   "غار",
   "انضاف",
+
+  "داس",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -760,7 +807,7 @@ function transformHollow(verb, slot) {
 
 /* مجموعة انـ التابعة للأجوف: تتبع قاعدة الأجوف نفسها في الضمائر. */
 function getHollowInForms() {
-  const eligible = new Set(["شاف","قال","باع"]);
+  const eligible = new Set(["شاف","قال","باع","داس"]);
   return transformHollow().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
 }
 function transformHollowIn(verb, slot) {
@@ -953,6 +1000,12 @@ function transformDoubled(verb, slot) {
   "حثّ",
   "انحلّ",
   "انسلّ",
+
+  "جرّ",
+  "كبّ",
+  "سدّ",
+  "شلّ",
+  "هدّ",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -962,7 +1015,7 @@ function transformDoubled(verb, slot) {
 
 /* مجموعة انـ التابعة للمضاعف: تستخدم تصريف المضاعف نفسه. */
 function getDoubledInForms() {
-  const eligible = new Set(["شدّ","كفّ"]);
+  const eligible = new Set(["شدّ","كفّ","جرّ","كبّ","سدّ","شلّ","هدّ"]);
   return transformDoubled().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
 }
 function transformDoubledForm(verb, slot) {
