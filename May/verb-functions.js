@@ -657,6 +657,19 @@ function transformSound(verb, slot) {
   return [verb + SUFFIXES[slot]];
 }
 
+/* مجموعة انـ التابعة للصحيح: لا تضم إلا أصولاً موجودة في مجموعة الصحيح. */
+function getSoundInForms() {
+  const eligible = new Set(["رجع","وصل","دخل","خرج","طلع","نزل","سافر","قعد","جلس","وقف","أكل","شرب","طبخ","غسل","نظف","لبس","خلع","فتح","قفل","مسك","ترك","حط","شال","أخذ","دفع","حسب","صرف","كسب","خسر","اشتغل","درس","تعلم","علّم","قرأ","كتب","رسم","لعب","بدأ","خلص","استمر","حاول","قدر","احتاج","كره","فضّل","اختار","قرر","وافق","رفض","وعد","نسي","تذكر","عرف","فهم","ظن","فكر","زعل","فرح","ضحك","تعب","مرض","طالع","تفرج","سمع","شمّ","لمس","كان","تكلم","سأل","جاوب","سكت","انتظر","قابل","طلب","أعاد","كرر","أكمل","جهز","حضر","تأخر","استعجل","تقدم","تأكد","جرب","استخدم","أغلق","شغل","تحرك","عبر","فات","هرب","ظهر","طاح","وقع","رفع","سحب","جذب","ربط","قطع","كسر","صلح","أصلح","هدم","حفر","زرع","حصد","جمع","فرّق","وزع","خلط","فصل","رتب","نظم","نظّف","مسح","كنس","نشر","خزن","حفظ","ضيّع","فقد","وجد","دور","بحث","فتش","اكتشف","لاحظ","راقب","تابع","راجع","قارن","اختبر","فحص","وزن","سجّل","نسخ","لصق","طبع","أرسل","استلم","بعث","اتصل","حوّل","نقل","شارك","أضاف","حذف","ثبت","نزّل","حمّل","عرض","شرح","وضح","فسر","ترجم","نطق","لفظ","همس","صرخ","استفسر","ناقش","جادل","أقنع","نصح","حذر","اعتذر","شكر","مدح","انتقد","اعتبر","توقع","اعتقد","صدّق","كذّب","شكّ","تأمل","تخيل","ركز","انتبه","استوعب","درّب","تمرّن","ذاكر","بغض","أعجب","استمتع","انبسط","تضايق","انزعج","استغرب","اندهش","خجل","ارتاح","اطمأن","قلق","توتر","غضب","عصّب","هدأ","حزن","ابتسم","تنفس","عطس","سعل","تثاءب","جاع","عطش","شبع","برد","حرّ","سخن","دفا","شفي","مات","كبر","صغر","نقص","قصر","ثقل","قوي","ضعف","نشط","تحسن","تغير","تبدل","نضج","فسد","خرب","علق","اشتعل","تجمد","طفح","نشف","بلل","اتسخ","توسخ","لمع","اجتمع","تفرق","اتفق","اختلف","تناسب","توفر","استحق","نفع","ضرّ","فاد","ساعد","عاون","خدم","اهتم","استقبل","ودع","صاحب","رافق","تبع","لحق","سبق","نافس","تعادل","استسلم","انتصر","انهزم","هدد","سيطر","حكم","أمر","سمح","منع","أجبر","تجاهل","احترم","أطاع","خالف","التزم","تهرب","عجز","استطاع","استحال","أمكن","سهل","خطط","قصد","استبدل","بدل","عدل","صحح","طور","أنشأ","اخترع","ابتكر","صنع","فعل","أدار","أشرف","استثمر","وفر","ادخر","استدان","أقرض","سدد","كلف","استأجر","أجر","امتلك","ملك","احتفظ","حجز","استعار","استلف","وهب","تبرع","ساهم","انسحب","غادر","سكن","انتقل","هاجر","اقترب","ابتعد","تجاوز","اجتاز","لجأ","استضاف","رحب","صافح","عانق","قبّل","ضرب","رفس","صفع","خدش","جرح","قتل","أنقذ","دافع","هاجم","حارب","قاتل","تمدد","اهتز","ارتجف","لوّح","أشار","حضن","حلق","اغتسل","استحم","توضأ","أفطر","حجّ","اعتمر","احتفل","هنأ","بارك","تزين","تجمل","تناول","ذاق","تذوق","بلع","مضغ","قلي","شوي","سلق","خبز","عجن","عصر","سكب","ملأ","فرغ","شطف","جفف","صفّ","كدس","رصّ","دهَن","زين","علّق","فكك","شبك","شحن","فرّغ","عبأ","ولّع","أطفأ","كشف","ستر","أظهر","أنار","أظلم","صور","التقط","لوّن","حلّ","استنتج","خمّن","قيّم","أنكر","اعترف","شهد","أقسم","حلف","استيقظ","نهض","سهر","رقد","صحصح","تنبه","استقر","ركب","حمل","نفض","طرق","توقف","خطب","تزوج","طلق","انفصل","تصالح","تشاجر","تعارف","أنجب","ولد","رزق","أرضع","تبنّى","نجح","رسب","تفوق","اجتهد","فشل","ربح","استأذن","قدّم","سلّم","عرّف","راسل","أبلغ","أخبر","أعلن","استمع","رقع","خيط","نسج","أثبت","صبغ","دفن","ذبح","تأثر","تراجع","اعتمد","غرس","قطف","قشر","بشر","فرم","طحن","خفق","قلّب","جرّع","أمّن","ضمن","كفل","تطوع","حاور","فاوض","ساوم","فصّل","اختصر","لخّص","دوّن","تخلص","استحضر","تنبأ","تباطأ","أسرع","هرول","ركض","قفز","تحمل","تزحلق","تعثر","انزلق","اصطدم","قبض","أمسك","صفّر","تسلق","هبط","صعد","استكشف","استرد","استرجع","حصل","اكتسب","صمم","برمج","حدّث","عطّل","سكّر","عاين","تفقد","أدرك","ابتلع","اختنق","انفجر","انسكب","انحرق","احترق","تسرب","انقلب","انشغل","انحشر","انحرف","انفلت","انطلق","استقل","استعمل","انبهر","انبثق","انغلق","انفضح","انخدع","انصدم","اندفع","اندمج","انقسم","انسرق","اكتمل","تغلب","انكمش","انتفخ","ارتفع","انخفض","استعد","استغرق","أبدع","تسلم","أبعد","أحرز","أسقط","تجنب","أفسد","كافح","تدارك","ساند","تفاهم","تعاون","تنافس","تشاور","تواصل","تبادل","تسبب","تعهد","تفرغ","تسوق","تجمع","تأهل","تأقلم","تكيّف","تهاوش","تعارك","جرف","صفّف","سلخ","حلب","حرث","غرز","أرشف","وثب","أبحر","انقرض","انشطر","انحسر","أسرف","ناضل","تواعد","انجذب","انصرف","انشق","انفرج","انخنق","انحصر","انذهل","انبنى","انبعث","انبتر","انفرط","انفرش","انعدم","انحرم","انحفظ","انخلط","انجمع","انفرق","انضغط","انطحن","انكتم","انحبس","انطرد","انسمع","انذكر","انرسل","انعمل","انهمر","انهمك","انغمس","انخرط","انكفأ","انصاع","انقاد","انحجب","انقشع","انفرد","انفك","انسلخ","انقذف","انطبع","انضبط","انقتل"]);
+  return transformSound().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
+}
+function transformSoundIn(verb, slot) {
+  const pair = getSoundInForms().find(item => item.root === verb);
+  if (verb == null) return getSoundInForms();
+  if (!pair) return [];
+  return slot == null ? [pair.form] : (SUFFIXES[slot] ? [pair.form + SUFFIXES[slot]] : []);
+}
+
+
 /*
  * 2) الأجوف: أصول المجموعة موجودة هنا.
  * نولّد جذراً فرعياً بحذف ألف الوسط من كل أصل.
@@ -734,9 +747,6 @@ function transformHollow(verb, slot) {
   "زاح",
   "ساح",
   "غار",
-  "انشاف",
-  "انقال",
-  "انباع",
   "انضاف",
 ];
   if (verb == null) return roots;
@@ -747,6 +757,23 @@ function transformHollow(verb, slot) {
   const stem = keepOriginalFor.includes(slot) ? verb : derivedRoot;
   return [stem + SUFFIXES[slot]];
 }
+
+/* مجموعة انـ التابعة للأجوف: تتبع قاعدة الأجوف نفسها في الضمائر. */
+function getHollowInForms() {
+  const eligible = new Set(["شاف","قال","باع"]);
+  return transformHollow().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
+}
+function transformHollowIn(verb, slot) {
+  const pair = getHollowInForms().find(item => item.root === verb);
+  if (verb == null) return getHollowInForms();
+  if (!pair) return [];
+  if (slot == null) return [pair.form];
+  if (!SUFFIXES[slot]) return [];
+  const derived = removeHollowAlif(pair.form);
+  const stem = ["feminineTa","wa"].includes(slot) ? pair.form : derived;
+  return [stem + SUFFIXES[slot]];
+}
+
 
 /* 3) معتل الآخر: تُحذف ى، ثم تُضاف النهاية المناسبة. */
 function transformFinalWeak(verb, suffix) {
@@ -846,7 +873,6 @@ function transformFinalWeak(verb, suffix) {
   "انمحى",
   "اننسى",
   "انشرى",
-  "انحكى",
   "انثنى",
   "انزوى",
   "انبرى",
@@ -864,6 +890,21 @@ function transformFinalWeak(verb, suffix) {
   }
   return [];
 }
+
+/* مجموعة انـ التابعة لمعتل الآخر: تستخدم قاعدة حذف ى نفسها. */
+function getFinalWeakInForms() {
+  const eligible = new Set(["حكى"]);
+  return transformFinalWeak().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
+}
+function transformFinalWeakIn(verb, suffix) {
+  const pair = getFinalWeakInForms().find(item => item.root === verb);
+  if (verb == null) return getFinalWeakInForms();
+  if (!pair) return [];
+  if (suffix == null) return [pair.form];
+  if (!FINAL_WEAK_SUFFIXES.includes(suffix)) return [];
+  return pair.form.endsWith("ى") ? [pair.form.slice(0, -1) + suffix] : [];
+}
+
 
 /*
  * 4) المضاعف: قاعدة موحدة للمجموعة، مع اقتراح صيغ الياء البديلة.
@@ -910,14 +951,22 @@ function transformDoubled(verb, slot) {
   "رشّ",
   "بثّ",
   "حثّ",
-  "انشدّ",
   "انحلّ",
   "انسلّ",
-  "انكفّ",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
 
+  return transformDoubledForm(verb, slot);
+}
+
+/* مجموعة انـ التابعة للمضاعف: تستخدم تصريف المضاعف نفسه. */
+function getDoubledInForms() {
+  const eligible = new Set(["شدّ","كفّ"]);
+  return transformDoubled().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
+}
+function transformDoubledForm(verb, slot) {
+  if (!SUFFIXES[slot]) return [];
   const plain = withoutShadda(verb);
   const last = [...plain].at(-1) || "";
   const doubled = plain + last;
@@ -932,6 +981,13 @@ function transformDoubled(verb, slot) {
   };
   return rules[slot] || [];
 }
+function transformDoubledIn(verb, slot) {
+  const pair = getDoubledInForms().find(item => item.root === verb);
+  if (verb == null) return getDoubledInForms();
+  if (!pair) return [];
+  return slot == null ? [pair.form] : transformDoubledForm(pair.form, slot);
+}
+
 
 /* 5) الأفعال اللهجية الخاصة: الأصول داخل الدالة نفسها. */
 function transformDialectSpecial(verb, slot) {
@@ -988,48 +1044,18 @@ function transformAlifHamza(verb, slot) {
 }
 
 /*
- * دالة مستقلة للصيغ اللهجية التي تبدأ بـ(انـ).
- * كل مدخل يربط الأصل بصيغته؛ وتُولّد ضمائر الماضي من الصيغة نفسها.
- * لا تُكرر الصيغة ضمن مجموعات الأفعال الأصلية.
+ * مجموعات انـ مفصولة حسب نوع الفعل؛ كل مجموعة تستمد أصولها من دالتها الأصلية.
  */
-function getDialectalInForms() {
-  return [
-    { root: "فتح", form: "انفتح" },
-    { root: "قفل", form: "انقفل" },
-    { root: "كسر", form: "انكسر" },
-    { root: "مسح", form: "انمسح" },
-    { root: "حذف", form: "انحذف" },
-    { root: "ربط", form: "انربط" },
-    { root: "غسل", form: "انغسل" },
-    { root: "طبخ", form: "انطبخ" },
-    { root: "حط", form: "انحط" },
-    { root: "شال", form: "انشال" },
-    { root: "قطع", form: "انقطع" },
-    { root: "جرح", form: "انجرح" },
-    { root: "حجز", form: "انحجز" },
-    { root: "كشف", form: "انكشف" },
-    { root: "عرف", form: "انعرف" },
-    { root: "فهم", form: "انفهم" },
-    { root: "كتب", form: "انكتب" },
-    { root: "قرأ", form: "انقرأ" },
-    { root: "طلب", form: "انطلب" },
-    { root: "مسك", form: "انمسك" },
-    { root: "ترك", form: "انترك" },
-    { root: "شرب", form: "انشرب" },
-    { root: "لبس", form: "انلبس" }
-  ];
-}
-
-function transformDialectalInForm(form, slot) {
-  if (!SUFFIXES[slot]) return [];
-  return [form + SUFFIXES[slot]];
-}
-
-function suggestDialectalInForms(pair) {
-  return [
-    pair.form,
-    ...SLOTS.flatMap(slot => transformDialectalInForm(pair.form, slot))
-  ];
+function getInFormGroups() {
+  return {
+    sound: getSoundInForms(),
+    hollow: getHollowInForms(),
+    finalWeak: getFinalWeakInForms(),
+    doubled: getDoubledInForms(),
+    dialectSpecial: [],
+    irregular: [],
+    alifHamza: []
+  };
 }
 
 /** تُستخرج قوائم الأصول من الدوال نفسها، دون الرجوع إلى ملف JSON. */
@@ -1081,7 +1107,17 @@ export function suggestVerbForms(verb) {
     irregular: transformIrregular,
     alifHamza: transformAlifHamza
   };
-  return [...new Set(SLOTS.flatMap(slot => transforms[group](verb, slot)))];
+  const ordinary = SLOTS.flatMap(slot => transforms[group](verb, slot));
+  const inTransforms = {
+    sound: transformSoundIn,
+    hollow: transformHollowIn,
+    finalWeak: transformFinalWeakIn,
+    doubled: transformDoubledIn
+  };
+  const linked = inTransforms[group]
+    ? [ ...inTransforms[group](verb), ...SLOTS.flatMap(slot => inTransforms[group](verb, slot)) ]
+    : [];
+  return [...new Set([...ordinary, ...linked])];
 }
 
 /**
@@ -1095,11 +1131,6 @@ export function suggestVerbCandidates(prefix) {
     if (word.startsWith(prefix) && !candidates.includes(word)) candidates.push(word);
   };
 
-  // الصيغ اللهجية المرتبطة بأصولها: الأصل محفوظ في مجموعته،
-  // والصيغة مع ضمائر الماضي تُدار من الدالة المستقلة.
-  for (const pair of getDialectalInForms()) {
-    for (const form of suggestDialectalInForms(pair)) addIfMatches(form);
-  }
 
   for (const [group, roots] of Object.entries(groups)) {
     for (const root of roots) {
@@ -1142,7 +1173,7 @@ export function suggestVerbCandidates(prefix) {
 export function getVerbFunctionLists() {
   return {
     groups: getVerbGroups(),
-    dialectalInForms: getDialectalInForms(),
+    inFormGroups: getInFormGroups(),
     suffixes: SUFFIXES,
     finalWeakSuffixes: FINAL_WEAK_SUFFIXES
   };
