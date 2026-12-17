@@ -411,7 +411,6 @@ function transformSound(verb, slot) {
   "استحم",
   "توضأ",
   "أفطر",
-  "حجّ",
   "اعتمر",
   "احتفل",
   "هنأ",
@@ -1060,6 +1059,7 @@ function withoutShadda(verb) {
 
 function transformDoubled(verb, slot) {
   const roots = [
+  "حجّ",
   "عزّ",
   "بزّ",
   "ضجّ",
