@@ -903,6 +903,7 @@ function transformFinalWeak(verb, suffix) {
   const roots = [
   "سمى",
   "حمى",
+  "دفى",
   "شفى",
   "نفى",
   "عفى",
