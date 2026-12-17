@@ -318,6 +318,7 @@ function transformSound(verb, slot) {
   "تجرّأ",
   "وعظ",
   "صادف",
+  "حنق",
   "أحبّ",
   "أصبح",
   "سامح",
@@ -894,6 +895,13 @@ function transformHollowIn(verb, slot) {
 /* 3) معتل الآخر: تُحذف ى، ثم تُضاف النهاية المناسبة. */
 function transformFinalWeak(verb, suffix) {
   const roots = [
+  "شفى",
+  "نفى",
+  "عفى",
+  "غفى",
+  "تباهى",
+  "رأى",
+  "تخفى",
   "عيّى",
   "اشتهى",
   "نأى",
