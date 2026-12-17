@@ -1006,6 +1006,38 @@ function transformAlifHamza(verb, slot) {
     : [];
 }
 
+/*
+ * صيغ لهجية تبدأ بـ(انـ): روابط مستقلة بين الصيغة المستعملة وأصلها.
+ * لا تغيّر تصنيف الفعل الأصلي ولا تستبدل قواعد تصريفه.
+ */
+function getDialectalInForms() {
+  return [
+    { root: "فتح", form: "انفتح" },
+    { root: "قفل", form: "انقفل" },
+    { root: "كسر", form: "انكسر" },
+    { root: "مسح", form: "انمسح" },
+    { root: "حذف", form: "انحذف" },
+    { root: "ربط", form: "انربط" },
+    { root: "غسل", form: "انغسل" },
+    { root: "طبخ", form: "انطبخ" },
+    { root: "حط", form: "انحط" },
+    { root: "شال", form: "انشال" },
+    { root: "قطع", form: "انقطع" },
+    { root: "جرح", form: "انجرح" },
+    { root: "حجز", form: "انحجز" },
+    { root: "كشف", form: "انكشف" },
+    { root: "عرف", form: "انعرف" },
+    { root: "فهم", form: "انفهم" },
+    { root: "كتب", form: "انكتب" },
+    { root: "قرأ", form: "انقرأ" },
+    { root: "طلب", form: "انطلب" },
+    { root: "مسك", form: "انمسك" },
+    { root: "ترك", form: "انترك" },
+    { root: "شرب", form: "انشرب" },
+    { root: "لبس", form: "انلبس" }
+  ];
+}
+
 /** تُستخرج قوائم الأصول من الدوال نفسها، دون الرجوع إلى ملف JSON. */
 export function getVerbGroups() {
   return {
@@ -1069,6 +1101,11 @@ export function suggestVerbCandidates(prefix) {
     if (word.startsWith(prefix) && !candidates.includes(word)) candidates.push(word);
   };
 
+  // الصيغ اللهجية المرتبطة بأصولها تُعرض أولاً، مع إبقاء الأصل في مجموعته.
+  for (const pair of getDialectalInForms()) {
+    addIfMatches(pair.form);
+  }
+
   for (const [group, roots] of Object.entries(groups)) {
     for (const root of roots) {
       if (group === "alifHamza") {
@@ -1110,6 +1147,7 @@ export function suggestVerbCandidates(prefix) {
 export function getVerbFunctionLists() {
   return {
     groups: getVerbGroups(),
+    dialectalInForms: getDialectalInForms(),
     suffixes: SUFFIXES,
     finalWeakSuffixes: FINAL_WEAK_SUFFIXES
   };
