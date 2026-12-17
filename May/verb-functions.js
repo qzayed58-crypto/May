@@ -316,7 +316,6 @@ function transformSound(verb, slot) {
   "سهل",
   "خطط",
   "قصد",
-  "أراد",
   "استبدل",
   "بدل",
   "عدل",
@@ -478,7 +477,8 @@ function transformHollow(verb, slot) {
   "سال",
   "فاض",
   "زار",
-  "صام"
+  "صام",
+  "أراد"
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
