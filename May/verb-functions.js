@@ -310,6 +310,25 @@ function transformSound(verb, slot) {
   "استحال",
   "أمكن",
   "سهل",
+  "أحبّ",
+  "أصبح",
+  "سامح",
+  "جامل",
+  "عالج",
+  "ناشد",
+  "بادر",
+  "فارق",
+  "استأنف",
+  "استورد",
+  "استهلك",
+  "استند",
+  "تسامح",
+  "تعايش",
+  "تعارض",
+  "تواجد",
+  "استبعد",
+  "ناقض",
+  "صادر",
   "خطط",
   "قصد",
   "استبدل",
@@ -748,6 +767,16 @@ function removeHollowAlif(verb) {
 
 function transformHollow(verb, slot) {
   const roots = [
+  "استقال",
+  "بات",
+  "سار",
+  "صاد",
+  "جاد",
+  "شاد",
+  "ماد",
+  "أهان",
+  "أراح",
+  "هام",
   "قام",
   "نام",
   "جاب",
@@ -852,6 +881,18 @@ function transformHollowIn(verb, slot) {
 /* 3) معتل الآخر: تُحذف ى، ثم تُضاف النهاية المناسبة. */
 function transformFinalWeak(verb, suffix) {
   const roots = [
+  "سعى",
+  "مضى",
+  "بدا",
+  "علا",
+  "هدى",
+  "روى",
+  "سقى",
+  "هوى",
+  "تلقّى",
+  "ترقّى",
+  "أبدى",
+  "أوفى",
   "مشى",
   "جرى",
   "صحى",
@@ -1002,6 +1043,14 @@ function withoutShadda(verb) {
 
 function transformDoubled(verb, slot) {
   const roots = [
+  "بصّ",
+  "دسّ",
+  "حشّ",
+  "خرّ",
+  "قرّ",
+  "فزّ",
+  "زحّ",
+  "طبّ",
   "حب",
   "حسّ",
   "ردّ",
@@ -1092,11 +1141,17 @@ function transformDoubledIn(verb, slot) {
 /* 5) الأفعال اللهجية الخاصة: الأصول داخل الدالة نفسها. */
 function transformDialectSpecial(verb, slot) {
   const roots = [
-  "راح"
+  "راح",
+  "اتجوز",
+  "اتخانق",
+  "اتعود",
+  "اتولد"
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
-  const stem = ["ta", "feminineTi", "na", "tum", "tuwa"].includes(slot) ? "رح" : "راح";
+  const stem = verb === "راح"
+    ? (["ta", "feminineTi", "na", "tum", "tuwa"].includes(slot) ? "رح" : "راح")
+    : verb;
   return [stem + SUFFIXES[slot]];
 }
 /* مجموعة انـ التابعة للأفعال اللهجية الخاصة؛ لا توجد أصول معتمدة حالياً. */
@@ -1107,10 +1162,14 @@ function transformDialectSpecialIn() { return []; }
 /* 6) الأفعال غير المنتظمة: الأصول داخل الدالة نفسها. */
 function transformIrregular(verb, slot) {
   const roots = [
+  "إجا"
   ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
-  const stems = {
+  const stems = verb === "إجا" ? {
+    ta: "إج", feminineTi: "إجي", feminineTa: "إج",
+    na: "إجي", wa: "إج", tum: "إجي", tuwa: "إجي"
+  } : {
     ta: "جي", feminineTi: "جي", feminineTa: "ج",
     na: "جي", wa: "ج", tum: null, tuwa: "جي"
   };
