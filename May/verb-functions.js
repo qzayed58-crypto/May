@@ -25,7 +25,7 @@ export const SUFFIXES = {
 };
 
 const SLOTS = ["ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"];
-const FINAL_WEAK_SUFFIXES = ["يت", "ت", "وا", "ينا", "يتي", "تم", "توا"];
+const FINAL_WEAK_SUFFIXES = ["يت", "ت", "وا", "ينا", "يتي", "تم", "توا", "ي"];
 
 /* 1) الصحيح: أصول المجموعة موجودة هنا، والتصريف يُولّد بإضافة النهاية. */
 function transformSound(verb, slot) {
