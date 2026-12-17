@@ -895,6 +895,8 @@ function transformHollowIn(verb, slot) {
 /* 3) معتل الآخر: تُحذف ى، ثم تُضاف النهاية المناسبة. */
 function transformFinalWeak(verb, suffix) {
   const roots = [
+  "سمّى",
+  "حمّى",
   "شفى",
   "نفى",
   "عفى",
@@ -955,7 +957,6 @@ function transformFinalWeak(verb, suffix) {
   "تخطى",
   "احتمى",
   "آذى",
-  "حمى",
   "انحنى",
   "استلقى",
   "صلى",
