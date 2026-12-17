@@ -1030,7 +1030,14 @@ function suggestDialectalInForms(pair) {
     pair.form,
     ...SLOTS.flatMap(slot => transformDialectalInForm(pair.form, slot))
   ];
-}ak(),
+}
+
+/** تُستخرج قوائم الأصول من الدوال نفسها، دون الرجوع إلى ملف JSON. */
+export function getVerbGroups() {
+  return {
+    sound: transformSound(),
+    hollow: transformHollow(),
+    finalWeak: transformFinalWeak(),
     doubled: transformDoubled(),
     dialectSpecial: transformDialectSpecial(),
     irregular: transformIrregular(),
