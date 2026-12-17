@@ -1,60 +1,110 @@
 /**
- * أدوات تصريف أفعال اللهجات العربية.
+ * قوائم الأفعال بحسب دوال التصريف.
+ * كل قسم يحتوي أصول الأفعال فقط، ولا يحتوي صيغًا مصرفة.
+ * تُرتب الأفعال داخل كل دالة بحسب القسم الذي تنتمي إليه.
  *
- * المبدأ: لا يكفي تصنيف الفعل إلى صحيح/أجوف/ناقص لتوليد كل صِيَغه
- * بصورة موثوقة؛ لذلك تُعتمد قائمة الصيغ الصريحة في ملف JSON لكل فعل.
- * القوالب أدناه أدوات مساعدة فقط، ولا ينبغي استخدامها بدل المراجعة المعجمية.
+ * الأقسام: صحيح، أجوف، ناقص، مضاعف، وأفعال خاصة/غير منتظمة.
+ * مصدر الأفعال: verbs-with-forms.json؛ لا تُضاف صيغة إلا إذا كانت
+ * موجودة بالفعل في قائمة صيغ الفعل.
  */
 
-export function uniqueForms(forms) {
-  return [...new Set((forms || []).filter(x => typeof x === "string" && x.trim()))];
-}
+const SECTION_KEYS = {
+  "صحيح": "sound",
+  "أجوف/معتل الوسط": "hollow",
+  "ناقص/معتل الآخر": "finalWeak",
+  "مضاعف": "doubled",
+  "فعل لهجي خاص": "dialectSpecial",
+  "فعل غير منتظم": "irregular"
+};
 
-/** الصيغ الصحيحة الشائعة للفعل الصحيح؛ تُستخدم فقط إذا وافقها استعمال الفعل. */
-export function conjugateSound(verb, overrides = {}) {
-  const forms = overrides.forms || [
-    verb, verb + "ت", verb + "تي", verb + "نا",
-    verb + "وا", verb + "تم", verb + "توا"
-  ];
-  return uniqueForms(forms);
-}
+// مواقع الصيغ في قائمة كل فعل داخل ملف البيانات.
+// null تعني أن هذا الموضع غير معتمد لهذا القسم.
+const FORM_INDEX = {
+  "صحيح": [0, 1, 2, null, 3, 4, 5, 6],
+  "أجوف/معتل الوسط": [0, 1, 2, 3, 4, 5, 6, 7],
+  "ناقص/معتل الآخر": [0, 1, 2, 3, 4, 5, 6, null],
+  "مضاعف": [0, 1, 3, 4, 5, 7, 8, 9, 10],
+  "فعل لهجي خاص": [0, 1, 2, 3, 4, 5, 6, 7],
+  "فعل غير منتظم": [0, 1, 2, 3, 4, 5, 6, 7]
+};
 
-/** لا يُشتق الأجوف آليًا: مرّر صيغ الفعل المحفوظة في المعجم. */
-export function conjugateHollow(verb, explicitForms = []) {
-  if (!explicitForms.length) {
-    throw new Error(`يلزم إدخال الصيغ الصريحة للفعل الأجوف: ${verb}`);
+function buildSectionLists(entries, slot) {
+  const sections = {
+    sound: [],
+    hollow: [],
+    finalWeak: [],
+    doubled: [],
+    dialectSpecial: [],
+    irregular: []
+  };
+
+  for (const entry of entries || []) {
+    const section = SECTION_KEYS[entry.pattern];
+    const index = FORM_INDEX[entry.pattern]?.[slot];
+
+    if (!section || index == null) continue;
+    if (!Array.isArray(entry.forms) || typeof entry.forms[index] !== "string") continue;
+
+    // نخزن أصل الفعل فقط، ولا نضع الصيغة المصرفة في هذه القوائم.
+    sections[section].push(entry.verb);
   }
-  return uniqueForms(explicitForms);
+
+  for (const key of Object.keys(sections)) {
+    sections[key] = [...new Set(sections[key])];
+  }
+  return sections;
 }
 
-/** لا يُشتق المضاعف آليًا. البدائل الإضافية خاصة بالمضاعف فقط. */
-export function conjugateDoubled(verb, explicitForms = []) {
-  if (!explicitForms.length) {
-    throw new Error(`يلزم إدخال الصيغ الصريحة للفعل المضاعف: ${verb}`);
-  }
-  return uniqueForms(explicitForms);
+/** أصل الفعل كما هو، دون لاحقة. */
+export function getBaseVerbs(entries) {
+  return buildSectionLists(entries, 0);
 }
 
-/** صيغ المعتل الآخر تختلف بحسب الفعل واللهجة؛ تُمرر صراحة. */
-export function conjugateFinalWeak(verb, explicitForms = []) {
-  if (!explicitForms.length) {
-    throw new Error(`يلزم إدخال الصيغ الصريحة للفعل المعتل الآخر: ${verb}`);
-  }
-  return uniqueForms(explicitForms);
+/** الأفعال التي تقبل صيغة التاء. */
+export function getTaVerbs(entries) {
+  return buildSectionLists(entries, 1);
 }
 
-/** للأفعال الشاذة أو ذات التصريف الخاص. */
-export function conjugateIrregular(verb, explicitForms = []) {
-  if (!explicitForms.length) {
-    throw new Error(`يلزم إدخال الصيغ الصريحة للفعل غير المنتظم: ${verb}`);
-  }
-  return uniqueForms(explicitForms);
+/** أفعال المخاطبة المؤنثة: تاء بعدها ياء، مثل كتبتي. */
+export function getFeminineTiVerbs(entries) {
+  return buildSectionLists(entries, 2);
 }
 
-/** مدخل موحد: يسترجع الصيغ المعجمية الصريحة ولا يخترع صيغًا جديدة. */
-export function getVerbForms(entry) {
-  if (!entry || !Array.isArray(entry.forms) || !entry.forms.length) {
-    throw new Error("مدخل الفعل لا يحتوي على قائمة صيغ صريحة.");
-  }
-  return uniqueForms(entry.forms);
+/** أفعال الغائبة: تاء التأنيث، مثل كتبت. */
+export function getThirdPersonFeminineVerbs(entries) {
+  return buildSectionLists(entries, 3);
+}
+
+/** الأفعال التي تقبل نا. */
+export function getNaVerbs(entries) {
+  return buildSectionLists(entries, 4);
+}
+
+/** الأفعال التي تقبل وا. */
+export function getWaVerbs(entries) {
+  return buildSectionLists(entries, 5);
+}
+
+/** الأفعال التي تقبل تم. */
+export function getTumVerbs(entries) {
+  return buildSectionLists(entries, 6);
+}
+
+/** الأفعال التي تقبل توا. */
+export function getTuwaVerbs(entries) {
+  return buildSectionLists(entries, 7);
+}
+
+/** يسترجع كل الدوال في بنية واحدة؛ القيم داخل الأقسام أصول الأفعال فقط. */
+export function getAllVerbFunctionLists(entries) {
+  return {
+    base: getBaseVerbs(entries),
+    ta: getTaVerbs(entries),
+    feminineTi: getFeminineTiVerbs(entries),
+    thirdPersonFeminine: getThirdPersonFeminineVerbs(entries),
+    na: getNaVerbs(entries),
+    wa: getWaVerbs(entries),
+    tum: getTumVerbs(entries),
+    tuwa: getTuwaVerbs(entries)
+  };
 }
