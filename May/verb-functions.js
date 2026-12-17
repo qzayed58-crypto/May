@@ -999,6 +999,10 @@ function transformDialectSpecial(verb, slot) {
   const stem = ["ta", "feminineTi", "na", "tum", "tuwa"].includes(slot) ? "رح" : "راح";
   return [stem + SUFFIXES[slot]];
 }
+/* مجموعة انـ التابعة للأفعال اللهجية الخاصة؛ لا توجد أصول معتمدة حالياً. */
+function getDialectSpecialInForms() { return []; }
+function transformDialectSpecialIn() { return []; }
+
 
 /* 6) الأفعال غير المنتظمة: الأصول داخل الدالة نفسها. */
 function transformIrregular(verb, slot) {
@@ -1013,6 +1017,10 @@ function transformIrregular(verb, slot) {
   const stem = stems[slot];
   return stem == null ? [] : [stem + SUFFIXES[slot]];
 }
+/* مجموعة انـ التابعة لغير المنتظم؛ لا توجد أصول معتمدة حالياً. */
+function getIrregularInForms() { return []; }
+function transformIrregularIn() { return []; }
+
 
 
 
@@ -1042,6 +1050,10 @@ function transformAlifHamza(verb, slot) {
     ? [suffixes[slot]]
     : [];
 }
+/* مجموعة انـ التابعة لأفعال الألف والهمزة؛ لا توجد أصول معتمدة حالياً. */
+function getAlifHamzaInForms() { return []; }
+function transformAlifHamzaIn() { return []; }
+
 
 /*
  * مجموعات انـ مفصولة حسب نوع الفعل؛ كل مجموعة تستمد أصولها من دالتها الأصلية.
@@ -1052,9 +1064,9 @@ function getInFormGroups() {
     hollow: getHollowInForms(),
     finalWeak: getFinalWeakInForms(),
     doubled: getDoubledInForms(),
-    dialectSpecial: [],
-    irregular: [],
-    alifHamza: []
+    dialectSpecial: getDialectSpecialInForms(),
+    irregular: getIrregularInForms(),
+    alifHamza: getAlifHamzaInForms()
   };
 }
 
@@ -1115,7 +1127,10 @@ export function suggestVerbForms(verb) {
     sound: transformSoundIn,
     hollow: transformHollowIn,
     finalWeak: transformFinalWeakIn,
-    doubled: transformDoubledIn
+    doubled: transformDoubledIn,
+    dialectSpecial: transformDialectSpecialIn,
+    irregular: transformIrregularIn,
+    alifHamza: transformAlifHamzaIn
   };
   const linked = inTransforms[group]
     ? [ ...inTransforms[group](verb), ...SLOTS.flatMap(slot => inTransforms[group](verb, slot)) ]
