@@ -825,7 +825,8 @@ function transformHollow(verb, slot) {
 
   "غاظ",
   "طاف",
-  "غاص",];
+  "غاص",
+  "عاف",];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
 
