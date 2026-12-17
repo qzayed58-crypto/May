@@ -323,6 +323,7 @@ function transformSound(verb, slot) {
   "ابتكر",
   "صنع",
   "فعل",
+  "فجر",
   "أدار",
   "أشرف",
   "استثمر",
@@ -536,7 +537,6 @@ function transformSound(verb, slot) {
   "أدرك",
   "ابتلع",
   "اختنق",
-  "انفجر",
   "انسكب",
   "انحرق",
   "احترق",
@@ -659,7 +659,7 @@ function transformSound(verb, slot) {
 
 /* مجموعة انـ التابعة للصحيح: لا تضم إلا أصولاً موجودة في مجموعة الصحيح. */
 function getSoundInForms() {
-  const eligible = new Set(["شرب","طبخ","غسل","لبس","فتح","قفل","مسك","ترك","حط","شال","قرأ","كتب","عرف","فهم","طلب","ربط","قطع","كسر","مسح","حذف","جرح","حجز","كشف"]);
+  const eligible = new Set(["شرب","طبخ","غسل","لبس","فتح","قفل","مسك","ترك","حط","شال","قرأ","كتب","عرف","فهم","طلب","ربط","قطع","كسر","مسح","حذف","جرح","حجز","كشف","فجر"]);
   return transformSound().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
 }
 function transformSoundIn(verb, slot) {
