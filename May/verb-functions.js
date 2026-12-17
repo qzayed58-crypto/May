@@ -972,7 +972,6 @@ function transformFinalWeak(verb, suffix) {
   "ارتدى",
   "طلى",
   "عبّى",
-  "دفّى",
   "غطى",
   "خبّى",
   "أخفى",
