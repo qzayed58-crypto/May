@@ -1,22 +1,15 @@
 /**
- * دوال تصريف الأفعال.
- * كل دالة تجمع أصول الأفعال التي تقبل الصيغة المحددة.
- * لا تُكتب الصيغ المصرفة هنا؛ تُخزّن الأفعال بأصولها فقط.
+ * نظام اقتراح تصريف الأفعال.
  *
- * الدوال:
- * 1) الأصل
- * 2) ت
- * 3) تي للمؤنث المخاطب
- * 4) نا
- * 5) وا
- * 6) تم
- * 7) توا
- *
- * تُقسّم الأصول داخل كل دالة بحسب قسم الفعل، لأن بعض الأقسام
- * تحتاج إلى تغيير في بنية الفعل قبل إلحاق الحرف.
+ * البنية:
+ * - تُخزّن الأفعال بأصولها فقط في verbs-with-forms.json.
+ * - تُجمع الأفعال بحسب نوعها.
+ * - لكل نوع دالة تحويل واحدة مشتركة، لا دالة لكل فعل.
+ * - تحدد الدالة ما يُحذف أو يبقى أو يتغير، ثم تضيف اللاحقة.
+ * - لا تُخزّن الصيغ المصرفة لكل فعل.
  */
 
-const SECTIONS = {
+const PATTERN_TO_GROUP = {
   "صحيح": "sound",
   "أجوف/معتل الوسط": "hollow",
   "ناقص/معتل الآخر": "finalWeak",
@@ -25,124 +18,146 @@ const SECTIONS = {
   "فعل غير منتظم": "irregular"
 };
 
-function makeLists(entries, indexesForEntry) {
-  const result = {
-    sound: [],
-    hollow: [],
-    finalWeak: [],
-    doubled: [],
-    dialectSpecial: [],
-    irregular: []
-  };
+const GROUP_NAMES = {
+  sound: "الصحيح الآخر",
+  hollow: "الأجوف",
+  finalWeak: "معتل الآخر",
+  doubled: "المضاعف",
+  dialectSpecial: "الأفعال اللهجية الخاصة",
+  irregular: "الأفعال غير المنتظمة"
+};
 
-  for (const entry of entries || []) {
-    const section = SECTIONS[entry.pattern];
-    if (!section || !Array.isArray(entry.forms)) continue;
+/**
+ * اللواحق مرتبة بحسب الصيغ المطلوبة.
+ * الصيغة "هي" قد تشترك في اللاحقة المكتوبة مع صيغة أخرى،
+ * لذلك يمكن أن تنتج قاعدة المجموعة أكثر من اقتراح.
+ */
+const SUFFIXES = {
+  ta: "ت",
+  feminineTi: "تي",
+  na: "نا",
+  wa: "وا",
+  tum: "تم",
+  tuwa: "توا"
+};
 
-    const indexes = indexesForEntry(entry);
-    if (!indexes.some(index => index != null && typeof entry.forms[index] === "string")) continue;
+/** يجمع أصول الأفعال فقط بحسب تصنيفها، مع إزالة التكرار. */
+export function getVerbGroups(entries = []) {
+  const groups = Object.fromEntries(
+    Object.keys(GROUP_NAMES).map(key => [key, []])
+  );
 
-    result[section].push(entry.verb);
+  for (const entry of entries) {
+    const group = PATTERN_TO_GROUP[entry.pattern];
+    if (!group || typeof entry.verb !== "string") continue;
+    groups[group].push(entry.verb);
   }
 
-  for (const key of Object.keys(result)) {
-    result[key] = [...new Set(result[key])];
+  for (const group of Object.keys(groups)) {
+    groups[group] = [...new Set(groups[group])];
   }
-  return result;
+
+  return groups;
 }
 
-/** الأصول فقط، دون أي لاحقة أو تصريف. */
-export function getBaseVerbs(entries) {
-  return makeLists(entries, () => [0]);
+/** الأصول فقط، دون أي لواحق. */
+export function getBaseVerbs(entries = []) {
+  return getVerbGroups(entries);
 }
 
-/** الأفعال التي تقبل لاحقة التاء. تشمل اختلاف بنية الأجوف والمضاعف. */
-export function getTaVerbs(entries) {
-  return makeLists(entries, entry => {
-    switch (entry.pattern) {
-      case "صحيح": return [1];
-      case "أجوف/معتل الوسط": return [1, 3];
-      case "ناقص/معتل الآخر": return [1, 3];
-      case "مضاعف": return [1, 2, 4];
-      default: return [1, 3];
-    }
-  });
+/**
+ * قاعدة الصحيح الآخر:
+ * لا يُحذف شيء من أصل الفعل؛ تُضاف اللاحقة مباشرة.
+ * الأفعال المعتلة الأول مثل وعد ووصل تبقى هنا ما دام آخرها صحيحًا.
+ */
+function transformSound(verb, suffix) {
+  return [verb + suffix];
 }
 
-/** الأفعال التي تقبل ياء المخاطبة المؤنثة: مثل كتبتي. */
-export function getFeminineTiVerbs(entries) {
-  return makeLists(entries, entry => {
-    switch (entry.pattern) {
-      case "صحيح": return [2];
-      case "أجوف/معتل الوسط": return [2];
-      case "ناقص/معتل الآخر": return [2];
-      case "مضاعف": return [3];
-      default: return [2];
-    }
-  });
+/**
+ * قاعدة المعتل الآخر بالألف المقصورة:
+ * تحذف ى من نهاية الأصل، ثم تضاف اللاحقة المحددة للصيغة.
+ *
+ * اللواحق التي حددها المستخدم لهذه المجموعة:
+ * يت، ت، وا، ينا، يتي، تم، توا.
+ */
+const FINAL_WEAK_SUFFIXES = ["يت", "ت", "وا", "ينا", "يتي", "تم", "توا"];
+
+function transformFinalWeak(verb, suffix) {
+  if (!verb.endsWith("ى")) return [];
+  const stem = verb.slice(0, -1);
+  return [stem + suffix];
 }
 
-/** الأفعال التي تقبل نا. */
-export function getNaVerbs(entries) {
-  return makeLists(entries, entry => {
-    switch (entry.pattern) {
-      case "صحيح": return [3];
-      case "أجوف/معتل الوسط": return [4];
-      case "ناقص/معتل الآخر": return [4];
-      case "مضاعف": return [5, 6];
-      default: return [4];
-    }
-  });
+/**
+ * الأجوف:
+ * مكان قاعدة المجموعة الواحدة. يجب أن تحدد هذه القاعدة بحسب اللاحقة
+ * متى يُحذف حرف العلة الأوسط ومتى يبقى، مع دعم الاستثناءات الجماعية.
+ * لا نضع قاعدة تخمينية حتى لا تنتج اقتراحات خاطئة.
+ */
+function transformHollow() {
+  return [];
 }
 
-/** الأفعال التي تقبل وا. */
-export function getWaVerbs(entries) {
-  return makeLists(entries, entry => {
-    switch (entry.pattern) {
-      case "صحيح": return [4];
-      case "أجوف/معتل الوسط": return [5];
-      case "ناقص/معتل الآخر": return [5];
-      case "مضاعف": return [7];
-      default: return [5];
-    }
-  });
+/**
+ * المضاعف:
+ * مكان قاعدة المجموعة الواحدة، بما فيها البدائل اللهجية المتفق عليها
+ * لصيغتي نحن وأنتم. لا تُعمم هذه البدائل على بقية المجموعات.
+ */
+function transformDoubled() {
+  return [];
 }
 
-/** الأفعال التي تقبل تم. */
-export function getTumVerbs(entries) {
-  return makeLists(entries, entry => {
-    switch (entry.pattern) {
-      case "صحيح": return [5];
-      case "أجوف/معتل الوسط": return [6];
-      case "ناقص/معتل الآخر": return [6];
-      case "مضاعف": return [8, 9];
-      default: return [6];
-    }
-  });
+/** يحدد قاعدة التحويل المشتركة حسب تصنيف الفعل. */
+function transformByGroup(verb, group, suffix) {
+  switch (group) {
+    case "sound":
+      return transformSound(verb, suffix);
+    case "finalWeak":
+      return transformFinalWeak(verb, suffix);
+    case "hollow":
+      return transformHollow(verb, suffix);
+    case "doubled":
+      return transformDoubled(verb, suffix);
+    default:
+      return [];
+  }
 }
 
-/** الأفعال التي تقبل توا. */
-export function getTuwaVerbs(entries) {
-  return makeLists(entries, entry => {
-    switch (entry.pattern) {
-      case "صحيح": return [6];
-      case "أجوف/معتل الوسط": return [7];
-      case "ناقص/معتل الآخر": return [6];
-      case "مضاعف": return [10];
-      default: return [7];
-    }
-  });
+/**
+ * ينتج اقتراحات الفعل من الأصل وتصنيفه.
+ * تُعاد النتائج دون تكرار، ولا تُقرأ الصيغ القديمة من forms.
+ */
+export function suggestVerbForms(verb, entries) {
+  const entry = (entries || []).find(item => item.verb === verb);
+  if (!entry) return [];
+
+  const group = PATTERN_TO_GROUP[entry.pattern];
+  if (!group) return [];
+
+  if (group === "finalWeak") {
+    return [...new Set(
+      FINAL_WEAK_SUFFIXES.flatMap(suffix =>
+        transformFinalWeak(verb, suffix)
+      )
+    )];
+  }
+
+  const suffixes = Object.values(SUFFIXES);
+  return [...new Set(
+    suffixes.flatMap(suffix =>
+      transformByGroup(verb, group, suffix)
+    )
+  )];
 }
 
-/** الدوال السبع مجتمعة؛ كل قيمة تحتوي أصول الأفعال فقط. */
-export function getAllVerbFunctionLists(entries) {
+/** يعرض أصول كل مجموعة واللواحق المعرفة لها، دون تصريف الأفعال مسبقًا. */
+export function getVerbFunctionLists(entries = []) {
   return {
-    base: getBaseVerbs(entries),
-    ta: getTaVerbs(entries),
-    feminineTi: getFeminineTiVerbs(entries),
-    na: getNaVerbs(entries),
-    wa: getWaVerbs(entries),
-    tum: getTumVerbs(entries),
-    tuwa: getTuwaVerbs(entries)
+    groups: getVerbGroups(entries),
+    suffixes: SUFFIXES,
+    finalWeakSuffixes: FINAL_WEAK_SUFFIXES
   };
 }
+
+export { GROUP_NAMES, SUFFIXES, FINAL_WEAK_SUFFIXES };
