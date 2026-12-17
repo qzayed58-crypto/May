@@ -175,7 +175,6 @@ function transformSound(verb, slot) {
   "حوّل",
   "نقل",
   "شارك",
-  "أضاف",
   "حذف",
   "ثبت",
   "نزّل",
@@ -826,7 +825,8 @@ function transformHollow(verb, slot) {
   "غاظ",
   "طاف",
   "غاص",
-  "عاف",];
+  "عاف",
+  "أضاف",];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
 
@@ -838,8 +838,8 @@ function transformHollow(verb, slot) {
 
 /* مجموعة انـ التابعة للأجوف: تتبع قاعدة الأجوف نفسها في الضمائر. */
 function getHollowInForms() {
-  const eligible = new Set(["شاف","قال","باع","داس","غاظ"]);
-  return transformHollow().filter(root => eligible.has(root)).map(root => ({ root, form: "ان" + root }));
+  const eligible = new Set(["شاف","قال","باع","داس","غاظ","أضاف"]);
+  return transformHollow().filter(root => eligible.has(root)).map(root => ({ root, form: root === "أضاف" ? "انضاف" : "ان" + root }));
 }
 function transformHollowIn(verb, slot) {
   const pair = getHollowInForms().find(item => item.root === verb);
