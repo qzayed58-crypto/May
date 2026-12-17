@@ -107,8 +107,19 @@ function transformHollow(verb, slot) {
  * هذه هي اللواحق التي حددها المستخدم للمجموعة.
  */
 function transformFinalWeak(verb, suffix) {
-  if (!verb.endsWith("ى")) return [];
-  return [verb.slice(0, -1) + suffix];
+  if (verb.endsWith("ى")) {
+    return [verb.slice(0, -1) + suffix];
+  }
+  if (verb.endsWith("ا")) {
+    // الألف القائمة لها جذران داخليان: ياء في مجموعة صيغ، وواو في أخرى.
+    const stem = verb.slice(0, -1);
+    const yStemSuffixes = new Set(["يت", "يتي", "ينا", "يتوا"]);
+    const wStemSuffixes = new Set(["ت", "تي", "نا", "تم"]);
+    if (yStemSuffixes.has(suffix)) return [stem + suffix];
+    if (wStemSuffixes.has(suffix)) return [stem + "و" + suffix];
+    if (suffix === "وا") return [stem + suffix];
+  }
+  return [];
 }
 
 /*
@@ -182,20 +193,22 @@ function transformDoubled(verb, slot) {
  */
 function transformDialectSpecial(verb, slot) {
   if (verb !== "راح") return [];
-  const rules = {
-    ta: ["رحت"], feminineTi: ["رحتي"], feminineTa: ["راحت"],
-    na: ["رحنا"], wa: ["راحوا"], tum: ["رحتم"], tuwa: ["رحتوا"]
-  };
-  return rules[slot] || [];
+  // يتغير الجذر إلى «رح» في الصيغ القصيرة، ويبقى «راح» مع وا وتاء الغائبة.
+  const stem = ["ta", "feminineTi", "na", "tum", "tuwa"].includes(slot)
+    ? "رح"
+    : "راح";
+  return [stem + SUFFIXES[slot]];
 }
 
 function transformIrregular(verb, slot) {
   if (verb !== "جاء") return [];
-  const rules = {
-    ta: ["جيت"], feminineTi: ["جيتي"], feminineTa: ["جت"],
-    na: ["جينا"], wa: ["جوا"], tum: [], tuwa: ["جيتوا"]
+  // جذور الصيغ غير المنتظمة، ثم تُضاف اللاحقة؛ لا نخزن التصريف الكامل.
+  const stems = {
+    ta: "جي", feminineTi: "جي", feminineTa: "ج",
+    na: "جي", wa: "ج", tum: null, tuwa: "جي"
   };
-  return rules[slot] || [];
+  const stem = stems[slot];
+  return stem == null ? [] : [stem + SUFFIXES[slot]];
 }
 
 /** دالة التحويل الداخلية التي تختار قاعدة المجموعة. */
@@ -203,9 +216,7 @@ function transformByGroup(verb, group, slot) {
   switch (group) {
     case "sound": return transformSound(verb, slot);
     case "hollow": return transformHollow(verb, slot);
-    case "finalWeak": return transformFinalWeak(verb, FINAL_WEAK_SUFFIXES[{
-      ta: 1, feminineTi: 4, feminineTa: 1, na: 3, wa: 2, tum: 5, tuwa: 6
-    }[slot]]);
+    case "finalWeak": return []; // تُعالج لواحق المعتل الآخر كاملة في suggestVerbForms.
     case "doubled": return transformDoubled(verb, slot);
     case "dialectSpecial": return transformDialectSpecial(verb, slot);
     case "irregular": return transformIrregular(verb, slot);
@@ -223,6 +234,12 @@ export function suggestVerbForms(verb, entries = []) {
 
   const group = PATTERN_TO_GROUP[entry.pattern];
   if (!group) return [];
+
+  if (group === "finalWeak") {
+    return [...new Set(FINAL_WEAK_SUFFIXES.flatMap(suffix =>
+      transformFinalWeak(verb, suffix)
+    ))];
+  }
 
   const slots = ["ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"];
   return [...new Set(slots.flatMap(slot => transformByGroup(verb, group, slot)))];
