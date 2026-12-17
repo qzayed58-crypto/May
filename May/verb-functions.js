@@ -10,7 +10,8 @@ export const GROUP_NAMES = {
   finalWeak: "معتل الآخر",
   doubled: "المضاعف",
   dialectSpecial: "الأفعال اللهجية الخاصة",
-  irregular: "الأفعال غير المنتظمة"
+  irregular: "الأفعال غير المنتظمة",
+  alifHamza: "الأفعال المنتهية بألف وهمزة"
 };
 
 export const SUFFIXES = {
@@ -252,7 +253,6 @@ function transformSound(verb, slot) {
   "ضعف",
   "نشط",
   "تحسن",
-  "ساء",
   "تغير",
   "تبدل",
   "نضج",
@@ -422,7 +422,6 @@ function transformSound(verb, slot) {
   "كشف",
   "ستر",
   "أظهر",
-  "أضاء",
   "أنار",
   "أظلم",
   "صور",
@@ -619,8 +618,7 @@ function transformDialectSpecial(verb, slot) {
 /* 6) الأفعال غير المنتظمة: الأصول داخل الدالة نفسها. */
 function transformIrregular(verb, slot) {
   const roots = [
-  "جاء"
-];
+  ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
   const stems = {
@@ -631,6 +629,35 @@ function transformIrregular(verb, slot) {
   return stem == null ? [] : [stem + SUFFIXES[slot]];
 }
 
+
+
+/*
+ * 7) الأفعال المنتهية بألف وهمزة:
+ * الجذر الفرعي يُشتق باستبدال (اء) بـ (ئ) لصيغ التاء ونا وتم.
+ * أما الجذر الأصلي قبل الهمزة فيُستخدم للضمائر: هو، هي، هم.
+ * اللواحق هنا مستقلة وليست قواعد تحويل للحروف.
+ */
+function transformAlifHamza(verb, slot) {
+  const roots = ["ساء", "شاء", "جاء", "أضاء"];
+  if (verb == null) return roots;
+  if (!roots.includes(verb)) return [];
+
+  const stem = verb.slice(0, -1);
+  const derivedStem = verb.slice(0, -2) + "ئ";
+  const suffixes = {
+    ta: derivedStem + "ت",
+    feminineTi: derivedStem + "تي",
+    na: derivedStem + "نا",
+    tum: derivedStem + "تم",
+    masculine: stem + "ء",
+    feminineTa: stem + "ءت",
+    wa: stem + "ؤوا"
+  };
+  return Object.prototype.hasOwnProperty.call(suffixes, slot)
+    ? [suffixes[slot]]
+    : [];
+}
+
 /** تُستخرج قوائم الأصول من الدوال نفسها، دون الرجوع إلى ملف JSON. */
 export function getVerbGroups() {
   return {
@@ -639,7 +666,8 @@ export function getVerbGroups() {
     finalWeak: transformFinalWeak(),
     doubled: transformDoubled(),
     dialectSpecial: transformDialectSpecial(),
-    irregular: transformIrregular()
+    irregular: transformIrregular(),
+    alifHamza: transformAlifHamza()
   };
 }
 
@@ -660,6 +688,11 @@ export function suggestVerbForms(verb) {
   const group = findGroup(verb);
   if (!group) return [];
 
+  if (group === "alifHamza") {
+    return ["masculine", "ta", "feminineTi", "feminineTa", "na", "wa", "tum"]
+      .flatMap(slot => transformAlifHamza(verb, slot));
+  }
+
   if (group === "finalWeak") {
     return [...new Set(FINAL_WEAK_SUFFIXES.flatMap(suffix =>
       transformFinalWeak(verb, suffix)
@@ -671,7 +704,8 @@ export function suggestVerbForms(verb) {
     hollow: transformHollow,
     doubled: transformDoubled,
     dialectSpecial: transformDialectSpecial,
-    irregular: transformIrregular
+    irregular: transformIrregular,
+    alifHamza: transformAlifHamza
   };
   return [...new Set(SLOTS.flatMap(slot => transforms[group](verb, slot)))];
 }
@@ -689,6 +723,19 @@ export function suggestVerbCandidates(prefix) {
 
   for (const [group, roots] of Object.entries(groups)) {
     for (const root of roots) {
+      if (group === "alifHamza") {
+        // عند كتابة الجزء قبل الهمزة: الأصل، شاءت، شاؤوا.
+        // عند كتابة الهمزة على نبرة: صيغ التاء ونا وتم من الجذر الفرعي.
+        addIfMatches(root);
+        for (const slot of ["feminineTa", "wa"]) {
+          addIfMatches(transformAlifHamza(root, slot)[0]);
+        }
+        for (const slot of ["ta", "feminineTi", "na", "tum"]) {
+          addIfMatches(transformAlifHamza(root, slot)[0]);
+        }
+        continue;
+      }
+
       if (group === "hollow") {
         // الأصل بالألف: اقتراحات الضميرين اللذين يحتفظان بالألف فقط.
         addIfMatches(root);
