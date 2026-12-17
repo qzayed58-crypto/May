@@ -475,7 +475,6 @@ function transformSound(verb, slot) {
   "أخبر",
   "أعلن",
   "صفّف",
-  "خاط",
   "رقع",
   "خيط",
   "نسج",
@@ -492,10 +491,8 @@ function transformSound(verb, slot) {
   "بشر",
   "فرم",
   "طحن",
-  "قلى",
   "خفق",
   "قلّب",
-  "رشّ",
   "جرّع",
   "أمّن",
   "ضمن",
@@ -535,7 +532,6 @@ function transformSound(verb, slot) {
   "صمم",
   "برمج",
   "حدّث",
-  "أزال",
   "عطّل",
   "سكّر",
   "عاين",
@@ -572,7 +568,6 @@ function transformSound(verb, slot) {
   "انمسح",
   "انسرق",
   "انشطر",
-  "انحاز",
   "انحسر",
   "انكمش",
   "انتفخ",
@@ -663,7 +658,6 @@ function transformHollow(verb, slot) {
   "غار",
   "هاب",
   "تاب",
-  "ناب",
   "فاق",
   "خاب",
   "طاب",
@@ -678,6 +672,10 @@ function transformHollow(verb, slot) {
   "تاه",
   "زاح",
   "نال",
+  "خاط",
+  "أزال",
+  "انحاز",
+  "ساح",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -778,6 +776,7 @@ function transformFinalWeak(verb, suffix) {
   "تراضى",
   "تهادى",
   "تصاغى",
+  "قلى",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb)) return [];
@@ -835,6 +834,7 @@ function transformDoubled(verb, slot) {
   "بثّ",
   "حثّ",
   "بلّ",
+  "رشّ",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
