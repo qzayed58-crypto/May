@@ -616,6 +616,43 @@ function transformSound(verb, slot) {
   "أسرف",
   "ناضل",
   "تواعد",
+  "انجذب",
+  "انصرف",
+  "انشق",
+  "انفرج",
+  "انخنق",
+  "انحصر",
+  "انذهل",
+  "انبنى",
+  "انبعث",
+  "انبتر",
+  "انفرط",
+  "انفرش",
+  "انعدم",
+  "انحرم",
+  "انحفظ",
+  "انغسل",
+  "انطبخ",
+  "انخلط",
+  "انجمع",
+  "انفرق",
+  "انربط",
+  "انضغط",
+  "انطحن",
+  "انكتم",
+  "انحبس",
+  "انحجز",
+  "انطرد",
+  "انعرف",
+  "انفهم",
+  "انسمع",
+  "انكتب",
+  "انقرأ",
+  "انذكر",
+  "انطلب",
+  "انرسل",
+  "انحط",
+  "انعمل",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -699,6 +736,11 @@ function transformHollow(verb, slot) {
   "زاح",
   "ساح",
   "غار",
+  "انشاف",
+  "انقال",
+  "انباع",
+  "انشال",
+  "انضاف",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -804,6 +846,10 @@ function transformFinalWeak(verb, suffix) {
   "استعلى",
   "تقاضى",
   "ارتضى",
+  "انمحى",
+  "اننسى",
+  "انشرى",
+  "انحكى",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb)) return [];
@@ -845,7 +891,7 @@ function transformDoubled(verb, slot) {
   "عضّ",
   "هزّ",
   "صبّ",
-  "خطّ"
+  "خطّ",
   "تمّ",
   "ضمّ",
   "لمّ",
@@ -864,6 +910,8 @@ function transformDoubled(verb, slot) {
   "رشّ",
   "بثّ",
   "حثّ",
+  "انشدّ",
+  "انحلّ",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
