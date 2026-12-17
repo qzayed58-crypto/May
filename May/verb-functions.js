@@ -259,9 +259,6 @@ function transformSound(verb, slot) {
   "فسد",
   "خرب",
   "علق",
-  "انكسر",
-  "انفتح",
-  "انقفل",
   "اشتعل",
   "تجمد",
   "طفح",
@@ -555,17 +552,12 @@ function transformSound(verb, slot) {
   "انبهر",
   "انبثق",
   "انغلق",
-  "انقطع",
-  "انكشف",
   "انفضح",
-  "انجرح",
   "انخدع",
   "انصدم",
   "اندفع",
   "اندمج",
   "انقسم",
-  "انحذف",
-  "انمسح",
   "انسرق",
   "اكتمل",
   "تغلب",
@@ -631,27 +623,17 @@ function transformSound(verb, slot) {
   "انعدم",
   "انحرم",
   "انحفظ",
-  "انغسل",
-  "انطبخ",
   "انخلط",
   "انجمع",
   "انفرق",
-  "انربط",
   "انضغط",
   "انطحن",
   "انكتم",
   "انحبس",
-  "انحجز",
   "انطرد",
-  "انعرف",
-  "انفهم",
   "انسمع",
-  "انكتب",
-  "انقرأ",
   "انذكر",
-  "انطلب",
   "انرسل",
-  "انحط",
   "انعمل",
   "انهمر",
   "انهمك",
@@ -755,7 +737,6 @@ function transformHollow(verb, slot) {
   "انشاف",
   "انقال",
   "انباع",
-  "انشال",
   "انضاف",
 ];
   if (verb == null) return roots;
@@ -1007,8 +988,9 @@ function transformAlifHamza(verb, slot) {
 }
 
 /*
- * صيغ لهجية تبدأ بـ(انـ): روابط مستقلة بين الصيغة المستعملة وأصلها.
- * لا تغيّر تصنيف الفعل الأصلي ولا تستبدل قواعد تصريفه.
+ * دالة مستقلة للصيغ اللهجية التي تبدأ بـ(انـ).
+ * كل مدخل يربط الأصل بصيغته؛ وتُولّد ضمائر الماضي من الصيغة نفسها.
+ * لا تُكرر الصيغة ضمن مجموعات الأفعال الأصلية.
  */
 function getDialectalInForms() {
   return [
@@ -1038,12 +1020,17 @@ function getDialectalInForms() {
   ];
 }
 
-/** تُستخرج قوائم الأصول من الدوال نفسها، دون الرجوع إلى ملف JSON. */
-export function getVerbGroups() {
-  return {
-    sound: transformSound(),
-    hollow: transformHollow(),
-    finalWeak: transformFinalWeak(),
+function transformDialectalInForm(form, slot) {
+  if (!SUFFIXES[slot]) return [];
+  return [form + SUFFIXES[slot]];
+}
+
+function suggestDialectalInForms(pair) {
+  return [
+    pair.form,
+    ...SLOTS.flatMap(slot => transformDialectalInForm(pair.form, slot))
+  ];
+}ak(),
     doubled: transformDoubled(),
     dialectSpecial: transformDialectSpecial(),
     irregular: transformIrregular(),
@@ -1101,9 +1088,10 @@ export function suggestVerbCandidates(prefix) {
     if (word.startsWith(prefix) && !candidates.includes(word)) candidates.push(word);
   };
 
-  // الصيغ اللهجية المرتبطة بأصولها تُعرض أولاً، مع إبقاء الأصل في مجموعته.
+  // الصيغ اللهجية المرتبطة بأصولها: الأصل محفوظ في مجموعته،
+  // والصيغة مع ضمائر الماضي تُدار من الدالة المستقلة.
   for (const pair of getDialectalInForms()) {
-    addIfMatches(pair.form);
+    for (const form of suggestDialectalInForms(pair)) addIfMatches(form);
   }
 
   for (const [group, roots] of Object.entries(groups)) {
