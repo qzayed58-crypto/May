@@ -1102,6 +1102,9 @@ function findGroup(verb) {
  * يستدعي دالة التصريف التابعة للقسم نفسه لتوليد صيغ الضمائر.
  */
 export function suggestInForms(verb) {
+  // الأفعال التي تبدأ أصلاً بـ«انـ» أفعال مستقلة: تُصرّف مع الضمائر، ولا يُضاف إليها «انـ» مرة أخرى.
+  if (typeof verb === "string" && verb.startsWith("ان")) return [];
+
   const group = findGroup(verb);
   const transforms = {
     sound: { fn: transformSoundIn, suffixes: SLOTS },
