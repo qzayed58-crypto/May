@@ -653,6 +653,22 @@ function transformSound(verb, slot) {
   "انرسل",
   "انحط",
   "انعمل",
+  "انهمر",
+  "انهمك",
+  "انغمس",
+  "انخرط",
+  "انكفأ",
+  "انصاع",
+  "انقاد",
+  "انحجب",
+  "انقشع",
+  "انفرد",
+  "انفك",
+  "انسلخ",
+  "انقذف",
+  "انطبع",
+  "انضبط",
+  "انقتل",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -850,6 +866,9 @@ function transformFinalWeak(verb, suffix) {
   "اننسى",
   "انشرى",
   "انحكى",
+  "انثنى",
+  "انزوى",
+  "انبرى",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb)) return [];
@@ -912,6 +931,8 @@ function transformDoubled(verb, slot) {
   "حثّ",
   "انشدّ",
   "انحلّ",
+  "انسلّ",
+  "انكفّ",
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
