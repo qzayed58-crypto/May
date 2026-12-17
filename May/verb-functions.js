@@ -478,7 +478,8 @@ function transformHollow(verb, slot) {
   "فاض",
   "زار",
   "صام",
-  "أراد"
+  "أراد",
+  "عاد"
 ];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
@@ -682,14 +683,30 @@ export function suggestVerbForms(verb) {
 export function suggestVerbCandidates(prefix) {
   const groups = getVerbGroups();
   const candidates = [];
+  const addIfMatches = word => {
+    if (word.startsWith(prefix) && !candidates.includes(word)) candidates.push(word);
+  };
+
   for (const [group, roots] of Object.entries(groups)) {
     for (const root of roots) {
-      const forms = group === "finalWeak"
-        ? suggestVerbForms(root)
-        : suggestVerbForms(root);
-      for (const word of [root, ...forms]) {
-        if (word.startsWith(prefix) && !candidates.includes(word)) candidates.push(word);
+      if (group === "hollow") {
+        // الأصل بالألف: اقتراحات الضميرين اللذين يحتفظان بالألف فقط.
+        addIfMatches(root);
+        addIfMatches(transformHollow(root, "feminineTa")[0]);
+        addIfMatches(transformHollow(root, "wa")[0]);
+
+        // أصل فرعي مخفي بعد حذف ألف الوسط؛ لا يظهر كفعل مستقل.
+        // تُولّد منه اقتراحات بقية الضمائر فقط.
+        const derivedRoot = removeHollowAlif(root);
+        for (const slot of SLOTS) {
+          if (slot === "feminineTa" || slot === "wa") continue;
+          addIfMatches(derivedRoot + SUFFIXES[slot]);
+        }
+        continue;
       }
+
+      addIfMatches(root);
+      for (const form of suggestVerbForms(root)) addIfMatches(form);
     }
   }
   return candidates;
