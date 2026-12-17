@@ -803,7 +803,6 @@ function transformFinalWeak(verb, suffix) {
   "استوفى",
   "استعلى",
   "تقاضى",
-  "تهادى",
   "ارتضى",
 ];
   if (verb == null) return roots;
