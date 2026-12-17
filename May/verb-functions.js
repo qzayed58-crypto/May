@@ -894,6 +894,7 @@ function transformHollowIn(verb, slot) {
 /* 3) معتل الآخر: تُحذف ى، ثم تُضاف النهاية المناسبة. */
 function transformFinalWeak(verb, suffix) {
   const roots = [
+  "عيّى",
   "اشتهى",
   "نأى",
   "استرضى",
