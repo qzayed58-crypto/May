@@ -696,7 +696,34 @@ function transformSound(verb, slot) {
   "شلح",
   "فحم",
   "خمد",
-];
+
+  "خبط",
+  "زنق",
+  "زعق",
+  "بصق",
+  "عفس",
+  "دعك",
+  "فرك",
+  "قرّب",
+  "بعّد",
+  "زوّد",
+  "خبّط",
+  "رزع",
+  "لطش",
+  "نشل",
+  "شفط",
+  "بلّش",
+  "طنّش",
+  "هزّأ",
+  "فرفش",
+  "توهق",
+  "ورّط",
+  "فضح",
+  "بهذل",
+  "زحف",
+  "نبح",
+  "خربش",
+  "نقز",];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
   return [verb + SUFFIXES[slot]];
@@ -795,7 +822,10 @@ function transformHollow(verb, slot) {
   "انضاف",
 
   "داس",
-];
+
+  "غاظ",
+  "طاف",
+  "غاص",];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
 
@@ -923,7 +953,13 @@ function transformFinalWeak(verb, suffix) {
   "انثنى",
   "انزوى",
   "انبرى",
-];
+
+  "ارتوى",
+  "تغاضى",
+  "تجرّى",
+  "تقهّوى",
+  "غثّى",
+  "زكى",];
   if (verb == null) return roots;
   if (!roots.includes(verb)) return [];
   if (verb.endsWith("ى")) return [verb.slice(0, -1) + suffix];
@@ -1006,7 +1042,16 @@ function transformDoubled(verb, slot) {
   "سدّ",
   "شلّ",
   "هدّ",
-];
+
+  "زفّ",
+  "نفّ",
+  "فشّ",
+  "كشّ",
+  "زقّ",
+  "طقّ",
+  "نطّ",
+  "كحّ",
+  "تفّ",];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
 
