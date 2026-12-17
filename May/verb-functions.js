@@ -329,6 +329,10 @@ function transformSound(verb, slot) {
   "استبعد",
   "ناقض",
   "صادر",
+  "اتجوز",
+  "اتخانق",
+  "اتعود",
+  "اتولد",
   "خطط",
   "قصد",
   "استبدل",
@@ -768,6 +772,7 @@ function removeHollowAlif(verb) {
 function transformHollow(verb, slot) {
   const roots = [
   "استقال",
+  "راح",
   "بات",
   "سار",
   "صاد",
@@ -1140,19 +1145,10 @@ function transformDoubledIn(verb, slot) {
 
 /* 5) الأفعال اللهجية الخاصة: الأصول داخل الدالة نفسها. */
 function transformDialectSpecial(verb, slot) {
-  const roots = [
-  "راح",
-  "اتجوز",
-  "اتخانق",
-  "اتعود",
-  "اتولد"
-];
+  const roots = [];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
-  const stem = verb === "راح"
-    ? (["ta", "feminineTi", "na", "tum", "tuwa"].includes(slot) ? "رح" : "راح")
-    : verb;
-  return [stem + SUFFIXES[slot]];
+  return [verb + SUFFIXES[slot]];
 }
 /* مجموعة انـ التابعة للأفعال اللهجية الخاصة؛ لا توجد أصول معتمدة حالياً. */
 function getDialectSpecialInForms() { return []; }
@@ -1161,15 +1157,10 @@ function transformDialectSpecialIn() { return []; }
 
 /* 6) الأفعال غير المنتظمة: الأصول داخل الدالة نفسها. */
 function transformIrregular(verb, slot) {
-  const roots = [
-  "إجا"
-  ];
+  const roots = [];
   if (verb == null) return roots;
   if (!roots.includes(verb) || !SUFFIXES[slot]) return [];
-  const stems = verb === "إجا" ? {
-    ta: "إج", feminineTi: "إجي", feminineTa: "إج",
-    na: "إجي", wa: "إج", tum: "إجي", tuwa: "إجي"
-  } : {
+  const stems = {
     ta: "جي", feminineTi: "جي", feminineTa: "ج",
     na: "جي", wa: "ج", tum: null, tuwa: "جي"
   };
