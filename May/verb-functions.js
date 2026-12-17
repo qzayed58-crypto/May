@@ -310,6 +310,14 @@ function transformSound(verb, slot) {
   "استحال",
   "أمكن",
   "سهل",
+  "استغفر",
+  "استنجد",
+  "تخاصم",
+  "تجوّل",
+  "تظاهر",
+  "تجرّأ",
+  "وعظ",
+  "صادف",
   "أحبّ",
   "أصبح",
   "سامح",
@@ -773,6 +781,7 @@ function transformHollow(verb, slot) {
   const roots = [
   "استقال",
   "راح",
+  "استعان",
   "بات",
   "سار",
   "صاد",
@@ -886,6 +895,9 @@ function transformHollowIn(verb, slot) {
 /* 3) معتل الآخر: تُحذف ى، ثم تُضاف النهاية المناسبة. */
 function transformFinalWeak(verb, suffix) {
   const roots = [
+  "اشتهى",
+  "نأى",
+  "استرضى",
   "سعى",
   "مضى",
   "بدا",
@@ -1048,6 +1060,12 @@ function withoutShadda(verb) {
 
 function transformDoubled(verb, slot) {
   const roots = [
+  "عزّ",
+  "بزّ",
+  "ضجّ",
+  "طنّ",
+  "لجّ",
+  "نمّ",
   "بصّ",
   "دسّ",
   "حشّ",
