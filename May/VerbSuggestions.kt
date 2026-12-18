@@ -437,6 +437,7 @@ object VerbSuggestions {
                     result.addAll(transformFinalWeak(verb, suffix))
                 }
                 result.addAll(suggestInForms(verb))
+                result.addAll(suggestImperativeForms(verb))
             }
             else -> {
                 for (slot in slots) {
@@ -465,11 +466,28 @@ object VerbSuggestions {
      */
     @JvmStatic
     fun suggestImperativeForms(verb: String): List<String> {
-        if (findGroup(verb) != Group.SOUND) return emptyList()
         val result = LinkedHashSet<String>()
-        result.add("ا" + verb)
-        result.add("ا" + verb + "ي")
-        result.addAll(transformSound(verb, "wa").map { "ا" + it })
+        when (findGroup(verb)) {
+            Group.SOUND -> {
+                result.add("ا" + verb)
+                result.add("ا" + verb + "ي")
+                result.addAll(transformSound(verb, "wa").map { "ا" + it })
+            }
+            Group.FINAL_WEAK -> {
+                // أنت وأنتِ صيغة واحدة: الألف + الأصل محذوف آخره + ياء
+                // (بكى -> ابكي، دعا -> ادعي)؛ والتي تبدأ بألف نحوّل
+                // ألفها المقصورة إلى ياء فقط (اختفى -> اختفي).
+                // أنتم: الألف + الماضي (بكوا -> ابكوا)، والمبدوء بألف
+                // يبقى كما هو (اختفوا).
+                val stem = verb.dropLast(1)
+                val startsWithAlif = verb.startsWith("ا") || verb.startsWith("أ")
+                result.add((if (startsWithAlif) "" else "ا") + stem + "ي")
+                result.addAll(transformFinalWeak(verb, "وا").map {
+                    (if (startsWithAlif) "" else "ا") + it
+                })
+            }
+            else -> return emptyList()
+        }
         return result.toList()
     }
 
