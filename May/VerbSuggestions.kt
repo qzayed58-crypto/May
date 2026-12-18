@@ -507,12 +507,7 @@ object VerbSuggestions {
                     result.add("روح"); result.add("روحي"); result.add("روحوا")
                 }
             }
-            Group.ALIF_HAMZA -> {
-                // أنت الألف + المصدر، أنتِ + الياء، أنتم الألف + الماضي.
-                result.add("ا" + verb)
-                result.add("ا" + verb + "ي")
-                result.addAll(transformAlifHamza(verb, "wa").map { "ا" + it })
-            }
+            // ساء وشاء وجاء وأضاء لا أمر مستخدم لها، فلا تدخل الدالة.
             Group.DOUBLED -> {
                 // الأصل لأنت والجمع موجود في الماضي، نضيف ياء المؤنث فقط.
                 result.add(verb + "ي")
