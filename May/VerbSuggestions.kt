@@ -490,11 +490,16 @@ object VerbSuggestions {
                 // أنت بصيغة التحويل، وأنتِ بالياء، وأنتم بالواو والألف.
                 val yaa = setOf("باع","بان","قاس","صاح","عاش","زاد","سال","فاض","طار","مال","ضاق","حار","جار","حام","صان","حاز","خاب","طاب","شاب","هان","لان","هاج","فاح","تاه","نال","خاط","زاغ","هاب","عاب","زاح","ساح","غار","غاظ","صاع","جاب","سار")
                 val waw = setOf("قال","قام","فاز","شاف","صار","غاب","ذاب","زار","صام","عاد","ساق","طال","تاب","دار","ثار","فاق","طاف","غاص","خان","عاف","قاد","داس","راح")
+                if (verb == "نام" || verb == "خاف") {
+                    // حذف الألف لأنت، والألف نفسها لأنتِ وأنتم.
+                    result.add(if (verb == "نام") "نم" else "خف")
+                    result.add(verb + "ي")
+                    result.add(verb + "وا")
+                    return result.toList()
+                }
                 val stem = when {
                     verb in yaa -> verb.replace("ا", "ي")
                     verb in waw -> verb.replace("ا", "و")
-                    verb == "نام" -> "نم"
-                    verb == "خاف" -> "خف"
                     else -> return emptyList()
                 }
                 result.add(stem)
@@ -558,6 +563,7 @@ object VerbSuggestions {
                             generated.addAll(transformHollow(root, slot))
                         }
                         generated.addAll(suggestInForms(root))
+                        generated.addAll(suggestImperativeForms(root))
                         generated
                     }
                     else -> {
