@@ -1019,6 +1019,157 @@ object VerbSuggestions {
         return result.toList()
     }
 
+
+    /**
+     * سوابق المضارع الملتصقة، تعامل معاملة الباء، ولكل سابقة لهجتها:
+     * - شا: يمنية للمستقبل، شايكتب، وشاأكتب لأنا بالهمزة.
+     * - با: يمنية للمستقبل أيضاً، بايكتب، وباأكتب لأنا.
+     * - ع: يمنية للجاري، عيكتب، ولا تأتي مع أنا،
+     *   فلا ععمل، بل بعمل وشاأعمل.
+     * - ح: خليجية للمستقبل، حيكتب وحكتب لأنا.
+     * - ه: مصرية للمستقبل، هيكتب وهكتب لأنا.
+     * - س: فصحى للمستقبل، سيكتب وسأكتب لأنا بالهمزة.
+     * - ك: مغربية للمعتاد، كيكتب، وكنكتب لأنا، وكنكتبوا لنحن.
+     * كلها تقبل ضمائر المضارع، والمفعول به للمعينة فقط،
+     * وبعض الأفعال لا تقبل بعض السوابق لمعناها فتستثنى منها.
+     */
+    private fun prefixPresentSubjectForms(
+        prefix: String,
+        stem: String
+    ): List<Pair<String, String>> =
+        presentSubjectForms(stem).mapNotNull { (subject, form) ->
+            val prefixed = when (prefix) {
+                "شا", "با" -> prefix + form
+                "ح", "ه" ->
+                    if (subject == "presentAna") prefix + form.drop(1)
+                    else prefix + form
+                "ع" -> if (subject == "presentAna") null else prefix + form
+                "س" -> prefix + form
+                "ك" -> when (subject) {
+                    "presentAna" -> "كن" + stem
+                    "presentNa" -> "كن" + stem + "وا"
+                    else -> prefix + form
+                }
+                else -> return emptyList()
+            }
+            prefixed?.let { subject to it }
+        }
+
+    @JvmStatic
+    fun suggestPrefixPresentForms(prefix: String, verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((_, form) in prefixPresentSubjectForms(prefix, stem)) {
+            result.add(form)
+        }
+        return result.toList()
+    }
+
+    @JvmStatic
+    fun suggestPrefixPresentObjectForms(
+        prefix: String,
+        verb: String
+    ): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in prefixPresentSubjectForms(prefix, stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
+        }
+        return result.toList()
+    }
+
+    /**
+     * نفي ما...ش متصلاً، مصر واليمن تشتركان فيه ويختلفان في المضارع:
+     * - الماضي بالميم والألف عند الاثنين: ماكتبش، ماكتبتش، ماكتبوش.
+     * - المضارع يمنياً بالميم والألف والشين: مايكتبش، مانكتبش.
+     * - المضارع مصرياً بالميم فقط مع الباء والشين: مبيكتبش، مبنكتبش.
+     * وألف وا تحذف قبل الشين: ماكتبوش ومايكتبوش ومبيكتبوش.
+     */
+    private fun negationForm(base: String): String =
+        "ما" + (if (base.endsWith("وا")) base.dropLast(1) else base) + "ش"
+
+    @JvmStatic
+    fun suggestNegationForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        // الماضي بفاعليه، عبر دالة مجموعة الفعل نفسها.
+        val pastForms = LinkedHashSet<String>()
+        pastForms.add(verb)
+        if (group == Group.FINAL_WEAK) {
+            for (suffix in listOf("يت", "يتي", "ت", "ينا", "وا", "تم", "توا")) {
+                pastForms.addAll(transformFinalWeak(verb, suffix))
+            }
+        } else {
+            for (slot in listOf(
+                "ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"
+            )) {
+                pastForms.addAll(
+                    when (group) {
+                        Group.SOUND -> transformSound(verb, slot)
+                        Group.HOLLOW -> transformHollow(verb, slot)
+                        Group.DOUBLED -> transformDoubled(verb, slot)
+                        Group.DIALECT_SPECIAL ->
+                            transformDialectSpecial(verb, slot)
+                        Group.IRREGULAR -> transformIrregular(verb, slot)
+                        Group.ALIF_HAMZA -> transformAlifHamza(verb, slot)
+                        Group.FINAL_WEAK -> emptyList()
+                    }
+                )
+            }
+        }
+        for (form in pastForms) result.add(negationForm(form))
+        // المضارع يمنياً ومصرياً.
+        val stem = presentStem(group, verb)
+        if (stem != null) {
+            for ((_, form) in presentSubjectForms(stem)) {
+                result.add(negationForm(form))
+            }
+            for ((_, form) in baPresentSubjectForms(stem)) {
+                result.add("م" + (if (form.endsWith("وا")) {
+                    form.dropLast(1)
+                } else form) + "ش")
+            }
+        }
+        return result.toList()
+    }
+
+    /** نفي ما...ش مع المفعول به، للمعينة فقط: ماقتلنيش ومايقتلنيش ومبيقتلنيش. */
+    @JvmStatic
+    fun suggestNegationObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val result = LinkedHashSet<String>()
+        for (form in suggestObjectForms(verb)) {
+            result.add(negationForm(form))
+        }
+        val stem = presentStem(group, verb) ?: return result.toList()
+        for ((subject, base) in presentSubjectForms(stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(negationForm(it)) }
+            }
+        }
+        for ((subject, base) in baPresentSubjectForms(stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let {
+                        result.add(
+                            "م" + (if (it.endsWith("وا")) {
+                                it.dropLast(1)
+                            } else it) + "ش"
+                        )
+                    }
+            }
+        }
+        return result.toList()
+    }
+
     /**
      * اقتراحات أثناء الكتابة.
      *
@@ -1041,6 +1192,26 @@ object VerbSuggestions {
             if (word.startsWith(typed)) result.add(word)
             return result.size >= limit
         }
+        fun offerPrefixForms(root: String) {
+            for (prefix in listOf("شا", "با", "ع", "ح", "ه", "س", "ك")) {
+                if (!typed.startsWith(prefix.first())) continue
+                for (word in suggestPrefixPresentForms(prefix, root)) {
+                    if (offer(word)) return
+                }
+                for (word in suggestPrefixPresentObjectForms(prefix, root)) {
+                    if (offer(word)) return
+                }
+            }
+            if (typed.startsWith('م')) {
+                for (word in suggestNegationForms(root)) {
+                    if (offer(word)) return
+                }
+                for (word in suggestNegationObjectForms(root)) {
+                    if (offer(word)) return
+                }
+            }
+        }
+
 
         for (group in Group.values()) {
             for (root in rootsOf(group)) {
@@ -1092,6 +1263,8 @@ object VerbSuggestions {
                 for (word in words) {
                     if (offer(word)) return result.toList()
                 }
+                offerPrefixForms(root)
+                if (result.size >= limit) return result.toList()
             }
         }
         return result.toList()
