@@ -1047,6 +1047,12 @@ object VerbSuggestions {
      *   دايكتب ودااكتب لأنا ودانكتب لنحن.
      * - التي هي كلمة منفصلة لا تضاف، مثل راح وقاعد.
      *
+     * قسم الفلسطينية:
+     * - النفي بالشين وحدها بعد باء المضارع، بعملش بمعنى ما بعمل.
+     * - الأفعال صحيحة الآخر: بكتبش وبقتلش وبعملش.
+     * - الأجوف الألف تبقى لا تحذف: بنامش وبروحش، لا بنمش.
+     * - معتل الآخر الياء تبقى: بمشيش وبخلّيش.
+     *
      * قسم عام:
      * - ب الباء وحدها لهجة عربية عامة، بيكتب،
      *   والحذف يحدث مع أنا عند إضافة الباء،
@@ -1228,6 +1234,33 @@ object VerbSuggestions {
         return result.toList()
     }
 
+
+    /**
+     * قسم الفلسطينية: النفي بالشين وحدها بعد باء المضارع،
+     * بعملش بمعنى ما بعمل، وبكتبش وبقتلش لصحيحة الآخر،
+     * وبنامش الألف تبقى لا تحذف، وبمشيش الياء تبقى.
+     */
+    @JvmStatic
+    fun suggestPalestinianNegationForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestBaPresentForms(verb)) {
+            result.add(
+                (if (form.endsWith("وا")) form.dropLast(1) else form) + "ش"
+            )
+        }
+        return result.toList()
+    }
+
+    /** نفي الفلسطينية بالشين مع المفعول به، للمعينة فقط: بقتلنيش. */
+    @JvmStatic
+    fun suggestPalestinianNegationObjectForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestBaPresentObjectForms(verb)) {
+            result.add(form + "ش")
+        }
+        return result.toList()
+    }
+
     /**
      * اقتراحات أثناء الكتابة.
      *
@@ -1266,6 +1299,14 @@ object VerbSuggestions {
                     if (offer(word)) return
                 }
                 for (word in suggestPrefixPresentObjectForms(prefix, root)) {
+                    if (offer(word)) return
+                }
+            }
+            if (typed.startsWith('ب')) {
+                for (word in suggestPalestinianNegationForms(root)) {
+                    if (offer(word)) return
+                }
+                for (word in suggestPalestinianNegationObjectForms(root)) {
                     if (offer(word)) return
                 }
             }
