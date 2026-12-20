@@ -614,8 +614,8 @@ object VerbSuggestions {
             Group.HOLLOW -> {
                 // فرز الأجوف: قسم الياء وقسم الواو وقسم حذف الألف.
                 // أنت بصيغة التحويل، وأنتِ بالياء، وأنتم بالواو والألف.
-                val yaa = setOf("باع","بان","قاس","صاح","عاش","زاد","سال","فاض","طار","مال","ضاق","حار","جار","حام","صان","حاز","خاب","طاب","شاب","هان","لان","هاج","فاح","تاه","نال","خاط","زاغ","هاب","عاب","زاح","ساح","غار","غاظ","صاع","جاب","سار","ساب")
-                val waw = setOf("قال","قام","فاز","شاف","صار","غاب","ذاب","زار","صام","عاد","ساق","طال","تاب","دار","ثار","فاق","طاف","غاص","خان","عاف","قاد","داس","راح","باس","لام","عام")
+                val yaa = setOf("باع","بان","قاس","صاح","عاش","زاد","سال","فاض","طار","مال","ضاق","حار","جار","حام","صان","حاز","خاب","طاب","شاب","هان","لان","هاج","فاح","تاه","نال","خاط","زاغ","هاب","عاب","زاح","ساح","غار","غاظ","صاع","جاب","سار","ساب","صار","غاب")
+                val waw = setOf("قال","قام","فاز","شاف","ذاب","زار","صام","عاد","ساق","طال","تاب","دار","ثار","فاق","طاف","غاص","خان","عاف","قاد","داس","راح","باس","لام","عام")
                 if (verb == "نام" || verb == "خاف") {
                     // حذف الألف لأنت، والألف نفسها لأنتِ وأنتم.
                     result.add(if (verb == "نام") "نم" else "خف")
@@ -687,11 +687,16 @@ object VerbSuggestions {
         subject: String,
         objectPronoun: String
     ): String? {
-        if (subject == "na" && objectPronoun in setOf("ني", "نا")) return null
-        if (subject in setOf("tum", "tuwa", "imperativePlural") &&
+        if (subject in setOf("na", "presentNa") &&
+            objectPronoun in setOf("ني", "نا")
+        ) return null
+        if (subject == "presentAna" && objectPronoun == "ني") return null
+        if (subject in setOf("tum", "tuwa", "imperativePlural", "presentAntu") &&
             objectPronoun == "كم"
         ) return null
-        if (subject == "imperativeFeminine" && objectPronoun == "ك") return null
+        if (subject in setOf("imperativeFeminine", "presentAnti") &&
+            objectPronoun == "ك"
+        ) return null
         return when {
             base.endsWith("وا") -> base.dropLast(1) + objectPronoun
             base.endsWith("تم") -> base + "و" + objectPronoun
@@ -784,6 +789,130 @@ object VerbSuggestions {
         return result.toList()
     }
 
+
+    /**
+     * جذع المضارع، مهيكلاً من الماضي والأمر بحسب مجموعة الفعل:
+     * - الصحيح الثلاثي والمضاعف من الماضي: كتب -> كتب، حب -> حب.
+     * - الأجوف من الأمر: شوف -> شوف، بيع -> بيع، ونام وخاف من الماضي.
+     * - معتل الآخر من الأمر بلا ألف: امشي -> مشي، خلّي -> خلّي.
+     * - المزيد من الماضي بلا ألفه الأولى: استخدم -> ستخدم،
+     *   سامح -> سامح، كلّم -> كلّم، أرسل -> رسل.
+     * وما لا يصح فيه الماضي ولا الأمر ففي قائمة الاستثناءات.
+     */
+    private fun presentStem(group: Group, verb: String): String? {
+        val exceptions = mapOf(
+            // صحيح لا يصح جذعه من الماضي ولا من الأمر كما هو.
+            "كان" to "كون", "مات" to "موت", "جاع" to "جوع",
+            "طاح" to "طيح", "فات" to "فوت", "شال" to "شيل",
+            "ذاق" to "ذوق", "قلي" to "قلي", "شوي" to "شوي",
+            "تبنّى" to "تبنّى", "هنأ" to "هنئ", "كافأ" to "كافئ",
+            "أعاد" to "عيد", "أطاع" to "طيع", "أدار" to "دير",
+            "أنار" to "نير", "أشار" to "شير", "أجر" to "ؤجر",
+            "أنشأ" to "نشئ", "أطفأ" to "طفئ",
+            "استدان" to "ستدين", "استعار" to "ستعير",
+            "استضاف" to "ستضيف", "استطاع" to "ستطيع",
+            "استحال" to "ستحيل",
+            // أجوف من الماضي أو من وزن أفعل واستفعل وانفعل وافتعل.
+            "نام" to "نام", "خاف" to "خاف", "حام" to "حوم",
+            "جار" to "جور", "فاح" to "فوح", "تاه" to "توه",
+            "غار" to "غير", "هان" to "هون",
+            "بات" to "بيت", "شاخ" to "شيخ",
+            "أراد" to "ريد", "أصاب" to "صيب", "أجاب" to "جيب",
+            "أطال" to "طيل", "أقام" to "قيم", "أضاع" to "ضيع",
+            "أزال" to "زيل", "أضاف" to "ضيف",
+            "استجاب" to "ستجيب", "استراح" to "ستريح",
+            "استفاد" to "ستفيد", "استقال" to "ستقيل",
+            "انحاز" to "نحاز", "انضاف" to "نضاف",
+            "انهار" to "نهار", "انباع" to "نباع",
+            "اشتاق" to "شتاق", "اعتاد" to "عتاد",
+            "احتال" to "حتال", "احتار" to "حتار", "اتقال" to "تقال",
+            // معتل الآخر ومضاعف وخاص.
+            "آذى" to "ؤذي", "ألحّ" to "لحّ",
+            "راح" to "روح", "إجا" to "جي", "جا" to "جي",
+            "جاء" to "جيء", "شاء" to "شاء", "ساء" to "سوء",
+            "أضاء" to "ضيء"
+        )
+        exceptions[verb]?.let { return it }
+        return when (group) {
+            Group.SOUND -> when {
+                // أكّد وأجّل وأمّن: يؤكّد ويؤجّل ويؤمّن.
+                verb.length >= 4 && verb.startsWith("أ") && verb[2] == 'ّ' ->
+                    "ؤ" + verb.drop(1)
+                // أرسل وأغلق: يرسل ويغلق.
+                verb.length >= 4 && verb.startsWith("أ") -> verb.drop(1)
+                // استخدم وافتقد وانكسر: يستخدم ويفتقد وينكسر.
+                verb.length >= 4 && verb.startsWith("ا") -> verb.drop(1)
+                else -> verb
+            }
+            Group.HOLLOW -> {
+                // من الأمر: شوف وبيع وقول، بلا صيغ أنتِ وأنتم.
+                val imperative = suggestImperativeForms(verb)
+                    .firstOrNull { !it.endsWith('ي') && !it.endsWith("وا") }
+                imperative
+            }
+            Group.FINAL_WEAK -> {
+                // مشى -> مشي، دعا -> دعي، أعطى -> عطي، اشترى -> شتري.
+                val stem = verb.dropLast(1) + "ي"
+                if (verb.length >= 4 &&
+                    (verb.startsWith("ا") || verb.startsWith("أ"))
+                ) stem.drop(1) else stem
+            }
+            Group.DOUBLED -> verb
+            Group.DIALECT_SPECIAL,
+            Group.IRREGULAR,
+            Group.ALIF_HAMZA -> null
+        }
+    }
+
+    /**
+     * المضارع بضمائره: هو يـ، هي تـ، أنا أـ، أنت تـ، أنتِ تـ + ي
+     * دون نون، نحن نـ، هم يـ + وا، أنتم تـ + وا، بألف الوقاية
+     * ودون نون: يكتبوا وتكتبوا وتكتبي.
+     */
+    @JvmStatic
+    fun suggestPresentForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        result.add("ي" + stem)
+        result.add("ت" + stem)
+        result.add("أ" + stem)
+        result.add("ت" + stem + "ي")
+        result.add("ن" + stem)
+        result.add("ي" + stem + "وا")
+        result.add("ت" + stem + "وا")
+        return result.toList()
+    }
+
+    /**
+     * المفعول به في المضارع: يقتلني وتقتليني ويقتلونا وتقتلوهم.
+     * قائمة قبول المفعول به نفسها، طالما يقبل الفعل مفعولاً به،
+     * وألف وا تحذف قبل المفعول به كما في الماضي والأمر.
+     */
+    @JvmStatic
+    fun suggestPresentObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val subjectForms = listOf(
+            "presentHuwa" to "ي" + stem,
+            "presentHiya" to "ت" + stem,
+            "presentAna" to "أ" + stem,
+            "presentAnti" to "ت" + stem + "ي",
+            "presentNa" to "ن" + stem,
+            "presentHum" to "ي" + stem + "وا",
+            "presentAntu" to "ت" + stem + "وا"
+        )
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in subjectForms) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
+        }
+        return result.toList()
+    }
+
     /**
      * اقتراحات أثناء الكتابة.
      *
@@ -814,6 +943,7 @@ object VerbSuggestions {
                         )) {
                             generated.addAll(transformAlifHamza(root, slot))
                         }
+                        generated.addAll(suggestPresentForms(root))
                         generated
                     }
                     Group.HOLLOW -> {
@@ -826,16 +956,20 @@ object VerbSuggestions {
                         }
                         generated.addAll(suggestInForms(root))
                         generated.addAll(suggestImperativeForms(root))
+                        generated.addAll(suggestPresentForms(root))
                         generated.addAll(suggestObjectForms(root))
                         generated.addAll(suggestImperativeObjectForms(root))
+                        generated.addAll(suggestPresentObjectForms(root))
                         generated
                     }
                     else -> {
                         val generated = ArrayList<String>()
                         generated.add(root)
                         generated.addAll(suggestVerbForms(root))
+                        generated.addAll(suggestPresentForms(root))
                         generated.addAll(suggestObjectForms(root))
                         generated.addAll(suggestImperativeObjectForms(root))
+                        generated.addAll(suggestPresentObjectForms(root))
                         generated
                     }
                 }
