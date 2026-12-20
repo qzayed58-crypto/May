@@ -224,6 +224,98 @@ object VerbSuggestions {
         "هدّ"
     )
 
+    // قوائم قبول دالة المفعول به: الأفعال المتعدية المستعملة مع مفعول
+    // به مباشر فقط، لكل مجموعة قائمتها. اللازم وما يتعدى بحرف خارجها،
+    // مثل ذهب ونام وقال وراح، فلا تخرج ذهبني ونامني وقالني وراحني.
+    private val soundObjectEligible = setOf(
+        "شرب", "طبخ", "غسل", "لبس", "خلع", "فتح", "قفل", "مسك",
+        "ترك", "حط", "شال", "دفع", "حسب", "صرف", "كسب", "خسر",
+        "درس", "قرأ", "كتب", "رفض", "عرف", "فهم", "سمع", "سأل",
+        "طلب", "شغل", "رفع", "سحب", "جذب", "ربط", "قطع", "كسر",
+        "صلح", "حفر", "زرع", "جمع", "خلط", "فصل", "مسح", "خزن",
+        "حفظ", "فقد", "وجد", "طبع", "أرسل", "بعث", "حذف", "عرض",
+        "شرح", "ترجم", "لفظ", "فجر", "حجز", "ضرب", "جرح", "قتل",
+        "عجن", "عصر", "كشف", "ستر", "ركب", "حمل", "صبغ", "دفن",
+        "ذبح", "غرس", "قطف", "طحن", "سلخ", "حلب", "غرز", "خطف",
+        "قهر", "ظلم", "دعس", "دهس", "سحق", "طمر", "قصف", "خنق",
+        "حرق", "حبس", "سجن", "طعن", "طرد", "رجم", "ركل", "جلد",
+        "خزق", "كتم", "طمس", "خرق", "ثقب", "شرخ", "شلع", "صعق",
+        "لسع", "قرص", "لدغ", "شلح", "خبط", "زنق", "عفس", "دعك",
+        "شفط", "حصر", "بتر", "فرط", "فرش", "حرم", "فرق", "ضغط",
+        "ذكر", "عمل", "غمس", "خرط", "حجب", "قشع", "فرد", "قذف",
+        "ضبط", "سرق", "حشر", "أكل", "نظف", "أخذ", "علّم", "رسم",
+        "بدأ", "خلص", "احتاج", "كره", "فضّل", "اختار", "قرر", "وعد",
+        "تذكر", "ظن", "طالع", "انتظر", "قابل", "أعاد", "كرر", "أكمل",
+        "جهز", "جرب", "استخدم", "أغلق", "عبر", "فات", "أصلح",
+        "هدم", "حصد", "فرّق", "وزع", "رتب", "نظم", "نظّف", "كنس",
+        "نشر", "ضيّع", "دور", "فتش", "اكتشف", "لاحظ", "راقب", "تابع",
+        "راجع", "قارن", "اختبر", "فحص", "وزن", "سجّل", "نسخ", "لصق",
+        "استلم", "حوّل", "نقل", "شارك", "ثبت", "نزّل", "حمّل", "وضح",
+        "فسر", "نطق", "ناقش", "جادل", "أقنع", "نصح", "حذر", "شكر",
+        "مدح", "انتقد", "اعتبر", "توقع", "اعتقد", "صدّق", "كذّب", "تأمل",
+        "تخيل", "استوعب", "درّب", "بغض", "أعجب", "نفع", "ضرّ", "فاد",
+        "ساعد", "عاون", "خدم", "استقبل", "ودع", "صاحب", "رافق", "تبع",
+        "لحق", "سبق", "نافس", "هدد", "حكم", "أمر", "منع", "أجبر",
+        "تجاهل", "احترم", "أطاع", "خالف", "سهل", "خطط", "قصد", "استبدل",
+        "بدل", "عدل", "صحح", "طور", "أنشأ", "اخترع", "ابتكر", "صنع",
+        "فعل", "أدار", "استثمر", "وفر", "ادخر", "أقرض", "سدد", "كلف",
+        "استأجر", "امتلك", "ملك", "استعار", "استلف", "وهب", "غادر", "سكن",
+        "تجاوز", "اجتاز", "استضاف", "صافح", "عانق", "قبّل", "رفس", "صفع",
+        "خدش", "أنقذ", "دافع", "هاجم", "حارب", "قاتل", "حضن", "حلق",
+        "تناول", "ذاق", "تذوق", "بلع", "مضغ", "قلي", "شوي", "سلق",
+        "خبز", "سكب", "ملأ", "فرغ", "شطف", "جفف", "صفّ", "كدس",
+        "رصّ", "دهَن", "زين", "علّق", "فكك", "شبك", "شحن", "فرّغ",
+        "عبأ", "ولّع", "أطفأ", "أظهر", "أنار", "أظلم", "صور", "التقط",
+        "لوّن", "حلّ", "استنتج", "خمّن", "قيّم", "أنكر", "شهد", "نفض",
+        "طرق", "خطب", "طلق", "أنجب", "ولد", "رزق", "أرضع", "ربح",
+        "قدّم", "سلّم", "عرّف", "راسل", "أبلغ", "أخبر", "أعلن", "رقع",
+        "خيط", "نسج", "أثبت", "قشر", "بشر", "فرم", "خفق", "قلّب",
+        "جرّع", "أمّن", "ضمن", "كفل", "حاور", "فاوض", "ساوم", "فصّل",
+        "اختصر", "لخّص", "دوّن", "استحضر", "تحمل", "قبض", "أمسك", "تسلق",
+        "استكشف", "استرد", "استرجع", "حصل", "اكتسب", "صمم", "برمج", "حدّث",
+        "عطّل", "سكّر", "عاين", "تفقد", "أدرك", "ابتلع", "استعمل", "أبدع",
+        "تسلم", "أبعد", "أحرز", "أسقط", "تجنب", "أفسد", "كافح", "تدارك",
+        "ساند", "تسبب", "جرف", "صفّف", "حرث", "أرشف", "هزم", "صدم",
+        "خدع", "كبّس", "نقع", "قلب", "فرك", "قرّب", "بعّد", "زوّد",
+        "خبّط", "رزع", "لطش", "نشل", "بلّش", "طنّش", "هزّأ", "ورّط",
+        "فضح", "بهذل", "خربش", "نقز", "حسد", "غلب", "زبّط", "كمّل",
+        "كلّم", "وقّف", "طلّع", "دخّل", "رجّع", "غيّر", "حرّك", "أكّد",
+        "دبّر", "بوّس", "عزّم", "ضيّف", "وحّش", "افتقد", "عشق", "عالج",
+        "سامح", "قبل", "شتم", "حظر", "بلّك", "ركّب", "وقّع", "دلق",
+        "غرف", "عاقب", "كافأ", "شجّع", "خوّف", "نبّه", "وظّف", "رفد",
+        "فاصل", "سلّف", "قسّط", "أجّل", "واصل", "بطّل", "حسّن", "دعّم",
+        "سند", "خذل", "دلّع", "أطعم", "لبّس", "حمّم", "أكّل", "شرّب",
+        "ونّس", "ضعّف", "وسّع", "ضيّق", "نوّر", "عتّم", "فتّح", "قفّل",
+        "غلّق", "كركب", "وسّخ", "عقّم", "طهّر", "صالح", "عاتب", "وبّخ",
+        "وشوش", "سكّت", "ضحّك", "دقّق"
+    )
+    private val hollowObjectEligible = setOf(
+        "شاف", "باع", "ساب", "باس", "لام", "زار", "داس", "غاظ",
+        "أضاف", "قاد", "ساق", "قاس", "زاد", "صان", "أصاب", "حاز",
+        "أجاب", "أطال", "أقام", "أضاع", "نال", "خاط", "أزال", "فاق",
+        "هاب", "عاب", "زاح", "خان", "عاف", "أراد"
+    )
+    private val finalWeakObjectEligible = setOf(
+        "خلّى", "رمى", "دعا", "بنى", "سمّى", "هنّى", "واسى", "سلّى",
+        "قوّى", "علّى", "وطّى", "فضّى", "ملّى", "عرّى", "بكّى", "صحّى",
+        "مشّى", "هدّى", "وصّى", "حكى", "محى", "نسى", "شرى", "ثنى",
+        "زوى", "برى", "أعطى", "ودّى", "اشترى", "نادى", "أنهى", "طفّى",
+        "عدى", "كوى", "طوى", "لقى", "كفى", "رعى", "نوى", "سوى",
+        "ألغى", "تخطى", "آذى", "حمى", "عزّى", "ارتدى", "طلى", "عبّى",
+        "دفى", "غطى", "خبّى", "أخفى", "تهجّى", "ابتلى", "تولّى", "تناسى",
+        "استدعى", "استثنى", "تفادى", "تلافى", "تحاشى", "ارتقى", "قلى", "استوفى",
+        "تقاضى", "ارتضى", "غثّى", "زكى", "فضى", "قضى", "وفى", "عانى",
+        "داوى", "ربّى", "زكّى", "غلّى", "لاقى", "سقى"
+    )
+    private val doubledObjectEligible = setOf(
+        "حب", "حسّ", "ردّ", "شدّ", "فكّ", "قصّ", "عدّ", "دقّ",
+        "ذمّ", "عضّ", "هزّ", "صبّ", "خطّ", "ضمّ", "لمّ", "لفّ",
+        "حكّ", "شقّ", "كفّ", "حطّ", "بلّ", "رشّ", "بثّ", "حثّ",
+        "جرّ", "كبّ", "سدّ", "شلّ", "هدّ", "زفّ", "فشّ", "كشّ",
+        "زقّ", "دلّ", "غشّ", "دسّ", "بخّ", "صدّ", "مدّ", "سبّ",
+        "رجّ", "خضّ", "ذلّ", "جسّ"
+    )
+
     // مجموعات للبحث السريع عن الأصل فقط؛ لا تحتوي على أي تصريفات.
     private val soundRootSet = soundRoots.toSet()
     private val hollowRootSet = hollowRoots.toSet()
@@ -531,6 +623,15 @@ object VerbSuggestions {
                     result.add(verb + "وا")
                     return result.toList()
                 }
+                if (verb.length == 4 && verb.startsWith("أ") && verb[2] == 'ا') {
+                    // وزن أفعل الأجوف: أضاف -> أضف، أضيفي، أضيفوا.
+                    val stem = verb.removeRange(2, 3)
+                    val longStem = verb.substring(0, 2) + "ي" + verb[3]
+                    result.add(stem)
+                    result.add(longStem + "ي")
+                    result.add(longStem + "وا")
+                    return result.toList()
+                }
                 val stem = when {
                     verb in yaa -> verb.replace("ا", "ي")
                     verb in waw -> verb.replace("ا", "و")
@@ -552,6 +653,133 @@ object VerbSuggestions {
                 result.add(verb + "ي")
             }
             else -> return emptyList()
+        }
+        return result.toList()
+    }
+
+
+    // ضمائر المفعول به بترتيب الفرز نفسه في كل الدوال.
+    private val objectPronouns = listOf("ني", "ك", "ه", "ها", "نا", "كم", "هم")
+
+    private fun objectEligible(group: Group, verb: String): Boolean =
+        when (group) {
+            Group.SOUND -> verb in soundObjectEligible
+            Group.HOLLOW -> verb in hollowObjectEligible
+            Group.FINAL_WEAK -> verb in finalWeakObjectEligible
+            Group.DOUBLED -> verb in doubledObjectEligible
+            // راح لازم، وإجا وجاء حالة خاصة مؤجلة، فلا مفعول به لهما الآن.
+            Group.DIALECT_SPECIAL,
+            Group.IRREGULAR,
+            Group.ALIF_HAMZA -> false
+        }
+
+    /**
+     * إلحاق ضمير المفعول به بصيغة جاهزة، مع الاستثناءات:
+     * - وا وتوا تحذف ألفهما: قتلوا + ني = قتلوني،
+     *   قتلتوا + ني = قتلتوني، اقتلوا + ه = اقتلوه.
+     * - تم تزيد واواً: قتلتم + ني = قتلتموني.
+     * - الألف المقصورة تقلب ألفاً: خلّى + ني = خلّاني.
+     * - لا صيغ انعكاسية غير مستعملة: لا قتلناني مع نحن،
+     *   ولا قتلتوكم مع أنتم، ولا اقتليك مع أنتِ في الأمر.
+     */
+    private fun attachObjectPronoun(
+        base: String,
+        subject: String,
+        objectPronoun: String
+    ): String? {
+        if (subject == "na" && objectPronoun in setOf("ني", "نا")) return null
+        if (subject in setOf("tum", "tuwa", "imperativePlural") &&
+            objectPronoun == "كم"
+        ) return null
+        if (subject == "imperativeFeminine" && objectPronoun == "ك") return null
+        return when {
+            base.endsWith("وا") -> base.dropLast(1) + objectPronoun
+            base.endsWith("تم") -> base + "و" + objectPronoun
+            base.endsWith('ى') -> base.dropLast(1) + "ا" + objectPronoun
+            else -> base + objectPronoun
+        }
+    }
+
+    /**
+     * المفعول به في الماضي: الفعل + ضمير الفاعل + ضمير المفعول به،
+     * مثل قتلني وقتلتني وقتلتوني. الصيغ مولّدة عبر دالة مجموعة الفعل
+     * نفسها، ولا تعمل إلا لأفعال قائمة قبول المفعول به في مجموعتها.
+     */
+    @JvmStatic
+    fun suggestObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+
+        val subjectForms = ArrayList<Pair<String, List<String>>>()
+        subjectForms.add("huwa" to listOf(verb))
+        if (group == Group.FINAL_WEAK) {
+            val endings = listOf(
+                "ta" to "يت", "feminineTi" to "يتي",
+                "feminineTa" to "ت", "na" to "ينا",
+                "wa" to "وا", "tum" to "تم", "tuwa" to "توا"
+            )
+            for ((subject, suffix) in endings) {
+                subjectForms.add(subject to transformFinalWeak(verb, suffix))
+            }
+        } else {
+            for (subject in listOf(
+                "ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"
+            )) {
+                val forms = when (group) {
+                    Group.SOUND -> transformSound(verb, subject)
+                    Group.HOLLOW -> transformHollow(verb, subject)
+                    Group.DOUBLED -> transformDoubled(verb, subject)
+                    else -> emptyList()
+                }
+                subjectForms.add(subject to forms)
+            }
+        }
+
+        val result = LinkedHashSet<String>()
+        for ((subject, bases) in subjectForms) {
+            for (base in bases) {
+                for (objectPronoun in objectPronouns) {
+                    attachObjectPronoun(base, subject, objectPronoun)
+                        ?.let { result.add(it) }
+                }
+            }
+        }
+        return result.toList()
+    }
+
+    /**
+     * المفعول به في الأمر: الأمر + ضمير المفعول به مباشرة،
+     * مثل اقتلني واقتليها واقتلوه. قائمة القبول نفسها،
+     * فليست لكل الأفعال، والأمر مولّد عبر دالة الأمر نفسها.
+     */
+    @JvmStatic
+    fun suggestImperativeObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+
+        val bases = LinkedHashSet<Pair<String, String>>()
+        if (group == Group.DOUBLED) {
+            // دالة الأمر تعطي ياء المؤنث فقط للمضاعف، فنكمل أنت وأنتم هنا.
+            bases.add("imperativeMasculine" to verb)
+            bases.add("imperativeFeminine" to verb + "ي")
+            bases.add("imperativePlural" to verb + "وا")
+        } else {
+            for (base in suggestImperativeForms(verb)) {
+                val subject = when {
+                    base.endsWith("وا") -> "imperativePlural"
+                    base.endsWith('ي') -> "imperativeFeminine"
+                    else -> "imperativeMasculine"
+                }
+                bases.add(subject to base)
+            }
+        }
+
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in bases) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
         }
         return result.toList()
     }
@@ -598,12 +826,16 @@ object VerbSuggestions {
                         }
                         generated.addAll(suggestInForms(root))
                         generated.addAll(suggestImperativeForms(root))
+                        generated.addAll(suggestObjectForms(root))
+                        generated.addAll(suggestImperativeObjectForms(root))
                         generated
                     }
                     else -> {
                         val generated = ArrayList<String>()
                         generated.add(root)
                         generated.addAll(suggestVerbForms(root))
+                        generated.addAll(suggestObjectForms(root))
+                        generated.addAll(suggestImperativeObjectForms(root))
                         generated
                     }
                 }
