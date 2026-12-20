@@ -135,7 +135,29 @@ object VerbSuggestions {
         "دلّع", "عطف", "أطعم", "لبّس", "حمّم", "أكّل", "شرّب", "ونّس",
         "ضعّف", "وسّع", "ضيّق", "نوّر", "عتّم", "فتّح", "قفّل", "غلّق",
         "كركب", "وسّخ", "عقّم", "طهّر", "صالح", "عاتب", "وبّخ", "وشوش",
-        "صمت", "سكّت", "ضحّك", "دقّق"
+        "صمت", "سكّت", "ضحّك", "دقّق",
+        "ركع", "سجد", "أذّن", "عبد",
+        "خشع", "تيمم", "رتّل", "جوّد",
+        "ختم", "وعظ", "أخطأ", "أبطأ",
+        "أغضب", "أفرح", "أحزن", "أضحك",
+        "أيقظ", "أجلس", "استغفر", "استشار",
+        "استحمل", "استخرج", "استورد", "استهلك",
+        "استنفد", "استدرك", "استحسن", "استسهل",
+        "استصعب", "استبعد", "استحقر", "استضعف",
+        "افتكر", "تنرفز", "تخانق", "تعصّب",
+        "تفاجأ", "تلخبط", "تشاكل", "تحدّث",
+        "تناقش", "تسابق", "تخرّج", "توظّف",
+        "تعيّن", "تعوّر", "تسحّر", "تحمّم",
+        "تعطّر", "تكحّل", "تحجّب", "تصوّر",
+        "تعقّد", "تشكّك", "ضارب", "جبر",
+        "نغز", "وخز", "لحس", "قرقش",
+        "قضم", "درّس", "خبّر", "بلّغ",
+        "عزف", "صفّق", "حلّل", "تدهور",
+        "أودع", "رخّص", "أفلس", "نهب",
+        "نصب", "عزم", "صادف", "افترق",
+        "حقد", "روّق", "نعس", "اختطف",
+        "علّب", "جمّل", "تطوّر", "استشعر",
+        "ذكّر", "بايع"
     )
     private val hollowRoots = listOf(
         "قام", "نام", "جاب", "باع", "فاز", "خاف", "شاف", "صار",
@@ -149,7 +171,12 @@ object VerbSuggestions {
         "صاع", "قاد", "سار",
         "ساب", "باس", "لام", "عام", "اشتاق", "اعتاد",
         "انهار", "استقال", "احتال", "بات",
-        "شاخ", "انباع", "اتقال"
+        "شاخ", "انباع", "اتقال",
+        "استعان", "استعاذ", "استخار", "استقام",
+        "استفاق", "استعاد", "ناح", "أغاث",
+        "أذاع", "أشاع", "أجاز", "أثار",
+        "أتاح", "أطاق", "أجاد", "أعان",
+        "أهان", "ألان", "أذاب"
     )
     private val finalWeakRoots = listOf(
         "مشى", "جرى", "صحى", "أعطى", "ودّى", "اشترى", "انتهى", "بغى",
@@ -169,7 +196,12 @@ object VerbSuggestions {
         "خلّى", "رضى", "درى", "عانى", "داوى", "ربّى", "زكّى", "غلّى",
         "لاقى", "عفى", "مضى", "سعى", "غلى", "سقى", "سمّى", "هنّى",
         "واسى", "سلّى", "قوّى", "علّى", "وطّى", "فضّى", "ملّى", "عرّى",
-        "بكّى", "صحّى", "مشّى", "هدّى", "وصّى"
+        "بكّى", "صحّى", "مشّى", "هدّى", "وصّى",
+        "أفتى", "أهدى", "أرضى", "ألقى",
+        "أبقى", "أجرى", "أبدى", "أبكى",
+        "أغنى", "أروى", "هدى", "روى",
+        "رثى", "غنّى", "وعّى", "ترقّى",
+        "اغتنى", "استغلى", "استقوى"
     )
     private val doubledRoots = listOf(
         "حب", "حسّ", "ردّ", "مرّ", "شدّ", "فكّ", "قصّ", "عدّ",
@@ -181,7 +213,8 @@ object VerbSuggestions {
         "نطّ", "كحّ", "تفّ",
         "بصّ", "طلّ", "زنّ", "دلّ", "حنّ", "صحّ", "غشّ", "دسّ",
         "بخّ", "صدّ", "مدّ", "فرّ", "سبّ", "رجّ",
-        "خضّ", "ذلّ", "جسّ", "ألحّ", "شبّ"
+        "خضّ", "ذلّ", "جسّ", "ألحّ", "شبّ",
+        "أحسّ", "غطّ", "ضلّ", "استغلّ"
     )
     private val dialectSpecialRoots = listOf(
         "راح"
@@ -211,7 +244,8 @@ object VerbSuggestions {
         "خبط", "زنق", "عفس", "دعك", "شفط", "فرج", "حصر", "ذهل",
         "بتر", "فرط", "فرش", "عدم", "حرم", "فرق", "ضغط", "ذكر",
         "رسل", "عمل", "همر", "همك", "غمس", "خرط", "كفأ", "حجب",
-        "قشع", "فرد", "قذف", "ضبط", "سرق", "حشر"
+        "قشع", "فرد", "قذف", "ضبط", "سرق", "حشر",
+        "ختم", "نهب", "نصب"
     )
     private val hollowInEligible = setOf(
         "باع", "شاف", "قال", "داس", "غاظ", "أضاف", "صاع", "قاد", "سار"
@@ -287,13 +321,31 @@ object VerbSuggestions {
         "سند", "خذل", "دلّع", "أطعم", "لبّس", "حمّم", "أكّل", "شرّب",
         "ونّس", "ضعّف", "وسّع", "ضيّق", "نوّر", "عتّم", "فتّح", "قفّل",
         "غلّق", "كركب", "وسّخ", "عقّم", "طهّر", "صالح", "عاتب", "وبّخ",
-        "وشوش", "سكّت", "ضحّك", "دقّق"
+        "وشوش", "سكّت", "ضحّك", "دقّق",
+        "عبد", "رتّل", "جوّد", "ختم",
+        "وعظ", "أخطأ", "أغضب", "أفرح",
+        "أحزن", "أضحك", "أيقظ", "أجلس",
+        "استغفر", "استشار", "استحمل", "استخرج",
+        "استورد", "استهلك", "استنفد", "استدرك",
+        "استحسن", "استسهل", "استصعب", "استبعد",
+        "استحقر", "استضعف", "افتكر", "تصوّر",
+        "ضارب", "جبر", "نغز", "وخز",
+        "لحس", "قرقش", "قضم", "درّس",
+        "خبّر", "بلّغ", "عزف", "صفّق",
+        "حلّل", "أودع", "رخّص", "نهب",
+        "نصب", "عزم", "صادف", "روّق",
+        "اختطف", "علّب", "جمّل", "استشعر",
+        "ذكّر", "بايع"
     )
     private val hollowObjectEligible = setOf(
         "شاف", "باع", "ساب", "باس", "لام", "زار", "داس", "غاظ",
         "أضاف", "قاد", "ساق", "قاس", "زاد", "صان", "أصاب", "حاز",
         "أجاب", "أطال", "أقام", "أضاع", "نال", "خاط", "أزال", "فاق",
-        "هاب", "عاب", "زاح", "خان", "عاف", "أراد"
+        "هاب", "عاب", "زاح", "خان", "عاف", "أراد",
+        "استخار", "استعاد", "أغاث", "أذاع",
+        "أشاع", "أجاز", "أثار", "أتاح",
+        "أطاق", "أجاد", "أعان", "أهان",
+        "ألان", "أذاب"
     )
     private val finalWeakObjectEligible = setOf(
         "خلّى", "رمى", "دعا", "بنى", "سمّى", "هنّى", "واسى", "سلّى",
@@ -305,7 +357,12 @@ object VerbSuggestions {
         "دفى", "غطى", "خبّى", "أخفى", "تهجّى", "ابتلى", "تولّى", "تناسى",
         "استدعى", "استثنى", "تفادى", "تلافى", "تحاشى", "ارتقى", "قلى", "استوفى",
         "تقاضى", "ارتضى", "غثّى", "زكى", "فضى", "قضى", "وفى", "عانى",
-        "داوى", "ربّى", "زكّى", "غلّى", "لاقى", "سقى"
+        "داوى", "ربّى", "زكّى", "غلّى", "لاقى", "سقى",
+        "أفتى", "أهدى", "أرضى", "ألقى",
+        "أبقى", "أجرى", "أبدى", "أبكى",
+        "أغنى", "أروى", "هدى", "روى",
+        "رثى", "غنّى", "وعّى", "استغلى",
+        "استقوى"
     )
     private val doubledObjectEligible = setOf(
         "حب", "حسّ", "ردّ", "شدّ", "فكّ", "قصّ", "عدّ", "دقّ",
@@ -313,7 +370,8 @@ object VerbSuggestions {
         "حكّ", "شقّ", "كفّ", "حطّ", "بلّ", "رشّ", "بثّ", "حثّ",
         "جرّ", "كبّ", "سدّ", "شلّ", "هدّ", "زفّ", "فشّ", "كشّ",
         "زقّ", "دلّ", "غشّ", "دسّ", "بخّ", "صدّ", "مدّ", "سبّ",
-        "رجّ", "خضّ", "ذلّ", "جسّ"
+        "رجّ", "خضّ", "ذلّ", "جسّ",
+        "أحسّ", "غطّ", "ضلّ", "استغلّ"
     )
 
     // مجموعات للبحث السريع عن الأصل فقط؛ لا تحتوي على أي تصريفات.
@@ -502,6 +560,784 @@ object VerbSuggestions {
             Group.IRREGULAR,
             Group.ALIF_HAMZA -> emptyList()
         }
+
+    /** قوائم الأصول فقط، مستخرجة عبر دوال المجموعات نفسها. */
+    @JvmStatic
+    fun getVerbGroups(): Map<String, List<String>> = linkedMapOf(
+        "sound" to rootsOf(Group.SOUND),
+        "hollow" to rootsOf(Group.HOLLOW),
+        "finalWeak" to rootsOf(Group.FINAL_WEAK),
+        "doubled" to rootsOf(Group.DOUBLED),
+        "dialectSpecial" to rootsOf(Group.DIALECT_SPECIAL),
+        "irregular" to rootsOf(Group.IRREGULAR),
+        "alifHamza" to rootsOf(Group.ALIF_HAMZA)
+    )
+
+    /** دالة انـ: ان + الفعل مع ضمائر الفاعل وبدونها، للمعينة فقط، مثل انكسر وانكسرت وانكسروا. */
+    @JvmStatic
+    fun suggestInForms(verb: String): List<String> {
+        if (verb.startsWith("ان")) return emptyList()
+        val group = findGroup(verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        result.addAll(transformIn(group, verb, null))
+        val endings = if (group == Group.FINAL_WEAK) finalWeakSuffixes else slots
+        for (ending in endings) {
+            result.addAll(transformIn(group, verb, ending))
+        }
+        return result.toList()
+    }
+
+    /** صيغ الفعل الأساسية: الماضي بضمائر الفاعل، وانـ للمعينة، والأمر، دون تكرار صيغة مطابقة سابقة. */
+    @JvmStatic
+    fun suggestVerbForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+
+        when (group) {
+            Group.ALIF_HAMZA -> {
+                for (slot in listOf(
+                    "masculine", "ta", "feminineTi", "feminineTa", "na", "wa", "tum"
+                )) {
+                    result.addAll(transformAlifHamza(verb, slot))
+                }
+            }
+            Group.FINAL_WEAK -> {
+                for (suffix in finalWeakSuffixes) {
+                    result.addAll(transformFinalWeak(verb, suffix))
+                }
+                result.addAll(suggestInForms(verb))
+                result.addAll(suggestImperativeForms(verb))
+            }
+            else -> {
+                for (slot in slots) {
+                    val forms = when (group) {
+                        Group.SOUND -> transformSound(verb, slot)
+                        Group.HOLLOW -> transformHollow(verb, slot)
+                        Group.DOUBLED -> transformDoubled(verb, slot)
+                        Group.DIALECT_SPECIAL -> transformDialectSpecial(verb, slot)
+                        Group.IRREGULAR -> transformIrregular(verb, slot)
+                        Group.FINAL_WEAK,
+                        Group.ALIF_HAMZA -> emptyList()
+                    }
+                    result.addAll(forms)
+                }
+                result.addAll(suggestInForms(verb))
+                result.addAll(suggestImperativeForms(verb))
+            }
+        }
+        return result.toList()
+    }
+
+    /** الأمر للمذكر والمؤنث والجمع، مثل اكتب واكتبي واكتبوا، وما لا أمر مستخدم له يرجع فارغاً. */
+    @JvmStatic
+    fun suggestImperativeForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        when (findGroup(verb)) {
+            Group.SOUND -> {
+                // لا ألف زائدة للمبدوء بألف أو همزة (استخدم، أكّد) ولا
+                // لوزن فاعل (سامح، عالج)؛ وغيرهما بالألف (اكتب، زبّط).
+                val base = if (verb.startsWith("ا") || verb.startsWith("أ") ||
+                    (verb.length >= 4 && verb[1] == 'ا')
+                ) verb else "ا" + verb
+                result.add(base)
+                result.add(base + "ي")
+                result.add(base + "وا")
+            }
+            Group.FINAL_WEAK -> {
+                // أنت وأنتِ صيغة واحدة: الألف + الأصل محذوف آخره + ياء
+                // (بكى -> ابكي، دعا -> ادعي)؛ والتي تبدأ بألف نحوّل
+                // ألفها المقصورة إلى ياء فقط (اختفى -> اختفي).
+                // أنتم: الألف + الماضي (بكوا -> ابكوا)، والمبدوء بألف
+                // يبقى كما هو (اختفوا).
+                val stem = verb.dropLast(1)
+                // لا ألف زائدة للمبدوء بألف (اختفى) ولا للمشدّد قبل
+                // آخره (خلّى -> خلّي) ولا لوزن فاعل (واسى -> واسي،
+                // تلاقى -> تلاقي)؛ وغيرهما بالألف (مشى -> امشي).
+                val noAlif = verb.startsWith("ا") || verb.startsWith("أ") ||
+                    stem.endsWith("ّ") ||
+                    (verb.length >= 4 && verb[1] == 'ا') ||
+                    (verb.length >= 5 && verb[0] == 'ت' && verb[2] == 'ا')
+                result.add((if (noAlif) "" else "ا") + stem + "ي")
+                result.addAll(transformFinalWeak(verb, "وا").map {
+                    (if (noAlif) "" else "ا") + it
+                })
+            }
+            Group.HOLLOW -> {
+                // فرز الأجوف: قسم الياء وقسم الواو وقسم حذف الألف.
+                // أنت بصيغة التحويل، وأنتِ بالياء، وأنتم بالواو والألف.
+                val yaa = setOf("باع","بان","قاس","صاح","عاش","زاد","سال","فاض","طار","مال","ضاق","حار","جار","حام","صان","حاز","خاب","طاب","شاب","هان","لان","هاج","فاح","تاه","نال","خاط","زاغ","هاب","عاب","زاح","ساح","غار","غاظ","صاع","جاب","سار","ساب","صار","غاب","بات","شاخ")
+                val waw = setOf("قال","قام","فاز","شاف","ذاب","زار","صام","عاد","ساق","طال","تاب","دار","ثار","فاق","طاف","غاص","خان","عاف","قاد","داس","راح","باس","لام","عام","ناح")
+                // لا أمر مستخدم لهذه، فماضيها ومضارعها فقط:
+                // نال ينال، حاز يحوز، صان يصون، هان يهون،
+                // فاح يفوح، تاه يتوه، غار يغير، جار يجور، حام يحوم.
+                // ولا تخرج حازي ولا صاني ولا جاري ولا حامي.
+                if (verb in setOf(
+                        "نال", "حاز", "صان", "هان", "فاح",
+                        "تاه", "غار", "جار", "حام"
+                    )
+                ) return emptyList()
+                val shortImperatives = mapOf(
+                    "نام" to "نم", "خاف" to "خف"
+                )
+                shortImperatives[verb]?.let { short ->
+                    // حذف الألف لأنت، والألف نفسها لأنتِ وأنتم:
+                    // نام -> نم، نامي، ناموا.
+                    result.add(short)
+                    result.add(verb + "ي")
+                    result.add(verb + "وا")
+                    return result.toList()
+                }
+                val longStems = mapOf(
+                    "استجاب" to "ستجيب", "استراح" to "ستريح",
+                    "انحاز" to "نحاز", "استفاد" to "ستفيد",
+                    "انضاف" to "نضاف", "اشتاق" to "شتاق",
+                    "اعتاد" to "عتاد", "انهار" to "نهار",
+                    "استقال" to "ستقيل", "احتال" to "حتال",
+                    "احتار" to "حتار", "انباع" to "نباع",
+                    "اتقال" to "تقال",
+                    "استعان" to "ستعين", "استعاذ" to "ستعيذ",
+                    "استخار" to "ستخير", "استقام" to "ستقيم",
+                    "استفاق" to "ستفيق", "استعاد" to "ستعيد"
+                )
+                longStems[verb]?.let { stem ->
+                    // استراح -> استرح، استريحي، استريحوا.
+                    val shortStem = stem.replace("ي", "").replace("ا", "")
+                    result.add("ا" + shortStem)
+                    result.add("ا" + stem + "ي")
+                    result.add("ا" + stem + "وا")
+                    return result.toList()
+                }
+                if (verb.length == 4 && verb.startsWith("أ") && verb[2] == 'ا') {
+                    // وزن أفعل الأجوف: أضاف -> أضف، أضيفي، أضيفوا.
+                    val stem = verb.removeRange(2, 3)
+                    val longStem = verb.substring(0, 2) + "ي" + verb[3]
+                    result.add(stem)
+                    result.add(longStem + "ي")
+                    result.add(longStem + "وا")
+                    return result.toList()
+                }
+                val stem = when {
+                    verb in yaa -> verb.replace("ا", "ي")
+                    verb in waw -> verb.replace("ا", "و")
+                    else -> return emptyList()
+                }
+                result.add(stem)
+                result.add(stem + "ي")
+                result.add(stem + "وا")
+            }
+            Group.DIALECT_SPECIAL -> {
+                // راح أجوف من قسم الواو: روح، روحي، روحوا.
+                if (verb == "راح") {
+                    result.add("روح"); result.add("روحي"); result.add("روحوا")
+                }
+            }
+            // ساء وشاء وجاء وأضاء لا أمر مستخدم لها، فلا تدخل الدالة.
+            Group.DOUBLED -> {
+                // الأصل لأنت والجمع موجود في الماضي، نضيف ياء المؤنث فقط.
+                result.add(verb + "ي")
+            }
+            else -> return emptyList()
+        }
+        return result.toList()
+    }
+
+
+    // ضمائر المفعول به بترتيب الفرز نفسه في كل الدوال.
+    private val objectPronouns = listOf("ني", "ك", "ه", "ها", "نا", "كم", "هم")
+
+    private fun objectEligible(group: Group, verb: String): Boolean =
+        when (group) {
+            Group.SOUND -> verb in soundObjectEligible
+            Group.HOLLOW -> verb in hollowObjectEligible
+            Group.FINAL_WEAK -> verb in finalWeakObjectEligible
+            Group.DOUBLED -> verb in doubledObjectEligible
+            // راح لازم، وإجا وجاء حالة خاصة مؤجلة، فلا مفعول به لهما الآن.
+            Group.DIALECT_SPECIAL,
+            Group.IRREGULAR,
+            Group.ALIF_HAMZA -> false
+        }
+
+    /**
+     * إلحاق ضمير المفعول به بصيغة جاهزة، مع الاستثناءات:
+     * - وا وتوا تحذف ألفهما: قتلوا + ني = قتلوني،
+     *   قتلتوا + ني = قتلتوني، اقتلوا + ه = اقتلوه.
+     * - تم تزيد واواً: قتلتم + ني = قتلتموني.
+     * - الألف المقصورة تقلب ألفاً: خلّى + ني = خلّاني.
+     * - لا صيغ انعكاسية غير مستعملة: لا قتلناني مع نحن،
+     *   ولا قتلتوكم مع أنتم، ولا اقتليك مع أنتِ في الأمر.
+     */
+    private fun attachObjectPronoun(
+        base: String,
+        subject: String,
+        objectPronoun: String
+    ): String? {
+        if (subject in setOf("na", "presentNa") &&
+            objectPronoun in setOf("ني", "نا")
+        ) return null
+        if (subject == "presentAna" && objectPronoun == "ني") return null
+        if (subject in setOf("tum", "tuwa", "imperativePlural", "presentAntu") &&
+            objectPronoun == "كم"
+        ) return null
+        if (subject in setOf("imperativeFeminine", "presentAnti") &&
+            objectPronoun == "ك"
+        ) return null
+        return when {
+            base.endsWith("وا") -> base.dropLast(1) + objectPronoun
+            base.endsWith("تم") -> base + "و" + objectPronoun
+            base.endsWith('ى') -> base.dropLast(1) + "ا" + objectPronoun
+            else -> base + objectPronoun
+        }
+    }
+
+    /** الماضي + ضمير فاعل + ضمير مفعول به، للمتعدية المعينة فقط، مثل قتلني وقتلتني وقتلتوني. */
+    @JvmStatic
+    fun suggestObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+
+        val subjectForms = ArrayList<Pair<String, List<String>>>()
+        subjectForms.add("huwa" to listOf(verb))
+        if (group == Group.FINAL_WEAK) {
+            val endings = listOf(
+                "ta" to "يت", "feminineTi" to "يتي",
+                "feminineTa" to "ت", "na" to "ينا",
+                "wa" to "وا", "tum" to "تم", "tuwa" to "توا"
+            )
+            for ((subject, suffix) in endings) {
+                subjectForms.add(subject to transformFinalWeak(verb, suffix))
+            }
+        } else {
+            for (subject in listOf(
+                "ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"
+            )) {
+                val forms = when (group) {
+                    Group.SOUND -> transformSound(verb, subject)
+                    Group.HOLLOW -> transformHollow(verb, subject)
+                    Group.DOUBLED -> transformDoubled(verb, subject)
+                    else -> emptyList()
+                }
+                subjectForms.add(subject to forms)
+            }
+        }
+
+        val result = LinkedHashSet<String>()
+        for ((subject, bases) in subjectForms) {
+            for (base in bases) {
+                for (objectPronoun in objectPronouns) {
+                    attachObjectPronoun(base, subject, objectPronoun)
+                        ?.let { result.add(it) }
+                }
+            }
+        }
+        return result.toList()
+    }
+
+    /** الأمر + ضمير مفعول به مباشرة، للمعينة فقط، مثل اقتلني واقتليها واقتلوه. */
+    @JvmStatic
+    fun suggestImperativeObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+
+        val bases = LinkedHashSet<Pair<String, String>>()
+        if (group == Group.DOUBLED) {
+            // دالة الأمر تعطي ياء المؤنث فقط للمضاعف، فنكمل أنت وأنتم هنا.
+            bases.add("imperativeMasculine" to verb)
+            bases.add("imperativeFeminine" to verb + "ي")
+            bases.add("imperativePlural" to verb + "وا")
+        } else {
+            for (base in suggestImperativeForms(verb)) {
+                val subject = when {
+                    base.endsWith("وا") -> "imperativePlural"
+                    base.endsWith('ي') -> "imperativeFeminine"
+                    else -> "imperativeMasculine"
+                }
+                bases.add(subject to base)
+            }
+        }
+
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in bases) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
+        }
+        return result.toList()
+    }
+
+
+    /**
+     * جذع المضارع، مهيكلاً من الماضي والأمر بحسب مجموعة الفعل:
+     * - الصحيح الثلاثي والمضاعف من الماضي: كتب -> كتب، حب -> حب.
+     * - الأجوف من الأمر: شوف -> شوف، بيع -> بيع، ونام وخاف من الماضي.
+     * - معتل الآخر من الأمر بلا ألف: امشي -> مشي، خلّي -> خلّي.
+     * - المزيد من الماضي بلا ألفه الأولى: استخدم -> ستخدم،
+     *   سامح -> سامح، كلّم -> كلّم، أرسل -> رسل.
+     * وما لا يصح فيه الماضي ولا الأمر ففي قائمة الاستثناءات.
+     */
+    private fun presentStem(group: Group, verb: String): String? {
+        val exceptions = mapOf(
+            // صحيح لا يصح جذعه من الماضي ولا من الأمر كما هو.
+            "كان" to "كون", "مات" to "موت", "جاع" to "جوع",
+            "طاح" to "طيح", "فات" to "فوت", "شال" to "شيل",
+            "ذاق" to "ذوق", "قلي" to "قلي", "شوي" to "شوي",
+            "تبنّى" to "تبنّى", "هنأ" to "هنئ", "كافأ" to "كافئ",
+            "أعاد" to "عيد", "أطاع" to "طيع", "أدار" to "دير",
+            "أنار" to "نير", "أشار" to "شير", "أجر" to "ؤجر",
+            "أنشأ" to "نشئ", "أطفأ" to "طفئ",
+            "استدان" to "ستدين", "استعار" to "ستعير",
+            "استضاف" to "ستضيف", "استطاع" to "ستطيع",
+            "استحال" to "ستحيل",
+            // أجوف من الماضي أو من وزن أفعل واستفعل وانفعل وافتعل.
+            "نام" to "نام", "خاف" to "خاف", "حام" to "حوم",
+            "جار" to "جور", "فاح" to "فوح", "تاه" to "توه",
+            "غار" to "غير", "هان" to "هون",
+            "بات" to "بيت", "شاخ" to "شيخ",
+            "نال" to "نال", "حاز" to "حوز", "صان" to "صون",
+            "أراد" to "ريد", "أصاب" to "صيب", "أجاب" to "جيب",
+            "أطال" to "طيل", "أقام" to "قيم", "أضاع" to "ضيع",
+            "أزال" to "زيل", "أضاف" to "ضيف",
+            "استجاب" to "ستجيب", "استراح" to "ستريح",
+            "استفاد" to "ستفيد", "استقال" to "ستقيل",
+            "انحاز" to "نحاز", "انضاف" to "نضاف",
+            "انهار" to "نهار", "انباع" to "نباع",
+            "اشتاق" to "شتاق", "اعتاد" to "عتاد",
+            "احتال" to "حتال", "احتار" to "حتار", "اتقال" to "تقال",
+            "أخطأ" to "خطئ", "أبطأ" to "بطئ", "أيقظ" to "وقظ",
+            "أغاث" to "غيث", "أذاع" to "ذيع", "أشاع" to "شيع",
+            "أجاز" to "جيز", "أثار" to "ثير", "أتاح" to "تيح",
+            "أطاق" to "طيق", "أجاد" to "جيد", "أعان" to "عين",
+            "أهان" to "هين", "ألان" to "لين", "أذاب" to "ذيب",
+            "استعان" to "ستعين", "استعاذ" to "ستعيذ",
+            "استخار" to "ستخير", "استقام" to "ستقيم",
+            "استفاق" to "ستفيق", "استعاد" to "ستعيد",
+            "ناح" to "نوح", "أحسّ" to "حسّ", "استغلّ" to "ستغلّ",
+            // معتل الآخر ومضاعف وخاص.
+            "آذى" to "ؤذي", "ألحّ" to "لحّ",
+            "راح" to "روح", "إجا" to "جي", "جا" to "جي",
+            "جاء" to "جيء", "شاء" to "شاء", "ساء" to "سوء",
+            "أضاء" to "ضيء"
+        )
+        exceptions[verb]?.let { return it }
+        return when (group) {
+            Group.SOUND -> when {
+                // أكّد وأجّل وأمّن: يؤكّد ويؤجّل ويؤمّن.
+                verb.length >= 4 && verb.startsWith("أ") && verb[2] == 'ّ' ->
+                    "ؤ" + verb.drop(1)
+                // أرسل وأغلق: يرسل ويغلق.
+                verb.length >= 4 && verb.startsWith("أ") -> verb.drop(1)
+                // استخدم وافتقد وانكسر: يستخدم ويفتقد وينكسر.
+                verb.length >= 4 && verb.startsWith("ا") -> verb.drop(1)
+                else -> verb
+            }
+            Group.HOLLOW -> {
+                // من الأمر: شوف وبيع وقول، بلا صيغ أنتِ وأنتم.
+                val imperative = suggestImperativeForms(verb)
+                    .firstOrNull { !it.endsWith('ي') && !it.endsWith("وا") }
+                imperative
+            }
+            Group.FINAL_WEAK -> {
+                // مشى -> مشي، دعا -> دعي، أعطى -> عطي، اشترى -> شتري.
+                val stem = verb.dropLast(1) + "ي"
+                if (verb.length >= 4 &&
+                    (verb.startsWith("ا") || verb.startsWith("أ"))
+                ) stem.drop(1) else stem
+            }
+            Group.DOUBLED -> verb
+            Group.DIALECT_SPECIAL,
+            Group.IRREGULAR,
+            Group.ALIF_HAMZA -> null
+        }
+    }
+
+
+    /**
+     * صيغ المضارع بفاعليها، مع قاعدتي الآخر:
+     * - المنتهي بياء: أنتِ تخلّي لا تخلّيي، وهم يخلّوا لا يخلّيوا.
+     * - المنتهي بهمزة: أنتِ تجيئي، وهم يجيئوا.
+     */
+    private fun presentSubjectForms(stem: String): List<Pair<String, String>> {
+        val anti: String
+        val hum: String
+        val antu: String
+        when {
+            stem.endsWith('ي') -> {
+                anti = "ت" + stem
+                hum = "ي" + stem.dropLast(1) + "وا"
+                antu = "ت" + stem.dropLast(1) + "وا"
+            }
+            stem.endsWith('ء') -> {
+                val hamzaStem = stem.dropLast(1) + "ئ"
+                anti = "ت" + hamzaStem + "ي"
+                hum = "ي" + hamzaStem + "وا"
+                antu = "ت" + hamzaStem + "وا"
+            }
+            else -> {
+                anti = "ت" + stem + "ي"
+                hum = "ي" + stem + "وا"
+                antu = "ت" + stem + "وا"
+            }
+        }
+        return listOf(
+            "presentHuwa" to "ي" + stem,
+            "presentHiya" to "ت" + stem,
+            "presentAna" to "أ" + stem,
+            "presentAnti" to anti,
+            "presentNa" to "ن" + stem,
+            "presentHum" to hum,
+            "presentAntu" to antu
+        )
+    }
+
+    /** المضارع بضمائر الفاعل: ي وت وأ ون، وياء أنتِ ووا هم وأنتم بلا نون، مثل يكتب وتكتبي ويكتبوا. */
+    @JvmStatic
+    fun suggestPresentForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((_, form) in presentSubjectForms(stem)) result.add(form)
+        return result.toList()
+    }
+
+    /** المضارع + ضمير مفعول به، للمعينة فقط، مثل يقتلني وتقتليني وتقتلوهم. */
+    @JvmStatic
+    fun suggestPresentObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val subjectForms = presentSubjectForms(stem)
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in subjectForms) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
+        }
+        return result.toList()
+    }
+
+
+    /**
+     * باء اللهجة مع المضارع: بيكتب وبتكتب وبكتب وبنكتب.
+     * الباء تضاف لكل الأفعال، حتى التي لا تقبل مفعولاً به،
+     * لأنها على صيغة المضارع نفسها: ب + ي = بي، ب + ت = بت،
+     * ب + أ = ب لأنا، ب + ن = بن.
+     */
+    private fun baPresentSubjectForms(
+        stem: String
+    ): List<Pair<String, String>> =
+        presentSubjectForms(stem).map { (subject, form) ->
+            val baForm = when {
+                form.startsWith('ي') -> "بي" + form.drop(1)
+                form.startsWith('ت') -> "بت" + form.drop(1)
+                form.startsWith('أ') -> "ب" + form.drop(1)
+                form.startsWith('ن') -> "بن" + form.drop(1)
+                else -> "ب" + form
+            }
+            subject to baForm
+        }
+
+    /** قسم عام: الباء وحدها لهجة عربية عامة قبل المضارع لكل الأفعال، بيكتب وبكتب، وتحذف همزة أنا. */
+    @JvmStatic
+    fun suggestGeneralBaPresentForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((_, form) in baPresentSubjectForms(stem)) result.add(form)
+        return result.toList()
+    }
+
+    /** قسم عام: الباء + المضارع + ضمير مفعول به، للمعينة فقط، مثل بيقتلني وبتقتليني. */
+    @JvmStatic
+    fun suggestGeneralBaPresentObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in baPresentSubjectForms(stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
+        }
+        return result.toList()
+    }
+
+
+    /**
+     * سوابق المضارع الملتصقة، تعامل معاملة الباء، مرتبة بأقسام الدول،
+     * وكل قسم يستدعي دواله على حسب تحديده:
+     *
+     * قسم اليمنية:
+     * - شا للمستقبل، شايكتب، وشاأكتب لأنا بالهمزة.
+     * - با للمستقبل أيضاً، بايكتب، وباأكتب لأنا.
+     * - ع للجاري، عيكتب، ولا تأتي مع أنا، فلا ععمل بل بعمل وشاأعمل.
+     * - طرق النفي: ما...ش، وما وحدها بدون الشين.
+     *
+     * قسم الجزائر والمغرب معاً:
+     * - ك للمعتاد، كيكتب، وكنكتب لأنا، وكنكتبوا لنحن.
+     * - غ للمستقبل، حرف الغين وحده متصل بالفعل،
+     *   غيكتب، وغنكتب لأنا، وغنكتبوا لنحن.
+     *
+     * قسم مصر والسودان معاً:
+     * - ه للمستقبل، هيكتب وهكتب لأنا.
+     * - النفي بالميم فقط مع الباء والشين، مبيكتبش.
+     *
+     * قسم الخليج:
+     * - ح للمستقبل، حيكتب وحكتب لأنا.
+     *
+     * قسم العراقية:
+     * - دا للجاري، الدال والألف ملتصقة بالمضارع،
+     *   دايكتب ودااكتب لأنا ودانكتب لنحن.
+     * - التي هي كلمة منفصلة لا تضاف، مثل راح وقاعد.
+     *
+     * قسم الفلسطينية:
+     * - النفي بالشين وحدها بعد باء المضارع، بعملش بمعنى ما بعمل.
+     * - ليست لصحيحة الآخر وحدها، بل كل الأنواع ما دامت مستخدمة
+     *   بالشكل الصحيح: بكتبش وبقتلش وبعملش وبقولش وبمشيش.
+     * - الأجوف الألف تبقى لا تحذف: بنامش وبروحش، لا بنمش.
+     * - معتل الآخر الياء تبقى: بمشيش وبخلّيش.
+     *
+     * قسم عام:
+     * - ب الباء وحدها لهجة عربية عامة، بيكتب،
+     *   والحذف يحدث مع أنا عند إضافة الباء،
+     *   فتحذف الهمزة: بكتب وبقول.
+     * - س فصحى للمستقبل، سيكتب وسأكتب لأنا بالهمزة.
+     *
+     * كلها تقبل ضمائر المضارع، والمفعول به للمعينة فقط،
+     * وبعض الأفعال لا تقبل بعض السوابق لمعناها فتستثنى منها.
+     */
+    private fun prefixPresentSubjectForms(
+        prefix: String,
+        stem: String
+    ): List<Pair<String, String>> =
+        presentSubjectForms(stem).mapNotNull { (subject, form) ->
+            val prefixed = when (prefix) {
+                "شا", "با" -> prefix + form
+                "دا" ->
+                    if (subject == "presentAna") {
+                        prefix + "ا" + form.drop(1)
+                    } else prefix + form
+                "ح", "ه" ->
+                    if (subject == "presentAna") prefix + form.drop(1)
+                    else prefix + form
+                "ع" -> if (subject == "presentAna") null else prefix + form
+                "س" -> prefix + form
+                "ك", "غ" -> when (subject) {
+                    "presentAna" -> prefix + "ن" + stem
+                    "presentNa" -> prefix + "ن" + stem + "وا"
+                    else -> prefix + form
+                }
+                else -> return emptyList()
+            }
+            prefixed?.let { subject to it }
+        }
+
+    /** سابقة لهجية ملتصقة قبل المضارع على حسب قسم دولتها: شا وبا وع وك وغ وه وح ودا وس. */
+    @JvmStatic
+    fun suggestDialectPrefixPresentForms(prefix: String, verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((_, form) in prefixPresentSubjectForms(prefix, stem)) {
+            result.add(form)
+        }
+        return result.toList()
+    }
+
+    /** سابقة لهجية + المضارع + ضمير مفعول به، للمعينة فقط، مثل شايقتلني وحيقتلني وكيقتلني. */
+    @JvmStatic
+    fun suggestDialectPrefixPresentObjectForms(
+        prefix: String,
+        verb: String
+    ): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in prefixPresentSubjectForms(prefix, stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
+        }
+        return result.toList()
+    }
+
+    /**
+     * نفي ما...ش متصلاً، مصر واليمن تشتركان فيه ويختلفان في المضارع:
+     * - الماضي بالميم والألف عند الاثنين: ماكتبش، ماكتبتش، ماكتبوش.
+     * - المضارع يمنياً بالميم والألف والشين: مايكتبش، مانكتبش.
+     * - المضارع مصرياً بالميم فقط مع الباء والشين: مبيكتبش، مبنكتبش.
+     * وألف وا تحذف قبل الشين: ماكتبوش ومايكتبوش ومبيكتبوش.
+     */
+    private fun negationForm(base: String): String =
+        "ما" + (if (base.endsWith("وا")) base.dropLast(1) else base) + "ش"
+
+    /** نفي ما...ش متصلاً: يمنياً مايكتبش، ومصرياً مبيكتبش، وماضياً ماكتبش عند الاثنين. */
+    @JvmStatic
+    fun suggestMaShinNegationForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        // الماضي بفاعليه، عبر دالة مجموعة الفعل نفسها.
+        val pastForms = LinkedHashSet<String>()
+        pastForms.add(verb)
+        if (group == Group.FINAL_WEAK) {
+            for (suffix in listOf("يت", "يتي", "ت", "ينا", "وا", "تم", "توا")) {
+                pastForms.addAll(transformFinalWeak(verb, suffix))
+            }
+        } else {
+            for (slot in listOf(
+                "ta", "feminineTi", "feminineTa", "na", "wa", "tum", "tuwa"
+            )) {
+                pastForms.addAll(
+                    when (group) {
+                        Group.SOUND -> transformSound(verb, slot)
+                        Group.HOLLOW -> transformHollow(verb, slot)
+                        Group.DOUBLED -> transformDoubled(verb, slot)
+                        Group.DIALECT_SPECIAL ->
+                            transformDialectSpecial(verb, slot)
+                        Group.IRREGULAR -> transformIrregular(verb, slot)
+                        Group.ALIF_HAMZA -> transformAlifHamza(verb, slot)
+                        Group.FINAL_WEAK -> emptyList()
+                    }
+                )
+            }
+        }
+        for (form in pastForms) result.add(negationForm(form))
+        // المضارع يمنياً ومصرياً.
+        val stem = presentStem(group, verb)
+        if (stem != null) {
+            for ((_, form) in presentSubjectForms(stem)) {
+                result.add(negationForm(form))
+            }
+            for ((_, form) in baPresentSubjectForms(stem)) {
+                result.add("م" + (if (form.endsWith("وا")) {
+                    form.dropLast(1)
+                } else form) + "ش")
+            }
+        }
+        return result.toList()
+    }
+
+    /** نفي ما...ش مع ضمير مفعول به، للمعينة فقط، مثل ماقتلنيش ومايقتلنيش ومبيقتلنيش. */
+    @JvmStatic
+    fun suggestMaShinNegationObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val result = LinkedHashSet<String>()
+        for (form in suggestObjectForms(verb)) {
+            result.add(negationForm(form))
+        }
+        val stem = presentStem(group, verb) ?: return result.toList()
+        for ((subject, base) in presentSubjectForms(stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(negationForm(it)) }
+            }
+        }
+        for ((subject, base) in baPresentSubjectForms(stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let {
+                        result.add(
+                            "م" + (if (it.endsWith("وا")) {
+                                it.dropLast(1)
+                            } else it) + "ش"
+                        )
+                    }
+            }
+        }
+        return result.toList()
+    }
+
+
+    /** قسم اليمنية: نفي ما وحدها بدون الشين، الميم والألف وبعدهما الفعل فقط، ماكتب ومايكتب. */
+    @JvmStatic
+    fun suggestYemeniMaNegationForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestMaShinNegationForms(verb)) {
+            // ما...ش ترجع إلى ما وحدها بحذف الشين الأخيرة.
+            if (form.startsWith("ما") && form.endsWith("ش")) {
+                result.add(form.dropLast(1))
+            }
+        }
+        return result.toList()
+    }
+
+    /** قسم اليمنية: ما وحدها + الفعل + ضمير مفعول به، للمعينة فقط، مثل ماقتلني ومايقتلني. */
+    @JvmStatic
+    fun suggestYemeniMaNegationObjectForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestMaShinNegationObjectForms(verb)) {
+            if (form.startsWith("ما") && form.endsWith("ش")) {
+                result.add(form.dropLast(1))
+            }
+        }
+        return result.toList()
+    }
+
+
+    /** قسم الفلسطينية: النفي بالشين وحدها بعد باء المضارع لكل الأنواع المستعملة بالشكل الصحيح، بعملش وبقولش وبنامش وبمشيش. */
+    @JvmStatic
+    fun suggestPalestinianShinNegationForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestGeneralBaPresentForms(verb)) {
+            result.add(
+                (if (form.endsWith("وا")) form.dropLast(1) else form) + "ش"
+            )
+        }
+        return result.toList()
+    }
+
+    /** قسم الفلسطينية: باء المضارع + ضمير مفعول به + الشين، للمعينة فقط، مثل بقتلنيش وبيقتلنيش. */
+    @JvmStatic
+    fun suggestPalestinianShinNegationObjectForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestGeneralBaPresentObjectForms(verb)) {
+            result.add(form + "ش")
+        }
+        return result.toList()
+    }
+
+
+    // تسميات إنجليزية متعلقة بكل دولة وقسمها.
+    /** قسم اليمنية: شا للمستقبل، شايكتب وشاأكتب لأنا بالهمزة. */
+    @JvmStatic
+    fun suggestYemeniShaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("شا", verb)
+    /** قسم اليمنية: با للمستقبل، بايكتب وباأكتب لأنا بالهمزة. */
+    @JvmStatic
+    fun suggestYemeniBaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("با", verb)
+    /** قسم اليمنية: ع للجاري، عيكتب، ولا تأتي مع أنا فلا ععمل. */
+    @JvmStatic
+    fun suggestYemeniAinPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ع", verb)
+    /** قسم الجزائر والمغرب: ك للمعتاد، كيكتب وكنكتب لأنا وكنكتبوا لنحن. */
+    @JvmStatic
+    fun suggestAlgeriaMoroccoKafPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ك", verb)
+    /** قسم الجزائر والمغرب: غ للمستقبل، غيكتب وغنكتب لأنا وغنكتبوا لنحن. */
+    @JvmStatic
+    fun suggestAlgeriaMoroccoGhainPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("غ", verb)
+    /** قسم مصر والسودان: ه للمستقبل، هيكتب وهكتب لأنا. */
+    @JvmStatic
+    fun suggestEgyptSudanHaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ه", verb)
+    /** قسم الخليج: ح للمستقبل، حيكتب وحكتب لأنا. */
+    @JvmStatic
+    fun suggestGulfHaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ح", verb)
+    /** قسم العراقية: دا للجاري ملتصقة، دايكتب ودااكتب لأنا، والكلمة المنفصلة لا تضاف. */
+    @JvmStatic
+    fun suggestIraqiDaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("دا", verb)
+    /** قسم عام: س فصحى للمستقبل، سيكتب وسأكتب لأنا بالهمزة. */
+    @JvmStatic
+    fun suggestFushaSeenPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("س", verb)
 
     /** قسم اليمنية: شا + المضارع + ضمير مفعول به، للمعينة فقط، مثل شايقتلني. */
     @JvmStatic
