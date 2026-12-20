@@ -1042,6 +1042,11 @@ object VerbSuggestions {
      * قسم الخليج:
      * - ح للمستقبل، حيكتب وحكتب لأنا.
      *
+     * قسم العراقية:
+     * - دا للجاري، الدال والألف ملتصقة بالمضارع،
+     *   دايكتب ودااكتب لأنا ودانكتب لنحن.
+     * - التي هي كلمة منفصلة لا تضاف، مثل راح وقاعد.
+     *
      * قسم عام:
      * - ب الباء وحدها لهجة عربية عامة، بيكتب وبكتب لأنا.
      * - س فصحى للمستقبل، سيكتب وسأكتب لأنا بالهمزة.
@@ -1056,6 +1061,10 @@ object VerbSuggestions {
         presentSubjectForms(stem).mapNotNull { (subject, form) ->
             val prefixed = when (prefix) {
                 "شا", "با" -> prefix + form
+                "دا" ->
+                    if (subject == "presentAna") {
+                        prefix + "ا" + form.drop(1)
+                    } else prefix + form
                 "ح", "ه" ->
                     if (subject == "presentAna") prefix + form.drop(1)
                     else prefix + form
@@ -1241,12 +1250,13 @@ object VerbSuggestions {
         }
         fun offerPrefixForms(root: String) {
             // الاستدعاء مرتب بأقسام الدول: اليمنية، الجزائر والمغرب،
-            // مصر والسودان، الخليج، ثم الفصحى.
+            // مصر والسودان، الخليج، العراقية، ثم الفصحى.
             for (prefix in listOf(
                 "شا", "با", "ع",
                 "ك", "غ",
                 "ه",
                 "ح",
+                "دا",
                 "س"
             )) {
                 if (!typed.startsWith(prefix.first())) continue
