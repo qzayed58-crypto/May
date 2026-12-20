@@ -539,6 +539,35 @@ object VerbSuggestions {
     @JvmStatic
     fun suggestFushaSeenPresentObjectForms(verb: String) =
         suggestDialectPrefixPresentObjectForms("س", verb)
+
+    // صيغ التفضيل المستعملة، تقبل الضمائر فقط.
+    private val comparativeForms = listOf(
+        "أحسن", "أجمل", "أفضل",
+        "أكبر", "أصغر", "أطول",
+        "أقصر", "أسرع", "أبطأ",
+        "أقوى", "أضعف", "أغلى",
+        "أرخص", "أبعد", "أقرب",
+        "أعلى", "أكثر", "أقل",
+        "أخف", "أثقل", "أذكى",
+        "أشجع", "أطيب", "أنظف",
+        "أقدم", "أجدد", "أحب",
+        "أشد", "أوسع", "أضيق",
+        "أوسخ", "أغبى"
+    )
+
+    /** صيغة التفضيل + ضمير فقط، بلا ماضٍ ولا مضارع ولا أمر، مثل أحسنهم وأجملني وأوسخك. والألف المقصورة تتحول إلى ألف قائمة قبل الضمير: أغباك وأذكاك وأغلاك. */
+    @JvmStatic
+    fun suggestComparativePronounForms(form: String): List<String> {
+        if (form !in comparativeForms) return emptyList()
+        val base = if (form.endsWith("ى")) form.dropLast(1) + "ا" else form
+        val result = LinkedHashSet<String>()
+        result.add(form)
+        for (pronoun in objectPronouns) {
+            result.add(base + pronoun)
+        }
+        return result.toList()
+    }
+
     /** اقتراحات أثناء الكتابة من كل الدوال والأقسام، مرتبة ومصفاة من التكرار، وبحد أقصى يحدده المستدعي. */
     @JvmStatic
     fun suggestVerbCandidates(prefix: String, limit: Int = 5): List<String> {
@@ -599,6 +628,13 @@ object VerbSuggestions {
         }
 
 
+        if (typed.startsWith('أ')) {
+            for (form in comparativeForms) {
+                for (word in suggestComparativePronounForms(form)) {
+                    if (offer(word)) return result.toList()
+                }
+            }
+        }
         for (group in Group.values()) {
             for (root in rootsOf(group)) {
                 val words: List<String> = when (group) {
