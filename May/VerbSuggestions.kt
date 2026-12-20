@@ -1027,9 +1027,13 @@ object VerbSuggestions {
      * - ع: يمنية للجاري، عيكتب، ولا تأتي مع أنا،
      *   فلا ععمل، بل بعمل وشاأعمل.
      * - ح: خليجية للمستقبل، حيكتب وحكتب لأنا.
-     * - ه: مصرية للمستقبل، هيكتب وهكتب لأنا.
+     * - ه: مصر والسودان للمستقبل، هيكتب وهكتب لأنا.
      * - س: فصحى للمستقبل، سيكتب وسأكتب لأنا بالهمزة.
-     * - ك: مغربية للمعتاد، كيكتب، وكنكتب لأنا، وكنكتبوا لنحن.
+     * - ك: الجزائر والمغرب للمعتاد، كيكتب، وكنكتب لأنا، وكنكتبوا لنحن.
+     * - غ: الجزائر والمغرب للمستقبل، حرف الغين وحده متصل بالفعل،
+     *   غيكتب، وغنكتب لأنا، وغنكتبوا لنحن.
+     * - ب: الباء وحدها لهجة عربية عامة، بيكتب وبكتب لأنا.
+     * اليمنية مجموعة: العين وبا وشا، وطرق النفي ما...ش وما وحدها.
      * كلها تقبل ضمائر المضارع، والمفعول به للمعينة فقط،
      * وبعض الأفعال لا تقبل بعض السوابق لمعناها فتستثنى منها.
      */
@@ -1045,9 +1049,9 @@ object VerbSuggestions {
                     else prefix + form
                 "ع" -> if (subject == "presentAna") null else prefix + form
                 "س" -> prefix + form
-                "ك" -> when (subject) {
-                    "presentAna" -> "كن" + stem
-                    "presentNa" -> "كن" + stem + "وا"
+                "ك", "غ" -> when (subject) {
+                    "presentAna" -> prefix + "ن" + stem
+                    "presentNa" -> prefix + "ن" + stem + "وا"
                     else -> prefix + form
                 }
                 else -> return emptyList()
@@ -1170,6 +1174,37 @@ object VerbSuggestions {
         return result.toList()
     }
 
+
+    /**
+     * نفي ما وحدها بدون الشين، يستخدم في اليمن أيضاً:
+     * الميم والألف مباشرة وبعدهما الفعل فقط، ماكتب ومايكتب.
+     * الشين ليست فرضاً، فهذه دالة ثانية بجانب ما...ش،
+     * تقبل الفعل وحده وتقبل المفعول به للمعينة فقط.
+     */
+    @JvmStatic
+    fun suggestMaNegationForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestNegationForms(verb)) {
+            // ما...ش ترجع إلى ما وحدها بحذف الشين الأخيرة.
+            if (form.startsWith("ما") && form.endsWith("ش")) {
+                result.add(form.dropLast(1))
+            }
+        }
+        return result.toList()
+    }
+
+    /** نفي ما وحدها مع المفعول به، للمعينة فقط: ماقتلني ومايقتلني. */
+    @JvmStatic
+    fun suggestMaNegationObjectForms(verb: String): List<String> {
+        val result = LinkedHashSet<String>()
+        for (form in suggestNegationObjectForms(verb)) {
+            if (form.startsWith("ما") && form.endsWith("ش")) {
+                result.add(form.dropLast(1))
+            }
+        }
+        return result.toList()
+    }
+
     /**
      * اقتراحات أثناء الكتابة.
      *
@@ -1193,7 +1228,7 @@ object VerbSuggestions {
             return result.size >= limit
         }
         fun offerPrefixForms(root: String) {
-            for (prefix in listOf("شا", "با", "ع", "ح", "ه", "س", "ك")) {
+            for (prefix in listOf("شا", "با", "ع", "ح", "ه", "س", "ك", "غ")) {
                 if (!typed.startsWith(prefix.first())) continue
                 for (word in suggestPrefixPresentForms(prefix, root)) {
                     if (offer(word)) return
@@ -1207,6 +1242,12 @@ object VerbSuggestions {
                     if (offer(word)) return
                 }
                 for (word in suggestNegationObjectForms(root)) {
+                    if (offer(word)) return
+                }
+                for (word in suggestMaNegationForms(root)) {
+                    if (offer(word)) return
+                }
+                for (word in suggestMaNegationObjectForms(root)) {
                     if (offer(word)) return
                 }
             }
