@@ -991,7 +991,7 @@ object VerbSuggestions {
         }
 
     @JvmStatic
-    fun suggestBaPresentForms(verb: String): List<String> {
+    fun suggestGeneralBaPresentForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
         val stem = presentStem(group, verb) ?: return emptyList()
         val result = LinkedHashSet<String>()
@@ -1005,7 +1005,7 @@ object VerbSuggestions {
      * وألف وا تحذف قبل المفعول به كما في المضارع وحده.
      */
     @JvmStatic
-    fun suggestBaPresentObjectForms(verb: String): List<String> {
+    fun suggestGeneralBaPresentObjectForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
         if (!objectEligible(group, verb)) return emptyList()
         val stem = presentStem(group, verb) ?: return emptyList()
@@ -1090,7 +1090,7 @@ object VerbSuggestions {
         }
 
     @JvmStatic
-    fun suggestPrefixPresentForms(prefix: String, verb: String): List<String> {
+    fun suggestDialectPrefixPresentForms(prefix: String, verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
         val stem = presentStem(group, verb) ?: return emptyList()
         val result = LinkedHashSet<String>()
@@ -1101,7 +1101,7 @@ object VerbSuggestions {
     }
 
     @JvmStatic
-    fun suggestPrefixPresentObjectForms(
+    fun suggestDialectPrefixPresentObjectForms(
         prefix: String,
         verb: String
     ): List<String> {
@@ -1129,7 +1129,7 @@ object VerbSuggestions {
         "ما" + (if (base.endsWith("وا")) base.dropLast(1) else base) + "ش"
 
     @JvmStatic
-    fun suggestNegationForms(verb: String): List<String> {
+    fun suggestMaShinNegationForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
         val result = LinkedHashSet<String>()
         // الماضي بفاعليه، عبر دالة مجموعة الفعل نفسها.
@@ -1175,7 +1175,7 @@ object VerbSuggestions {
 
     /** نفي ما...ش مع المفعول به، للمعينة فقط: ماقتلنيش ومايقتلنيش ومبيقتلنيش. */
     @JvmStatic
-    fun suggestNegationObjectForms(verb: String): List<String> {
+    fun suggestMaShinNegationObjectForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
         if (!objectEligible(group, verb)) return emptyList()
         val result = LinkedHashSet<String>()
@@ -1212,9 +1212,9 @@ object VerbSuggestions {
      * تقبل الفعل وحده وتقبل المفعول به للمعينة فقط.
      */
     @JvmStatic
-    fun suggestMaNegationForms(verb: String): List<String> {
+    fun suggestYemeniMaNegationForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
-        for (form in suggestNegationForms(verb)) {
+        for (form in suggestMaShinNegationForms(verb)) {
             // ما...ش ترجع إلى ما وحدها بحذف الشين الأخيرة.
             if (form.startsWith("ما") && form.endsWith("ش")) {
                 result.add(form.dropLast(1))
@@ -1225,9 +1225,9 @@ object VerbSuggestions {
 
     /** نفي ما وحدها مع المفعول به، للمعينة فقط: ماقتلني ومايقتلني. */
     @JvmStatic
-    fun suggestMaNegationObjectForms(verb: String): List<String> {
+    fun suggestYemeniMaNegationObjectForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
-        for (form in suggestNegationObjectForms(verb)) {
+        for (form in suggestMaShinNegationObjectForms(verb)) {
             if (form.startsWith("ما") && form.endsWith("ش")) {
                 result.add(form.dropLast(1))
             }
@@ -1242,9 +1242,9 @@ object VerbSuggestions {
      * وبنامش الألف تبقى لا تحذف، وبمشيش الياء تبقى.
      */
     @JvmStatic
-    fun suggestPalestinianNegationForms(verb: String): List<String> {
+    fun suggestPalestinianShinNegationForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
-        for (form in suggestBaPresentForms(verb)) {
+        for (form in suggestGeneralBaPresentForms(verb)) {
             result.add(
                 (if (form.endsWith("وا")) form.dropLast(1) else form) + "ش"
             )
@@ -1254,13 +1254,43 @@ object VerbSuggestions {
 
     /** نفي الفلسطينية بالشين مع المفعول به، للمعينة فقط: بقتلنيش. */
     @JvmStatic
-    fun suggestPalestinianNegationObjectForms(verb: String): List<String> {
+    fun suggestPalestinianShinNegationObjectForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
-        for (form in suggestBaPresentObjectForms(verb)) {
+        for (form in suggestGeneralBaPresentObjectForms(verb)) {
             result.add(form + "ش")
         }
         return result.toList()
     }
+
+
+    // تسميات إنجليزية متعلقة بكل دولة وقسمها.
+    @JvmStatic
+    fun suggestYemeniShaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("شا", verb)
+    @JvmStatic
+    fun suggestYemeniBaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("با", verb)
+    @JvmStatic
+    fun suggestYemeniAinPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ع", verb)
+    @JvmStatic
+    fun suggestAlgeriaMoroccoKafPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ك", verb)
+    @JvmStatic
+    fun suggestAlgeriaMoroccoGhainPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("غ", verb)
+    @JvmStatic
+    fun suggestEgyptSudanHaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ه", verb)
+    @JvmStatic
+    fun suggestGulfHaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("ح", verb)
+    @JvmStatic
+    fun suggestIraqiDaPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("دا", verb)
+    @JvmStatic
+    fun suggestFushaSeenPresentForms(verb: String) =
+        suggestDialectPrefixPresentForms("س", verb)
 
     /**
      * اقتراحات أثناء الكتابة.
@@ -1296,32 +1326,32 @@ object VerbSuggestions {
                 "س"
             )) {
                 if (!typed.startsWith(prefix.first())) continue
-                for (word in suggestPrefixPresentForms(prefix, root)) {
+                for (word in suggestDialectPrefixPresentForms(prefix, root)) {
                     if (offer(word)) return
                 }
-                for (word in suggestPrefixPresentObjectForms(prefix, root)) {
+                for (word in suggestDialectPrefixPresentObjectForms(prefix, root)) {
                     if (offer(word)) return
                 }
             }
             if (typed.startsWith('ب')) {
-                for (word in suggestPalestinianNegationForms(root)) {
+                for (word in suggestPalestinianShinNegationForms(root)) {
                     if (offer(word)) return
                 }
-                for (word in suggestPalestinianNegationObjectForms(root)) {
+                for (word in suggestPalestinianShinNegationObjectForms(root)) {
                     if (offer(word)) return
                 }
             }
             if (typed.startsWith('م')) {
-                for (word in suggestNegationForms(root)) {
+                for (word in suggestMaShinNegationForms(root)) {
                     if (offer(word)) return
                 }
-                for (word in suggestNegationObjectForms(root)) {
+                for (word in suggestMaShinNegationObjectForms(root)) {
                     if (offer(word)) return
                 }
-                for (word in suggestMaNegationForms(root)) {
+                for (word in suggestYemeniMaNegationForms(root)) {
                     if (offer(word)) return
                 }
-                for (word in suggestMaNegationObjectForms(root)) {
+                for (word in suggestYemeniMaNegationObjectForms(root)) {
                     if (offer(word)) return
                 }
             }
@@ -1340,7 +1370,7 @@ object VerbSuggestions {
                             generated.addAll(transformAlifHamza(root, slot))
                         }
                         generated.addAll(suggestPresentForms(root))
-                        generated.addAll(suggestBaPresentForms(root))
+                        generated.addAll(suggestGeneralBaPresentForms(root))
                         generated
                     }
                     Group.HOLLOW -> {
@@ -1357,10 +1387,10 @@ object VerbSuggestions {
                         generated.addAll(suggestObjectForms(root))
                         generated.addAll(suggestImperativeObjectForms(root))
                         generated.addAll(suggestPresentObjectForms(root))
-                        generated.addAll(suggestBaPresentForms(root))
-                        generated.addAll(suggestBaPresentObjectForms(root))
-                        generated.addAll(suggestBaPresentForms(root))
-                        generated.addAll(suggestBaPresentObjectForms(root))
+                        generated.addAll(suggestGeneralBaPresentForms(root))
+                        generated.addAll(suggestGeneralBaPresentObjectForms(root))
+                        generated.addAll(suggestGeneralBaPresentForms(root))
+                        generated.addAll(suggestGeneralBaPresentObjectForms(root))
                         generated
                     }
                     else -> {
