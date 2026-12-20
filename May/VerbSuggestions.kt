@@ -969,6 +969,56 @@ object VerbSuggestions {
         return result.toList()
     }
 
+
+    /**
+     * باء اللهجة مع المضارع: بيكتب وبتكتب وبكتب وبنكتب.
+     * الباء تضاف لكل الأفعال، حتى التي لا تقبل مفعولاً به،
+     * لأنها على صيغة المضارع نفسها: ب + ي = بي، ب + ت = بت،
+     * ب + أ = ب لأنا، ب + ن = بن.
+     */
+    private fun baPresentSubjectForms(
+        stem: String
+    ): List<Pair<String, String>> =
+        presentSubjectForms(stem).map { (subject, form) ->
+            val baForm = when {
+                form.startsWith('ي') -> "بي" + form.drop(1)
+                form.startsWith('ت') -> "بت" + form.drop(1)
+                form.startsWith('أ') -> "ب" + form.drop(1)
+                form.startsWith('ن') -> "بن" + form.drop(1)
+                else -> "ب" + form
+            }
+            subject to baForm
+        }
+
+    @JvmStatic
+    fun suggestBaPresentForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((_, form) in baPresentSubjectForms(stem)) result.add(form)
+        return result.toList()
+    }
+
+    /**
+     * الباء مع المضارع والمفعول به: بيقتلني وبتقتليني وبيقتلونا.
+     * للأفعال المعينة التي تقبل مفعولاً به فقط، بقائمة القبول نفسها،
+     * وألف وا تحذف قبل المفعول به كما في المضارع وحده.
+     */
+    @JvmStatic
+    fun suggestBaPresentObjectForms(verb: String): List<String> {
+        val group = findGroup(verb) ?: return emptyList()
+        if (!objectEligible(group, verb)) return emptyList()
+        val stem = presentStem(group, verb) ?: return emptyList()
+        val result = LinkedHashSet<String>()
+        for ((subject, base) in baPresentSubjectForms(stem)) {
+            for (objectPronoun in objectPronouns) {
+                attachObjectPronoun(base, subject, objectPronoun)
+                    ?.let { result.add(it) }
+            }
+        }
+        return result.toList()
+    }
+
     /**
      * اقتراحات أثناء الكتابة.
      *
@@ -1004,6 +1054,7 @@ object VerbSuggestions {
                             generated.addAll(transformAlifHamza(root, slot))
                         }
                         generated.addAll(suggestPresentForms(root))
+                        generated.addAll(suggestBaPresentForms(root))
                         generated
                     }
                     Group.HOLLOW -> {
@@ -1020,6 +1071,10 @@ object VerbSuggestions {
                         generated.addAll(suggestObjectForms(root))
                         generated.addAll(suggestImperativeObjectForms(root))
                         generated.addAll(suggestPresentObjectForms(root))
+                        generated.addAll(suggestBaPresentForms(root))
+                        generated.addAll(suggestBaPresentObjectForms(root))
+                        generated.addAll(suggestBaPresentForms(root))
+                        generated.addAll(suggestBaPresentObjectForms(root))
                         generated
                     }
                     else -> {
