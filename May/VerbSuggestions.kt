@@ -925,6 +925,10 @@ object VerbSuggestions {
         val typed = prefix.trim()
         if (typed.isEmpty() || limit <= 0) return emptyList()
 
+        // فرز التكرار عند الجمع: الصيغة التي لها شكل سابق مطابق
+        // تستثنى ولا تكرر، فتبقى وحدها مرة واحدة، مثل سامح ماضياً
+        // وأمراً، وتقتل هي وأنت. وما فرّقته الهمزة يبقى وحده،
+        // مثل أكتب مضارعاً واكتب أمراً.
         val result = LinkedHashSet<String>()
 
         fun offer(word: String): Boolean {
