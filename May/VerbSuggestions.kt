@@ -519,6 +519,7 @@ object VerbSuggestions {
      * صيغ «انـ» لفعل أصلي واحد، دون أي تكرار.
      * لا تعمل إلا للأفعال المدرجة في قائمة القبول الخاصة بمجموعتها.
      */
+    /** دالة انـ: ان + الفعل مع ضمائر الفاعل وبدونها، للمعينة فقط، مثل انكسر وانكسرت وانكسروا. */
     @JvmStatic
     fun suggestInForms(verb: String): List<String> {
         if (verb.startsWith("ان")) return emptyList()
@@ -533,6 +534,7 @@ object VerbSuggestions {
     }
 
     /** تصريفات فعل واحد، مولّدة عبر دالة مجموعته، دون تكرار. */
+    /** صيغ الفعل الأساسية: الماضي بضمائر الفاعل، وانـ للمعينة، والأمر، دون تكرار صيغة مطابقة سابقة. */
     @JvmStatic
     fun suggestVerbForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -578,6 +580,7 @@ object VerbSuggestions {
      * الأولى (اكتب، اكتبوا)، وأنتِ الألف + الجذر + الياء (اكتبي،
      * لا اكتبتي). لا مثنى.
      */
+    /** الأمر للمذكر والمؤنث والجمع، مثل اكتب واكتبي واكتبوا، وما لا أمر مستخدم له يرجع فارغاً. */
     @JvmStatic
     fun suggestImperativeForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
@@ -740,6 +743,7 @@ object VerbSuggestions {
      * مثل قتلني وقتلتني وقتلتوني. الصيغ مولّدة عبر دالة مجموعة الفعل
      * نفسها، ولا تعمل إلا لأفعال قائمة قبول المفعول به في مجموعتها.
      */
+    /** الماضي + ضمير فاعل + ضمير مفعول به، للمتعدية المعينة فقط، مثل قتلني وقتلتني وقتلتوني. */
     @JvmStatic
     fun suggestObjectForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -787,6 +791,7 @@ object VerbSuggestions {
      * مثل اقتلني واقتليها واقتلوه. قائمة القبول نفسها،
      * فليست لكل الأفعال، والأمر مولّد عبر دالة الأمر نفسها.
      */
+    /** الأمر + ضمير مفعول به مباشرة، للمعينة فقط، مثل اقتلني واقتليها واقتلوه. */
     @JvmStatic
     fun suggestImperativeObjectForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -939,6 +944,7 @@ object VerbSuggestions {
      * دون نون، نحن نـ، هم يـ + وا، أنتم تـ + وا، بألف الوقاية
      * ودون نون: يكتبوا وتكتبوا وتكتبي.
      */
+    /** المضارع بضمائر الفاعل: ي وت وأ ون، وياء أنتِ ووا هم وأنتم بلا نون، مثل يكتب وتكتبي ويكتبوا. */
     @JvmStatic
     fun suggestPresentForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -953,6 +959,7 @@ object VerbSuggestions {
      * قائمة قبول المفعول به نفسها، طالما يقبل الفعل مفعولاً به،
      * وألف وا تحذف قبل المفعول به كما في الماضي والأمر.
      */
+    /** المضارع + ضمير مفعول به، للمعينة فقط، مثل يقتلني وتقتليني وتقتلوهم. */
     @JvmStatic
     fun suggestPresentObjectForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -990,6 +997,7 @@ object VerbSuggestions {
             subject to baForm
         }
 
+    /** قسم عام: الباء وحدها لهجة عربية عامة قبل المضارع لكل الأفعال، بيكتب وبكتب، وتحذف همزة أنا. */
     @JvmStatic
     fun suggestGeneralBaPresentForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -1004,6 +1012,7 @@ object VerbSuggestions {
      * للأفعال المعينة التي تقبل مفعولاً به فقط، بقائمة القبول نفسها،
      * وألف وا تحذف قبل المفعول به كما في المضارع وحده.
      */
+    /** قسم عام: الباء + المضارع + ضمير مفعول به، للمعينة فقط، مثل بيقتلني وبتقتليني. */
     @JvmStatic
     fun suggestGeneralBaPresentObjectForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -1089,6 +1098,7 @@ object VerbSuggestions {
             prefixed?.let { subject to it }
         }
 
+    /** سابقة لهجية ملتصقة قبل المضارع على حسب قسم دولتها: شا وبا وع وك وغ وه وح ودا وس. */
     @JvmStatic
     fun suggestDialectPrefixPresentForms(prefix: String, verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -1100,6 +1110,7 @@ object VerbSuggestions {
         return result.toList()
     }
 
+    /** سابقة لهجية + المضارع + ضمير مفعول به، للمعينة فقط، مثل شايقتلني وحيقتلني وكيقتلني. */
     @JvmStatic
     fun suggestDialectPrefixPresentObjectForms(
         prefix: String,
@@ -1128,6 +1139,7 @@ object VerbSuggestions {
     private fun negationForm(base: String): String =
         "ما" + (if (base.endsWith("وا")) base.dropLast(1) else base) + "ش"
 
+    /** نفي ما...ش متصلاً: يمنياً مايكتبش، ومصرياً مبيكتبش، وماضياً ماكتبش عند الاثنين. */
     @JvmStatic
     fun suggestMaShinNegationForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -1174,6 +1186,7 @@ object VerbSuggestions {
     }
 
     /** نفي ما...ش مع المفعول به، للمعينة فقط: ماقتلنيش ومايقتلنيش ومبيقتلنيش. */
+    /** نفي ما...ش مع ضمير مفعول به، للمعينة فقط، مثل ماقتلنيش ومايقتلنيش ومبيقتلنيش. */
     @JvmStatic
     fun suggestMaShinNegationObjectForms(verb: String): List<String> {
         val group = findGroup(verb) ?: return emptyList()
@@ -1211,6 +1224,7 @@ object VerbSuggestions {
      * الشين ليست فرضاً، فهذه دالة ثانية بجانب ما...ش،
      * تقبل الفعل وحده وتقبل المفعول به للمعينة فقط.
      */
+    /** قسم اليمنية: نفي ما وحدها بدون الشين، الميم والألف وبعدهما الفعل فقط، ماكتب ومايكتب. */
     @JvmStatic
     fun suggestYemeniMaNegationForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
@@ -1224,6 +1238,7 @@ object VerbSuggestions {
     }
 
     /** نفي ما وحدها مع المفعول به، للمعينة فقط: ماقتلني ومايقتلني. */
+    /** قسم اليمنية: ما وحدها + الفعل + ضمير مفعول به، للمعينة فقط، مثل ماقتلني ومايقتلني. */
     @JvmStatic
     fun suggestYemeniMaNegationObjectForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
@@ -1241,6 +1256,7 @@ object VerbSuggestions {
      * بعملش بمعنى ما بعمل، لكل الأنواع ما دامت مستخدمة بالشكل الصحيح،
      * وبنامش الألف تبقى لا تحذف، وبمشيش الياء تبقى.
      */
+    /** قسم الفلسطينية: النفي بالشين وحدها بعد باء المضارع لكل الأنواع المستعملة بالشكل الصحيح، بعملش وبقولش وبنامش وبمشيش. */
     @JvmStatic
     fun suggestPalestinianShinNegationForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
@@ -1253,6 +1269,7 @@ object VerbSuggestions {
     }
 
     /** نفي الفلسطينية بالشين مع المفعول به، للمعينة فقط: بقتلنيش. */
+    /** قسم الفلسطينية: باء المضارع + ضمير مفعول به + الشين، للمعينة فقط، مثل بقتلنيش وبيقتلنيش. */
     @JvmStatic
     fun suggestPalestinianShinNegationObjectForms(verb: String): List<String> {
         val result = LinkedHashSet<String>()
@@ -1264,30 +1281,39 @@ object VerbSuggestions {
 
 
     // تسميات إنجليزية متعلقة بكل دولة وقسمها.
+    /** قسم اليمنية: شا للمستقبل، شايكتب وشاأكتب لأنا بالهمزة. */
     @JvmStatic
     fun suggestYemeniShaPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("شا", verb)
+    /** قسم اليمنية: با للمستقبل، بايكتب وباأكتب لأنا بالهمزة. */
     @JvmStatic
     fun suggestYemeniBaPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("با", verb)
+    /** قسم اليمنية: ع للجاري، عيكتب، ولا تأتي مع أنا فلا ععمل. */
     @JvmStatic
     fun suggestYemeniAinPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("ع", verb)
+    /** قسم الجزائر والمغرب: ك للمعتاد، كيكتب وكنكتب لأنا وكنكتبوا لنحن. */
     @JvmStatic
     fun suggestAlgeriaMoroccoKafPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("ك", verb)
+    /** قسم الجزائر والمغرب: غ للمستقبل، غيكتب وغنكتب لأنا وغنكتبوا لنحن. */
     @JvmStatic
     fun suggestAlgeriaMoroccoGhainPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("غ", verb)
+    /** قسم مصر والسودان: ه للمستقبل، هيكتب وهكتب لأنا. */
     @JvmStatic
     fun suggestEgyptSudanHaPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("ه", verb)
+    /** قسم الخليج: ح للمستقبل، حيكتب وحكتب لأنا. */
     @JvmStatic
     fun suggestGulfHaPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("ح", verb)
+    /** قسم العراقية: دا للجاري ملتصقة، دايكتب ودااكتب لأنا، والكلمة المنفصلة لا تضاف. */
     @JvmStatic
     fun suggestIraqiDaPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("دا", verb)
+    /** قسم عام: س فصحى للمستقبل، سيكتب وسأكتب لأنا بالهمزة. */
     @JvmStatic
     fun suggestFushaSeenPresentForms(verb: String) =
         suggestDialectPrefixPresentForms("س", verb)
@@ -1299,6 +1325,7 @@ object VerbSuggestions {
      * نمر على الأصول، ونولّد عبر الدوال ما يلزم فقط، ونتوقف فور بلوغ
      * الحد المطلوب. الحد الافتراضي خمسة اقتراحات لتخفيف الضغط والكمية.
      */
+    /** اقتراحات أثناء الكتابة من كل الدوال والأقسام، مرتبة ومصفاة من التكرار، وبحد أقصى يحدده المستدعي. */
     @JvmStatic
     fun suggestVerbCandidates(prefix: String, limit: Int = 5): List<String> {
         val typed = prefix.trim()
