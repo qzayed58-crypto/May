@@ -614,13 +614,30 @@ object VerbSuggestions {
             Group.HOLLOW -> {
                 // فرز الأجوف: قسم الياء وقسم الواو وقسم حذف الألف.
                 // أنت بصيغة التحويل، وأنتِ بالياء، وأنتم بالواو والألف.
-                val yaa = setOf("باع","بان","قاس","صاح","عاش","زاد","سال","فاض","طار","مال","ضاق","حار","جار","حام","صان","حاز","خاب","طاب","شاب","هان","لان","هاج","فاح","تاه","نال","خاط","زاغ","هاب","عاب","زاح","ساح","غار","غاظ","صاع","جاب","سار","ساب","صار","غاب")
+                val yaa = setOf("باع","بان","قاس","صاح","عاش","زاد","سال","فاض","طار","مال","ضاق","حار","جار","حام","صان","حاز","خاب","طاب","شاب","هان","لان","هاج","فاح","تاه","نال","خاط","زاغ","هاب","عاب","زاح","ساح","غار","غاظ","صاع","جاب","سار","ساب","صار","غاب","بات","شاخ")
                 val waw = setOf("قال","قام","فاز","شاف","ذاب","زار","صام","عاد","ساق","طال","تاب","دار","ثار","فاق","طاف","غاص","خان","عاف","قاد","داس","راح","باس","لام","عام")
                 if (verb == "نام" || verb == "خاف") {
                     // حذف الألف لأنت، والألف نفسها لأنتِ وأنتم.
                     result.add(if (verb == "نام") "نم" else "خف")
                     result.add(verb + "ي")
                     result.add(verb + "وا")
+                    return result.toList()
+                }
+                val longStems = mapOf(
+                    "استجاب" to "ستجيب", "استراح" to "ستريح",
+                    "انحاز" to "نحاز", "استفاد" to "ستفيد",
+                    "انضاف" to "نضاف", "اشتاق" to "شتاق",
+                    "اعتاد" to "عتاد", "انهار" to "نهار",
+                    "استقال" to "ستقيل", "احتال" to "حتال",
+                    "احتار" to "حتار", "انباع" to "نباع",
+                    "اتقال" to "تقال"
+                )
+                longStems[verb]?.let { stem ->
+                    // استراح -> استرح، استريحي، استريحوا.
+                    val shortStem = stem.replace("ي", "").replace("ا", "")
+                    result.add("ا" + shortStem)
+                    result.add("ا" + stem + "ي")
+                    result.add("ا" + stem + "وا")
                     return result.toList()
                 }
                 if (verb.length == 4 && verb.startsWith("أ") && verb[2] == 'ا') {
@@ -864,6 +881,45 @@ object VerbSuggestions {
         }
     }
 
+
+    /**
+     * صيغ المضارع بفاعليها، مع قاعدتي الآخر:
+     * - المنتهي بياء: أنتِ تخلّي لا تخلّيي، وهم يخلّوا لا يخلّيوا.
+     * - المنتهي بهمزة: أنتِ تجيئي، وهم يجيئوا.
+     */
+    private fun presentSubjectForms(stem: String): List<Pair<String, String>> {
+        val anti: String
+        val hum: String
+        val antu: String
+        when {
+            stem.endsWith('ي') -> {
+                anti = "ت" + stem
+                hum = "ي" + stem.dropLast(1) + "وا"
+                antu = "ت" + stem.dropLast(1) + "وا"
+            }
+            stem.endsWith('ء') -> {
+                val hamzaStem = stem.dropLast(1) + "ئ"
+                anti = "ت" + hamzaStem + "ي"
+                hum = "ي" + hamzaStem + "وا"
+                antu = "ت" + hamzaStem + "وا"
+            }
+            else -> {
+                anti = "ت" + stem + "ي"
+                hum = "ي" + stem + "وا"
+                antu = "ت" + stem + "وا"
+            }
+        }
+        return listOf(
+            "presentHuwa" to "ي" + stem,
+            "presentHiya" to "ت" + stem,
+            "presentAna" to "أ" + stem,
+            "presentAnti" to anti,
+            "presentNa" to "ن" + stem,
+            "presentHum" to hum,
+            "presentAntu" to antu
+        )
+    }
+
     /**
      * المضارع بضمائره: هو يـ، هي تـ، أنا أـ، أنت تـ، أنتِ تـ + ي
      * دون نون، نحن نـ، هم يـ + وا، أنتم تـ + وا، بألف الوقاية
@@ -874,13 +930,7 @@ object VerbSuggestions {
         val group = findGroup(verb) ?: return emptyList()
         val stem = presentStem(group, verb) ?: return emptyList()
         val result = LinkedHashSet<String>()
-        result.add("ي" + stem)
-        result.add("ت" + stem)
-        result.add("أ" + stem)
-        result.add("ت" + stem + "ي")
-        result.add("ن" + stem)
-        result.add("ي" + stem + "وا")
-        result.add("ت" + stem + "وا")
+        for ((_, form) in presentSubjectForms(stem)) result.add(form)
         return result.toList()
     }
 
@@ -894,15 +944,7 @@ object VerbSuggestions {
         val group = findGroup(verb) ?: return emptyList()
         if (!objectEligible(group, verb)) return emptyList()
         val stem = presentStem(group, verb) ?: return emptyList()
-        val subjectForms = listOf(
-            "presentHuwa" to "ي" + stem,
-            "presentHiya" to "ت" + stem,
-            "presentAna" to "أ" + stem,
-            "presentAnti" to "ت" + stem + "ي",
-            "presentNa" to "ن" + stem,
-            "presentHum" to "ي" + stem + "وا",
-            "presentAntu" to "ت" + stem + "وا"
-        )
+        val subjectForms = presentSubjectForms(stem)
         val result = LinkedHashSet<String>()
         for ((subject, base) in subjectForms) {
             for (objectPronoun in objectPronouns) {
