@@ -16,9 +16,40 @@ package com.yaman.keyboard.ime
  * الاسم والفعل في نفس الوقت والتصريف منه: water ماء وتولّد waters
  * عندما تكون فعلاً، وfriend صديق وتولّد friended بمعنى أضاف صديقاً
  * في التواصل. أما ما فعله هامشي أو قاموسي فقط فيبقى اسماً.
+ * ============================================================
+ * ENGLISH MORPHOLOGY — قواعد العمل لمن يعمل على هذا الملف
+ * ============================================================
+ * 1) الحد الأقصى عشرة آلاف كلمة مصنفة، والهدف العملي خمسة آلاف جذر؛
+ *    تُضاف الكلمات بأهميتها وشيوعها، الأهم أولاً.
+ * 2) الأصل وحده في القائمة، والمشتق بأي لاحقة تولّده الدالة ولا يوضع
+ *    أصلاً مستقلاً: depress تولّد depressed، وdisgust تولّد disgusting،
+ *    وwonder تولّد wonderful.
+ * 3) المنتهية بـ e في الماضي المنتظم تأخذ d فقط: love تصير loved
+ *    (أي نحذف e ونضيف ed).
+ * 4) الكلمة التي تصلح اسماً وفعلاً بنفس اللفظ توضع فعلاً إن كان فعلها
+ *    شائعاً مستعملاً فعلاً، فالأصل الاسم والفعل معاً والتصريف منه:
+ *    water تولّد waters. وما فعله هامشي أو قاموسي فقط يبقى اسماً:
+ *    mother وspoon وsun.
+ * 5) المستعمل فعلاً فقط: كل كلمة في دوالها التي تقبلها وتُستخدم فيها
+ *    في الكلام الحقيقي، لا مجرد صيغة صحيحة في القاموس. تُفحص كل كلمة
+ *    على حدة قبل إضافتها، وتُحذف من أي دالة لا تصح لها.
+ * 6) الأفعال غير المنتظمة بلا ed: go وhave وbe وcome وstand وdrink.
+ * 7) الصفات الطويلة بلا er/est، فهي تأخذ more/most وهي كلمتان منفصلتان
+ *    لا تدخلان هنا؛ er/est للقصيرة القابلة للتفضيل فقط.
+ * 8) الأسماء غير المعدودة وغير منتظمة الجمع بلا دالة جمع.
+ * 9) كل صيغة ملتصقة كلمة واحدة؛ لا سوابق أو لواحق منفصلة ككلمة وحدها،
+ *    وأدوات التعريف والتنكير كلمات عادية لا دوال لها.
+ * 10) الاقتراحات: سبع صيغ كحد أقصى، ولا تُقترح صيغة كتب المستخدم أقل
+ *     من 30% منها، والكلمات التي استعملها المستخدم تأتي أولاً.
+ * 11) أسماء الدوال إنجليزية معبّرة تُفهم من الاسم، ولكل قسم ودالة عنوان
+ *     إنجليزي ووصف عربي في ملاحظة داخل الكود.
  */
 internal object EnglishMorphology {
 
+    // ------------------------------------------------------------
+    // SECTION 1: VERBS
+    // قسم الأفعال: أصول الأفعال، وتشمل ما يصلح اسماً وفعلاً بنفس اللفظ وفعله مستعمل فعلاً.
+    // ------------------------------------------------------------
     // ===== قسم الأفعال =====
     // أفعال تقبل s الغائب وing. غير المنتظمة منها لا تأخذ ed.
     private val verbs = listOf(
@@ -202,6 +233,10 @@ internal object EnglishMorphology {
         "wrinkle", "yank", "yearn", "zigzag",
     ).distinct()
 
+    // ------------------------------------------------------------
+    // Regular verbs for past -ed
+    // الأفعال المنتظمة وحدها لماضي ed؛ غير المنتظمة خارجها فلا تخرج صيغة خاطئة.
+    // ------------------------------------------------------------
     // أفعال منتظمة وحدها لماضي ed.
     private val regularVerbs = setOf(
         "walk", "study", "play", "watch", "wash", "fix", "work", "live",
@@ -365,6 +400,10 @@ internal object EnglishMorphology {
         "zigzag",
     )
 
+    // ------------------------------------------------------------
+    // Verbs taking re- prefix
+    // أفعال تقبل سابقة الإعادة re وتُستخدم بها فعلاً.
+    // ------------------------------------------------------------
     // أفعال تقبل re الإعادة وتُستخدم بها.
     private val reVerbs = setOf(
         "write", "read", "build", "do", "make", "take", "use", "play",
@@ -392,6 +431,10 @@ internal object EnglishMorphology {
         "target", "toast", "trim",
     )
 
+    // ------------------------------------------------------------
+    // Verbs taking -able suffix
+    // أفعال تقبل لاحقة القابلية able وتُستخدم بها فعلاً.
+    // ------------------------------------------------------------
     // أفعال تقبل able القابلية وتُستخدم بها.
     private val ableVerbs = setOf(
         "read", "write", "use", "love", "move", "accept", "avoid", "believe",
@@ -411,6 +454,10 @@ internal object EnglishMorphology {
         "rotate", "tame", "target", "tilt", "tow", "unfold", "veto",
     )
 
+    // ------------------------------------------------------------
+    // Verbs taking agent -er suffix
+    // أفعال اسم فاعلها بلاحقة er ويُستخدم فعلاً.
+    // ------------------------------------------------------------
     // أفعال اسم فاعلها بـ er ويُستخدم.
     private val agentErVerbs = setOf(
         "teach", "write", "drive", "dance", "run", "swim", "read", "learn",
@@ -441,6 +488,10 @@ internal object EnglishMorphology {
         "trim",
     )
 
+    // ------------------------------------------------------------
+    // SECTION 2: COUNTABLE NOUNS
+    // قسم الأسماء المعدودة: للجمع والملكية فقط، وغير المعدود وغير منتظم الجمع خارجها.
+    // ------------------------------------------------------------
     // ===== قسم الأسماء المعدودة =====
     // للجمع والملكية فقط؛ ما يصلح فعلاً بنفس اللفظ نُقل إلى الأفعال.
     // غير المعدود وغير المنتظم الجمع خارجها.
@@ -521,6 +572,10 @@ internal object EnglishMorphology {
         "routine", "salary", "sale", "fright", "insight", "talent",
     )
 
+    // ------------------------------------------------------------
+    // Uncountable and irregular-plural nouns
+    // أسماء غير معدودة أو جمعها غير منتظم: أصول بلا دالة جمع.
+    // ------------------------------------------------------------
     // أسماء غير معدودة أو جمعها غير منتظم: أصول بلا دالة جمع.
     private val plainNouns = listOf(
         "worth", "deer", "maximum", "medium", "minimum", "potential", "hair", "faith",
@@ -544,6 +599,10 @@ internal object EnglishMorphology {
         "remorse", "tact",
     )
 
+    // ------------------------------------------------------------
+    // Nouns taking -ful suffix
+    // أسماء تقبل لاحقة ful وتُستخدم بها فعلاً.
+    // ------------------------------------------------------------
     // أسماء تقبل ful وless أو أحدهما وتُستخدم به.
     private val fulNouns = setOf(
         "beauty", "hope", "care", "help", "use", "wonder", "power", "thank",
@@ -556,6 +615,10 @@ internal object EnglishMorphology {
         "prayer", "pride", "will", "law",
         "fright", "insight", "remorse", "tact",
     )
+    // ------------------------------------------------------------
+    // Nouns taking -less suffix
+    // أسماء تقبل لاحقة less وتُستخدم بها فعلاً.
+    // ------------------------------------------------------------
     private val lessNouns = setOf(
         "hope", "care", "help", "use", "power", "pain", "home", "job",
         "meaning", "purpose", "shame", "taste", "thought", "value", "weight", "wire",
@@ -579,6 +642,10 @@ internal object EnglishMorphology {
         "guilt", "remorse", "tact", "talent",
     )
 
+    // ------------------------------------------------------------
+    // SECTION 3: ADJECTIVES
+    // قسم الصفات: أصول الصفات، وكل صفة في دوالها التي تقبلها وتُستخدم فيها فقط.
+    // ------------------------------------------------------------
     // ===== قسم الصفات =====
     // صفات قصيرة قابلة للتفضيل بـ er/est.
     private val gradableAdjectives = listOf(
@@ -695,6 +762,10 @@ internal object EnglishMorphology {
         "offline", "mobile", "waterproof", "everyday",
     ).distinct()
 
+    // ------------------------------------------------------------
+    // Adjectives taking comparative -er and superlative -est
+    // صفات قصيرة قابلة للتفضيل بـ er وest فقط؛ الطويلة بلا تفضيل ملتصق.
+    // ------------------------------------------------------------
     // صفات التفضيل بـ er/est فقط، لا الطويلة التي تأخذ more/most.
     private val erEstAdjectives = setOf(
         "big", "small", "happy", "quick", "slow", "fast", "easy", "hard",
@@ -733,6 +804,10 @@ internal object EnglishMorphology {
         "pushy", "fussy", "picky", "choosy", "needy", "clingy", "chatty",
     )
 
+    // ------------------------------------------------------------
+    // Adjectives taking adverb -ly suffix
+    // صفات تقبل لاحقة ly ظرفاً وتُستخدم بها فعلاً.
+    // ------------------------------------------------------------
     // صفات تقبل ly ظرفاً وتُستخدم به.
     private val lyAdjectives = setOf(
         "quick", "happy", "slow", "easy", "sad", "angry", "healthy", "lucky",
@@ -810,6 +885,10 @@ internal object EnglishMorphology {
         "sarcastic", "comical", "hilarious", "theatrical", "poetic", "sentimental", "nostalgic", "dynamic",
     )
 
+    // ------------------------------------------------------------
+    // Adjectives taking -ness noun suffix
+    // صفات تقبل لاحقة ness مصدراً وتُستخدم بها فعلاً.
+    // ------------------------------------------------------------
     // صفات تقبل ness مصدراً وتُستخدم به.
     private val nessAdjectives = setOf(
         "happy", "sad", "kind", "dark", "weak", "ready", "busy", "easy",
@@ -871,6 +950,10 @@ internal object EnglishMorphology {
         "clingy", "possessive", "homesick", "chatty", "hilarious",
     )
 
+    // ------------------------------------------------------------
+    // Adjectives taking un- negative prefix
+    // صفات تقبل سابقة النفي un وتُستخدم بها فعلاً.
+    // ------------------------------------------------------------
     // صفات تقبل un النفي وتُستخدم بها.
     private val unAdjectives = setOf(
         "happy", "able", "aware", "certain", "clear", "common", "conscious", "fair",
@@ -887,6 +970,10 @@ internal object EnglishMorphology {
         "poetic", "sentimental",
     )
 
+    // ------------------------------------------------------------
+    // SECTION 4: SPELLING HELPERS — consonant doubling bases
+    // قسم مساعدات الإملاء: أصول تضاعف حرفها الأخير قبل ing وed وer وest حيث يصح.
+    // ------------------------------------------------------------
     private val doublingBases = setOf(
         "run", "swim", "stop", "plan", "sit", "get", "put", "cut",
         "big", "hot", "sad", "fat", "thin", "wet", "red", "begin", "forget", "prefer",
@@ -904,15 +991,35 @@ internal object EnglishMorphology {
         "tag", "trim", "upset", "zigzag", "babysit", "fulfil",
     )
 
+    // ------------------------------------------------------------
+    // Helper: consonant + y ending check
+    // مساعدة إملائية: هل تنتهي الكلمة بحرف ساكن ثم y، فتتحول y إلى i.
+    // ------------------------------------------------------------
     private fun endsConsonantY(word: String): Boolean =
         word.length >= 2 && word.endsWith('y') && word[word.length - 2] !in "aeiou"
 
+    // ------------------------------------------------------------
+    // Helper: double the final consonant
+    // مساعدة إملائية: مضاعفة الحرف الأخير للأصول المعينة فقط.
+    // ------------------------------------------------------------
     private fun doubled(word: String): String =
         if (word in doublingBases && word.last() !in "aeiouwxy") word + word.last() else word
 
+    // ------------------------------------------------------------
+    // SECTION 5: MORPHOLOGY FUNCTIONS
+    // قسم الدوال الصرفية: كل دالة تولّد صيغة ملتصقة كلمة واحدة، واسمها الإنجليزي معبّر ووصفها بالعربية.
+    // ------------------------------------------------------------
+    // ------------------------------------------------------------
+    // Function: englishPluralSForm — plural s/es/ies
+    // دالة جمع الأسماء المعدودة.
+    // ------------------------------------------------------------
     /** دالة الجمع بـ s وes وies: city تصير cities وbox تصير boxes. */
     fun englishPluralSForm(noun: String): String = addEnglishS(noun)
 
+    // ------------------------------------------------------------
+    // Function: englishThirdPersonSForm — third-person s/es/ies
+    // دالة صيغة الغائب للأفعال.
+    // ------------------------------------------------------------
     /** دالة الغائب بـ s وes وies: study تصير studies وwatch تصير watches. */
     fun englishThirdPersonSForm(verb: String): String = when (verb) {
         "have" -> "has"
@@ -922,6 +1029,10 @@ internal object EnglishMorphology {
         else -> addEnglishS(verb)
     }
 
+    // ------------------------------------------------------------
+    // Helper: addEnglishS — shared s/es/ies spelling
+    // مساعدة إملائية مشتركة لإضافة s وes وies وتحويل f/fe إلى ves حيث يصح.
+    // ------------------------------------------------------------
     private fun addEnglishS(word: String): String = when {
         endsConsonantY(word) -> word.dropLast(1) + "ies"
         word.endsWith("s") || word.endsWith("x") || word.endsWith("z") ||
@@ -933,6 +1044,10 @@ internal object EnglishMorphology {
         else -> word + "s"
     }
 
+    // ------------------------------------------------------------
+    // Function: englishIngForm — -ing form
+    // دالة صيغة ing مع حذف e ومضاعفة الحرف حيث يصح.
+    // ------------------------------------------------------------
     /** دالة ing مع حذف e ومضاعفة الحرف: write تصير writing وrun تصير running وbe تصير being. */
     fun englishIngForm(verb: String): String = when {
         verb == "be" -> "being"
@@ -944,6 +1059,10 @@ internal object EnglishMorphology {
         else -> doubled(verb) + "ing"
     }
 
+    // ------------------------------------------------------------
+    // Function: englishRegularPastEdForm — regular past -ed
+    // دالة الماضي المنتظم؛ المنتهية بـ e تأخذ d فقط، وغير المنتظمة لا تدخلها.
+    // ------------------------------------------------------------
     /** دالة الماضي المنتظم بـ ed: walk تصير walked وstudy تصير studied وstop تصير stopped. */
     fun englishRegularPastEdForm(verb: String): String = when {
         verb.endsWith("c") -> verb + "ked"
@@ -952,6 +1071,10 @@ internal object EnglishMorphology {
         else -> doubled(verb) + "ed"
     }
 
+    // ------------------------------------------------------------
+    // Function: englishComparativeErForm — comparative -er
+    // دالة التفضيل للصفات القصيرة المعينة فقط.
+    // ------------------------------------------------------------
     /** دالة التفضيل بـ er للصفات المعينة: big تصير bigger وhappy تصير happier. */
     fun englishComparativeErForm(adjective: String): String = when {
         endsConsonantY(adjective) -> adjective.dropLast(1) + "ier"
@@ -959,6 +1082,10 @@ internal object EnglishMorphology {
         else -> doubled(adjective) + "er"
     }
 
+    // ------------------------------------------------------------
+    // Function: englishSuperlativeEstForm — superlative -est
+    // دالة الأعلى للصفات القصيرة المعينة فقط.
+    // ------------------------------------------------------------
     /** دالة الأعلى بـ est للصفات المعينة: big تصير biggest وhappy تصير happiest. */
     fun englishSuperlativeEstForm(adjective: String): String = when {
         endsConsonantY(adjective) -> adjective.dropLast(1) + "iest"
@@ -966,6 +1093,10 @@ internal object EnglishMorphology {
         else -> doubled(adjective) + "est"
     }
 
+    // ------------------------------------------------------------
+    // Function: englishAdverbLyForm — adverb -ly
+    // دالة الظرف بلاحقة ly للصفات المعينة.
+    // ------------------------------------------------------------
     /** دالة الظرف بـ ly: quick تصير quickly وhappy تصير happily وgentle تصير gently. */
     fun englishAdverbLyForm(adjective: String): String = when (adjective) {
         "true" -> "truly"
@@ -982,19 +1113,39 @@ internal object EnglishMorphology {
         }
     }
 
+    // ------------------------------------------------------------
+    // Function: englishPossessiveApostropheSForm — possessive 's
+    // دالة الملكية الملتصقة للأسماء المعدودة.
+    // ------------------------------------------------------------
     /** دالة الملكية بـ 's ملتصقة: book تصير book's وcity تصير city's. */
     fun englishPossessiveApostropheSForm(noun: String): String = noun + "'s"
 
+    // ------------------------------------------------------------
+    // Function: englishUnPrefixForm — un- negative prefix
+    // دالة النفي بسابقة un للصفات المعينة.
+    // ------------------------------------------------------------
     /** دالة النفي بـ un ملتصقة: happy تصير unhappy. */
     fun englishUnPrefixForm(adjective: String): String = "un" + adjective
 
+    // ------------------------------------------------------------
+    // Function: englishRePrefixForm — re- prefix
+    // دالة الإعادة بسابقة re للأفعال المعينة.
+    // ------------------------------------------------------------
     /** دالة الإعادة بـ re ملتصقة: write تصير rewrite. */
     fun englishRePrefixForm(verb: String): String = "re" + verb
 
+    // ------------------------------------------------------------
+    // Function: englishNessNounForm — -ness noun
+    // دالة المصدر بلاحقة ness للصفات المعينة.
+    // ------------------------------------------------------------
     /** دالة المصدر بـ ness: happy تصير happiness. */
     fun englishNessNounForm(adjective: String): String =
         if (endsConsonantY(adjective)) adjective.dropLast(1) + "iness" else adjective + "ness"
 
+    // ------------------------------------------------------------
+    // Function: englishAgentErNounForm — agent -er noun
+    // دالة اسم الفاعل بلاحقة er للأفعال المعينة.
+    // ------------------------------------------------------------
     /** دالة اسم الفاعل بـ er: teach تصير teacher وrun تصير runner. */
     fun englishAgentErNounForm(verb: String): String = when {
         endsConsonantY(verb) -> verb.dropLast(1) + "ier"
@@ -1002,13 +1153,25 @@ internal object EnglishMorphology {
         else -> doubled(verb) + "er"
     }
 
+    // ------------------------------------------------------------
+    // Function: englishFulAdjectiveForm — -ful adjective
+    // دالة الصفة بلاحقة ful للأسماء المعينة.
+    // ------------------------------------------------------------
     /** دالة الصفة بـ ful: beauty تصير beautiful وhope تصير hopeful. */
     fun englishFulAdjectiveForm(noun: String): String =
         if (endsConsonantY(noun)) noun.dropLast(1) + "iful" else noun + "ful"
 
+    // ------------------------------------------------------------
+    // Function: englishLessAdjectiveForm — -less adjective
+    // دالة الصفة بلاحقة less للأسماء المعينة.
+    // ------------------------------------------------------------
     /** دالة الصفة بـ less: hope تصير hopeless. */
     fun englishLessAdjectiveForm(noun: String): String = noun + "less"
 
+    // ------------------------------------------------------------
+    // Function: englishAbleAdjectiveForm — -able adjective
+    // دالة القابلية بلاحقة able للأفعال المعينة.
+    // ------------------------------------------------------------
     /** دالة القابلية بـ able: read تصير readable وrely تصير reliable. */
     fun englishAbleAdjectiveForm(verb: String): String = when (verb) {
         "change" -> "changeable"
@@ -1023,6 +1186,10 @@ internal object EnglishMorphology {
         }
     }
 
+    // ------------------------------------------------------------
+    // Function: englishFormsOf — all forms of one word
+    // كل صيغ كلمة واحدة بدوالها المناسبة، للفحص والعرض.
+    // ------------------------------------------------------------
     /** كل صيغ كلمة واحدة بدوالها المناسبة، للفحص والعرض. */
     fun englishFormsOf(word: String): List<Pair<String, String>> {
         val forms = mutableListOf<Pair<String, String>>()
@@ -1065,14 +1232,26 @@ internal object EnglishMorphology {
         return forms.distinctBy { it.second }
     }
 
+    // ------------------------------------------------------------
+    // Function: englishFirstClassifiedWords — first classified words
+    // أول الكلمات المصنفة بترتيب أقسامها، للعرض.
+    // ------------------------------------------------------------
     /** أول الكلمات المصنفة بترتيب أقسامها، للعرض على المستخدم. */
     fun englishFirstClassifiedWords(count: Int): List<String> =
         (verbs + countableNouns + plainNouns + gradableAdjectives).distinct().take(count)
 
+    // ------------------------------------------------------------
+    // Function: englishClassifiedWordCount — classified word count
+    // عدد الكلمات المصنفة المتميزة في كل الأقسام.
+    // ------------------------------------------------------------
     fun englishClassifiedWordCount(): Int =
         (verbs + countableNouns + plainNouns + gradableAdjectives + fulNouns + lessNouns +
             nessAdjectives + unAdjectives).distinct().size
 
+    // ------------------------------------------------------------
+    // All generated forms cache
+    // كل الصيغ المولدة من كل الأصول، بلا تكرار، لبحث الاقتراحات.
+    // ------------------------------------------------------------
     private val allForms: List<String> by lazy {
         (verbs + countableNouns + plainNouns + gradableAdjectives + fulNouns + lessNouns +
             nessAdjectives + unAdjectives).distinct()
@@ -1080,6 +1259,10 @@ internal object EnglishMorphology {
             .distinct()
     }
 
+    // ------------------------------------------------------------
+    // SECTION 6: SUGGESTION CANDIDATES — englishMorphologyCandidates
+    // قسم مرشحات الاقتراحات: سبع صيغ كحد أقصى يعيّنه المستدعي، وقاعدة 30% مطبقة هنا.
+    // ------------------------------------------------------------
     /**
      * مرشحات الدوال لما كتبه المستخدم: صيغ ملتصقة كلمة واحدة تبدأ بالمكتوب،
      * وقاعدة 30% مطبقة هنا فلا تُقترح صيغة كتب أقل من 30% منها.
