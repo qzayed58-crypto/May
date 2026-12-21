@@ -47,6 +47,11 @@ package com.yaman.keyboard.ime
  *     وal/ical وy وize/ify وance/ence/ancy/ency، ومشتقاتها لا توضع
  *     أصولاً مستقلة بل تولّدها الدالة، والصيغة الثانية تولّد من الأولى
  *     مثل nation ثم national ثم nationality.
+ * 13) لا كلمة متطابقة حرفياً في مكانين: كل أصل في قسم جذري واحد فقط،
+ *     وما يصلح فعلاً أو اسماً وصفة معاً يوضع مرة واحدة في قسم الفعل أو
+ *     الاسم وتبقى صيغه الوصفية من قوائم دوالها، وإزالة التكرار في
+ *     المرشحات قبل قاعدة 30% وقبل حد السبعة، فلا تُقترح كلمة مرتين
+ *     ضمن السبعة أبداً. وما اختلف بعلامة الملكية فهو مختلف.
  */
 internal object EnglishMorphology {
 
@@ -733,7 +738,7 @@ internal object EnglishMorphology {
         "needle", "handbag", "scarf", "sandal", "slipper", "bracelet", "earring", "pearl",
         "violin", "trumpet", "headphone", "microphone", "bulb", "lorry", "subway", "railway",
         "helicopter", "motorcycle", "pavement", "sidewalk", "pub", "cliff", "jungle", "waterfall",
-    )
+    ).distinct()
 
     // ------------------------------------------------------------
     // Uncountable and irregular-plural nouns
@@ -764,7 +769,7 @@ internal object EnglishMorphology {
         "wisdom", "grief", "misery", "greed", "enthusiasm", "fur", "baseball", "leisure",
         "rubbish", "soccer", "tobacco", "tuna", "welfare", "wildlife", "flesh", "garbage",
         "ink", "jazz", "laundry", "toothpaste", "makeup", "scissors", "sunglasses", "chess",
-    )
+    ).distinct()
 
     // ------------------------------------------------------------
     // Nouns taking -ful suffix
@@ -817,51 +822,50 @@ internal object EnglishMorphology {
     // ------------------------------------------------------------
     // ===== قسم الصفات =====
     // صفات قصيرة قابلة للتفضيل بـ er/est.
+    // ما يصلح فعلاً أو اسماً وصفة معاً (clean وkind وmagic) لا يُكرر هنا،
+    // بل يوضع مرة واحدة في قسم الفعل أو الاسم وتبقى صيغه الوصفية من قوائم دوالها أدناه.
     private val gradableAdjectives = listOf(
         "big", "small", "happy", "quick", "slow", "fast", "hard", "hot",
         "cold", "warm", "cool", "new", "old", "young", "long", "short",
-        "high", "low", "strong", "weak", "rich", "poor", "clean", "busy",
+        "high", "low", "strong", "weak", "rich", "poor", "busy",
         "free", "ready", "early", "late", "sad", "hungry", "thirsty", "pretty",
-        "heavy", "light", "dark", "bright", "soft", "loud", "quiet", "polite",
+        "heavy", "dark", "bright", "soft", "loud", "quiet", "polite",
         "simple", "gentle", "true", "large", "great", "good", "near", "deep",
         "wide", "narrow", "thick", "thin", "fat", "tall", "full", "empty",
         "safe", "dangerous", "famous", "serious", "important", "different", "similar", "special",
         "general", "local", "normal", "regular", "popular", "necessary", "responsible", "obvious",
         "previous", "various", "curious", "nervous", "jealous", "conscious", "delicious", "anxious",
         "certain", "possible", "whole", "basic", "public", "final", "real", "able",
-        "likely", "welcome", "aware", "afraid", "alive", "alone", "absent", "absolute",
-        "accurate", "active", "actual", "acute", "adequate", "alert", "appropriate", "approximate",
-        "arbitrary", "artificial", "attractive", "automatic", "average", "awful", "awkward", "bitter",
-        "blank", "blind", "bold", "brave", "brief", "brilliant", "broad", "broken",
-        "calm", "capable", "casual", "cautious", "cheap", "chief", "civil", "classic",
-        "clear", "clever", "close", "collective", "commercial", "common", "compact", "complete",
-        "complex", "comprehensive", "confident", "consistent", "constant", "content", "continuous", "convenient",
-        "conventional", "cooperative", "correct", "crazy", "creative", "crucial", "cruel", "current",
-        "cute", "damp", "deaf", "decent", "definite", "delicate", "democratic", "dense",
+        "likely", "aware", "afraid", "alive", "alone", "absent", "absolute",
+        "accurate", "active", "actual", "acute", "adequate", "appropriate", "approximate",
+        "arbitrary", "artificial", "attractive", "automatic", "awful", "awkward", "bitter",
+        "blank", "bold", "brave", "brief", "brilliant", "broad", "broken",
+        "capable", "casual", "cautious", "cheap", "civil", "classic",
+        "clever", "collective", "commercial", "common", "compact", "complex", "comprehensive", "confident", "consistent", "constant", "content", "continuous", "convenient",
+        "conventional", "cooperative", "crazy", "creative", "crucial", "cruel", "cute", "damp", "deaf", "decent", "definite", "delicate", "democratic", "dense",
         "dependent", "desperate", "difficult", "dim", "direct", "discrete", "distinct", "diverse",
         "dizzy", "domestic", "dominant", "dramatic", "dry", "dull", "eager", "economic",
         "effective", "efficient", "elastic", "elegant", "enormous", "enthusiastic", "entire", "equal",
         "essential", "ethical", "evident", "exact", "excellent", "exceptional", "exclusive", "expensive",
-        "expert", "explicit", "extensive", "external", "extreme", "faint", "fair", "false",
-        "familiar", "fancy", "fantastic", "favourite", "feeble", "female", "fierce", "fine",
-        "firm", "first", "fit", "flat", "flexible", "fluent", "fond", "foolish",
-        "foreign", "fortunate", "fragile", "frequent", "fresh", "frozen", "furious", "future",
-        "generous", "genuine", "glad", "global", "glorious", "gorgeous", "grateful", "greedy",
+        "explicit", "extensive", "external", "extreme", "faint", "fair", "false",
+        "familiar", "fancy", "fantastic", "favourite", "feeble", "fierce", "fine",
+        "first", "fit", "flat", "flexible", "fluent", "fond", "foolish",
+        "foreign", "fortunate", "fragile", "frequent", "fresh", "frozen", "furious", "generous", "genuine", "glad", "global", "glorious", "gorgeous", "grateful", "greedy",
         "grim", "harsh", "hidden", "holy", "honest", "horrible", "huge", "human",
         "humble", "identical", "idle", "ignorant", "illegal", "immediate", "immense", "impatient",
         "implicit", "impressive", "independent", "individual", "inevitable", "informal", "inherent", "innocent",
         "innovative", "insane", "insecure", "instant", "intellectual", "intelligent", "intense", "intensive",
-        "internal", "international", "intimate", "invisible", "ironic", "joint", "junior", "just",
-        "keen", "kind", "known", "lame", "last", "lazy", "lean", "legal",
-        "legitimate", "liquid", "little", "loose", "loyal", "mad", "magic", "main",
-        "major", "manual", "marginal", "massive", "maximum", "medium", "mental", "mere",
-        "merry", "middle", "mild", "military", "minimum", "minor", "miserable", "abnormal",
+        "internal", "international", "intimate", "invisible", "ironic", "just",
+        "keen", "known", "lame", "last", "lazy", "lean", "legal",
+        "legitimate", "little", "loose", "loyal", "mad", "main",
+        "major", "manual", "marginal", "massive", "mental", "mere",
+        "merry", "mild", "military", "minor", "miserable", "abnormal",
         "abrupt", "absurd", "abstract", "accessible", "additional", "administrative", "adventurous", "affectionate",
         "aggressive", "alternative", "ambitious", "ample", "ancient", "annual", "apparent", "arrogant",
-        "artistic", "ashamed", "asleep", "athletic", "attentive", "awake", "bad", "bare",
+        "artistic", "ashamed", "asleep", "athletic", "attentive", "bad", "bare",
         "bizarre", "black", "blue", "brown", "brutal", "childish", "clumsy", "competitive",
         "conservative", "contemporary", "courageous", "dead", "decisive", "defensive", "double", "dumb",
-        "electric", "energetic", "eventual", "extraordinary", "far", "grey", "hurt", "impossible",
+        "electric", "energetic", "eventual", "extraordinary", "far", "grey", "impossible",
         "improbable", "incredible", "irregular", "irrelevant", "logical", "magnificent", "male", "marvellous",
         "mature", "messy", "mistaken", "modern", "modest", "moist", "mortal", "mysterious",
         "naive", "naked", "nasty", "neat", "negative", "nice", "noble", "nuclear",
@@ -872,8 +876,8 @@ internal object EnglishMorphology {
         "proper", "protective", "proud", "pure", "purple", "radical", "random", "rapid",
         "rare", "raw", "realistic", "recent", "reckless", "relative", "religious", "reluctant",
         "remote", "ridiculous", "rigid", "ripe", "romantic", "rough", "round", "royal",
-        "rude", "rural", "same", "satisfactory", "scientific", "secondary", "secure", "selfish",
-        "senior", "sensitive", "separate", "severe", "shallow", "sharp", "shy", "sick",
+        "rude", "rural", "same", "satisfactory", "scientific", "secondary", "selfish",
+        "senior", "sensitive", "severe", "shallow", "sharp", "shy", "sick",
         "significant", "silent", "silly", "single", "skilled", "slight", "slim", "smart",
         "smooth", "solid", "sore", "sorry", "sour", "specific", "spicy", "stable",
         "steady", "steep", "stiff", "still", "straight", "strange", "strict", "stupid",
@@ -2134,8 +2138,11 @@ internal object EnglishMorphology {
             lessNouns + nessAdjectives + unAdjectives).distinct()
         val direct = roots.flatMap { word -> englishFormsOf(word).map { it.second } }
         // صيغ من صيغ: nation تولّد national ثم nationality، وeducate تولّد
-        // education ثم educational، فلا تضيع المشتقة الثانية.
-        val chained = direct.flatMap { form -> englishFormsOf(form).map { it.second } }
+        // education ثم educational، فلا تضيع المشتقة الثانية. وما كان أصلاً
+        // أصلاً لا يعاد توليده حتى لا تتكرر صيغه.
+        val rootSet = roots.toSet()
+        val chained = direct.distinct().filter { it !in rootSet }
+            .flatMap { form -> englishFormsOf(form).map { it.second } }
         (direct + chained).distinct()
     }
 
@@ -2151,9 +2158,10 @@ internal object EnglishMorphology {
         val typed = prefix.lowercase()
         if (typed.isEmpty() || limit <= 0) return emptyList()
         return allForms.asSequence()
+            .distinct()
             .filter { it.startsWith(typed) && it != typed }
             .filter { typed.length * 10 >= it.length * 3 }
-            .take(limit)
+            .take(limit.coerceAtMost(7))
             .toList()
     }
 }
