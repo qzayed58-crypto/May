@@ -193,6 +193,7 @@ internal object EnglishMorphology {
         "ankle", "anniversary", "apartment", "application", "appointment", "arm", "army", "arrangement",
         "arrow", "article", "artist", "aspect", "assistant", "athlete", "attitude", "audience",
         "author", "autumn",
+        "journey",
     ).distinct()
 
     // أسماء تقبل ful وless أو أحدهما وتُستخدم به.
