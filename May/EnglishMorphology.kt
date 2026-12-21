@@ -43,6 +43,10 @@ package com.yaman.keyboard.ime
  *     من 30% منها، والكلمات التي استعملها المستخدم تأتي أولاً.
  * 11) أسماء الدوال إنجليزية معبّرة تُفهم من الاسم، ولكل قسم ودالة عنوان
  *     إنجليزي ووصف عربي في ملاحظة داخل الكود.
+ * 12) دوال لواحق بلغت حوالي مئة كلمة مستعملة فعلاً فأضيفت: tion وity/ty
+ *     وal/ical وy وize/ify وance/ence/ancy/ency، ومشتقاتها لا توضع
+ *     أصولاً مستقلة بل تولّدها الدالة، والصيغة الثانية تولّد من الأولى
+ *     مثل nation ثم national ثم nationality.
  */
 internal object EnglishMorphology {
 
@@ -69,168 +73,176 @@ internal object EnglishMorphology {
         "reach", "kill", "remain", "suggest", "raise", "pass", "require", "report",
         "decide", "pull", "return", "explain", "hope", "develop", "break", "receive",
         "agree", "support", "hit", "produce", "eat", "cover", "draw", "choose",
-        "cause", "point", "realize", "place", "involve", "seek", "throw", "forget",
-        "smile", "prepare", "join", "suffer", "announce", "thank", "introduce", "marry",
-        "push", "save", "perform", "worry", "pick", "wear", "argue", "check",
-        "arrive", "laugh", "notice", "imagine", "replace", "fight", "describe", "wonder",
-        "search", "accept", "enter", "share", "reduce", "sing", "deliver", "collect",
-        "affect", "recognize", "tend", "exist", "protect", "damage", "control", "cross",
-        "mention", "attack", "claim", "remove", "confirm", "depend", "compare", "fail",
-        "avoid", "manage", "encourage", "admit", "hide", "belong", "repair", "improve",
-        "release", "refuse", "handle", "invite", "repeat", "examine", "shake", "survive",
-        "escape", "pretend", "connect", "warn", "prefer", "discover", "complain", "divide",
-        "rely", "apply", "identify", "name", "print", "turn", "design", "elect",
-        "form", "gain", "install", "invent", "record", "unite", "view", "believe",
-        "count", "desire", "favour", "predict", "prevent", "remark", "respect", "value",
-        "measure", "reason", "suit", "touch", "own", "paint", "clean", "cook",
-        "farm", "hunt", "publish", "train", "achieve", "act", "adapt", "address",
-        "admire", "adopt", "advance", "advise", "afford", "aim", "alarm", "alert",
-        "apologize", "appeal", "appoint", "appreciate", "approach", "approve", "arrange", "arrest",
-        "assign", "assist", "assume", "attach", "attempt", "attend", "attract", "bake",
-        "balance", "ban", "base", "beg", "behave", "blame", "bless", "blind",
-        "block", "boil", "borrow", "bother", "bounce", "bow", "branch", "breathe",
-        "brush", "bury", "calculate", "calm", "camp", "cancel", "care", "celebrate",
-        "challenge", "charge", "chase", "cheat", "chew", "chop", "clap", "clear",
-        "climb", "comb", "command", "comment", "commit", "communicate", "compete", "complete",
-        "concentrate", "concern", "conclude", "conduct", "consist", "contain", "copy", "correct",
-        "crack", "crash", "crush", "cure", "debate", "decay", "decorate", "delay",
-        "demand", "deny", "destroy", "detect", "dial", "disappear", "disappoint", "discuss",
-        "dismiss", "display", "drag", "drain", "dress", "gather", "wipe", "wrestle",
-        "yawn", "zip", "zoom", "drift", "drill", "drip", "drown", "earn",
-        "edit", "educate", "embarrass", "employ", "enable", "engage", "enhance", "ensure",
-        "entertain", "excite", "expand", "arise", "awake", "bear", "beat", "bend",
-        "bind", "bite", "blow", "breed", "broadcast", "cast", "creep", "feed",
-        "flee", "fling", "fly", "forgive", "freeze", "hang", "hold", "hurt",
-        "kneel", "lay", "lend", "mislead", "mistake", "overcome", "overhear", "oversee",
-        "overtake", "overthrow", "ride", "ring", "sew", "shine", "shoot", "shrink",
-        "slide", "sow", "spread", "steal", "sting", "strive", "swear", "sweep",
-        "swing", "tear", "undertake", "weave", "weep", "wind", "withdraw", "withstand",
-        "burst", "behold", "forsake", "abolish", "absorb", "accelerate", "accommodate", "accompany",
-        "accomplish", "accumulate", "accuse", "acknowledge", "acquire", "activate", "adjust", "administer",
-        "advertise", "advocate", "allocate", "annoy", "anticipate", "applaud", "assemble", "assess",
-        "associate", "assure", "audit", "authorize", "automate", "award", "bargain", "benefit",
-        "book", "boost", "bridge", "budget", "burn", "capture", "characterize", "cite",
-        "classify", "code", "collapse", "combine", "compile", "compose", "comprehend", "compute",
-        "confess", "consent", "construct", "consult", "consume", "contact", "contract", "contrast",
-        "contribute", "convert", "cooperate", "coordinate", "correspond", "crawl", "criticize", "cultivate",
-        "dare", "deceive", "declare", "decrease", "dedicate", "defeat", "defend", "define",
-        "delete", "demonstrate", "depart", "deploy", "deposit", "derive", "deserve", "detach",
-        "determine", "differ", "differentiate", "diminish", "dispose", "dispute", "distinguish", "distribute",
-        "disturb", "dive", "divorce", "document", "dominate", "donate", "download", "dream",
-        "eliminate", "emphasize", "encounter", "enforce", "erase", "establish", "estimate", "evaluate",
-        "exclude", "execute", "exhaust", "explode", "exploit", "explore", "export", "expose",
-        "express", "extend", "extract", "facilitate", "fade", "fetch", "figure", "fill",
-        "filter", "finance", "float", "focus", "formulate", "frighten", "fry", "function",
-        "fund", "generate", "govern", "graduate", "grant", "grasp", "greet", "guarantee",
-        "harvest", "heal", "hesitate", "highlight", "hire", "ignore", "illustrate", "imitate",
-        "implement", "imply", "import", "impose", "include", "indicate", "inform", "inherit",
-        "initiate", "inject", "injure", "inquire", "insert", "insist", "inspect", "inspire",
-        "instruct", "insult", "insure", "integrate", "intend", "interact", "interpret", "interrupt",
-        "interview", "invest", "investigate", "issue", "justify", "lack", "launch", "level",
-        "locate", "lower", "maintain", "manufacture", "melt", "mimic", "minimize", "mix",
-        "modify", "monitor", "multiply", "murder", "negotiate", "notify", "obey", "observe",
+        "cause", "point", "place", "involve", "seek", "throw", "forget", "smile",
+        "prepare", "join", "suffer", "announce", "thank", "introduce", "marry", "push",
+        "save", "perform", "worry", "pick", "wear", "argue", "check", "arrive",
+        "laugh", "notice", "imagine", "replace", "fight", "describe", "wonder", "search",
+        "accept", "enter", "share", "reduce", "sing", "deliver", "collect", "affect",
+        "recognize", "tend", "exist", "protect", "damage", "control", "cross", "mention",
+        "attack", "claim", "remove", "confirm", "depend", "compare", "fail", "avoid",
+        "manage", "encourage", "admit", "hide", "belong", "repair", "improve", "release",
+        "refuse", "handle", "invite", "repeat", "examine", "shake", "survive", "escape",
+        "pretend", "connect", "warn", "prefer", "discover", "complain", "divide", "rely",
+        "apply", "identify", "name", "print", "turn", "design", "elect", "form",
+        "gain", "install", "invent", "record", "unite", "view", "believe", "count",
+        "desire", "favour", "predict", "prevent", "remark", "respect", "value", "measure",
+        "reason", "suit", "touch", "own", "paint", "clean", "cook", "farm",
+        "hunt", "publish", "train", "achieve", "act", "adapt", "address", "admire",
+        "adopt", "advance", "advise", "afford", "aim", "alarm", "alert", "apologize",
+        "appeal", "appoint", "appreciate", "approach", "approve", "arrange", "arrest", "assign",
+        "assist", "assume", "attach", "attempt", "attend", "attract", "bake", "balance",
+        "ban", "base", "beg", "behave", "blame", "bless", "blind", "block",
+        "boil", "borrow", "bother", "bounce", "bow", "branch", "breathe", "brush",
+        "bury", "calculate", "calm", "camp", "cancel", "care", "celebrate", "challenge",
+        "charge", "chase", "cheat", "chew", "chop", "clap", "clear", "climb",
+        "comb", "command", "comment", "commit", "communicate", "compete", "complete", "concentrate",
+        "concern", "conclude", "conduct", "consist", "contain", "copy", "correct", "crack",
+        "crash", "crush", "cure", "debate", "decay", "decorate", "delay", "demand",
+        "deny", "destroy", "detect", "dial", "disappear", "disappoint", "discuss", "dismiss",
+        "display", "drag", "drain", "dress", "gather", "wipe", "wrestle", "yawn",
+        "zip", "zoom", "drift", "drill", "drip", "drown", "earn", "edit",
+        "educate", "embarrass", "employ", "enable", "engage", "enhance", "ensure", "entertain",
+        "excite", "expand", "arise", "awake", "bear", "beat", "bend", "bind",
+        "bite", "blow", "breed", "broadcast", "cast", "creep", "feed", "flee",
+        "fling", "fly", "forgive", "freeze", "hang", "hold", "hurt", "kneel",
+        "lay", "lend", "mislead", "mistake", "overcome", "overhear", "oversee", "overtake",
+        "overthrow", "ride", "ring", "sew", "shine", "shoot", "shrink", "slide",
+        "sow", "spread", "steal", "sting", "strive", "swear", "sweep", "swing",
+        "tear", "undertake", "weave", "weep", "wind", "withdraw", "withstand", "burst",
+        "behold", "forsake", "abolish", "absorb", "accelerate", "accommodate", "accompany", "accomplish",
+        "accumulate", "accuse", "acknowledge", "acquire", "activate", "adjust", "administer", "advertise",
+        "advocate", "allocate", "annoy", "anticipate", "applaud", "assemble", "assess", "associate",
+        "assure", "audit", "automate", "award", "bargain", "benefit", "book", "boost",
+        "bridge", "budget", "burn", "capture", "cite", "code", "collapse", "combine",
+        "compile", "compose", "comprehend", "compute", "confess", "consent", "construct", "consult",
+        "consume", "contact", "contract", "contrast", "contribute", "convert", "cooperate", "coordinate",
+        "correspond", "crawl", "cultivate", "dare", "deceive", "declare", "decrease", "dedicate",
+        "defeat", "defend", "define", "delete", "demonstrate", "depart", "deploy", "deposit",
+        "derive", "deserve", "detach", "determine", "differ", "differentiate", "diminish", "dispose",
+        "dispute", "distinguish", "distribute", "disturb", "dive", "divorce", "document", "dominate",
+        "donate", "download", "dream", "eliminate", "emphasize", "encounter", "enforce", "erase",
+        "establish", "estimate", "evaluate", "exclude", "execute", "exhaust", "explode", "exploit",
+        "explore", "export", "expose", "express", "extend", "extract", "facilitate", "fade",
+        "fetch", "figure", "fill", "filter", "finance", "float", "focus", "formulate",
+        "frighten", "fry", "function", "fund", "generate", "govern", "graduate", "grant",
+        "grasp", "greet", "guarantee", "harvest", "heal", "hesitate", "highlight", "hire",
+        "ignore", "illustrate", "imitate", "implement", "imply", "import", "impose", "include",
+        "indicate", "inform", "inherit", "initiate", "inject", "injure", "inquire", "insert",
+        "insist", "inspect", "inspire", "instruct", "insult", "insure", "integrate", "intend",
+        "interact", "interpret", "interrupt", "interview", "invest", "investigate", "issue", "lack",
+        "launch", "level", "locate", "lower", "maintain", "manufacture", "melt", "mimic",
+        "mix", "modify", "monitor", "multiply", "murder", "negotiate", "obey", "observe",
         "obtain", "occupy", "offend", "operate", "oppose", "organize", "originate", "owe",
         "panic", "participate", "persuade", "photograph", "picnic", "please", "polish", "pollute",
         "possess", "postpone", "pour", "practice", "preserve", "proceed", "process", "promote",
-        "pronounce", "propose", "protest", "punish", "purchase", "pursue", "qualify", "recommend",
-        "recover", "recruit", "reflect", "reform", "regulate", "reject", "relate", "relax",
-        "remind", "render", "represent", "resemble", "reserve", "resist", "resolve", "respond",
-        "restore", "restrict", "retain", "retire", "reveal", "revise", "satisfy", "scare",
-        "schedule", "secure", "select", "separate", "settle", "shape", "shift", "signify",
-        "simplify", "smell", "solve", "specify", "strengthen", "succeed", "summarize", "suppose",
-        "surrender", "surround", "sustain", "symbolize", "threaten", "tighten", "tolerate", "trace",
-        "transform", "translate", "treat", "trigger", "unify", "unlock", "upgrade", "upload",
-        "urge", "utilize", "vary", "verify", "weigh", "witness", "yield", "permit",
-        "occur", "equip", "grab", "chat", "rob", "hug", "nod", "pat",
-        "pinch", "plug", "stir", "strap", "trot", "tug", "detail", "disable",
-        "discipline", "interest", "isolate", "limit", "mark", "amaze", "bore", "charm",
-        "complicate", "confuse", "depress", "disgust", "fascinate", "miss", "overwhelm", "refine",
-        "surprise", "tire", "avail", "comfort", "fashion", "adore", "profit", "pray",
-        "wander", "wed", "friend", "shop", "store", "question", "right", "head",
-        "end", "face", "force", "park", "average", "cloud", "colour", "cost",
-        "date", "deal", "doubt", "drop", "exchange", "excuse", "exercise", "fault",
-        "fear", "feature", "file", "film", "fire", "firm", "fish", "flash",
-        "flavour", "flood", "flow", "fold", "gaze", "glance", "grin", "guard",
-        "guess", "guide", "hand", "harm", "hate", "heat", "hurry", "increase",
-        "influence", "joke", "judge", "jump", "kick", "kiss", "knock", "label",
-        "lift", "light", "link", "load", "lock", "march", "match", "matter",
-        "mind", "model", "note", "order", "pack", "pain", "paper", "part",
-        "pause", "phone", "plant", "plot", "present", "press", "price", "promise",
-        "race", "rain", "regard", "register", "regret", "rent", "reply", "request",
-        "rescue", "rest", "review", "reward", "rise", "risk", "rock", "roll",
-        "rub", "rule", "rush", "sack", "sail", "scratch", "seat", "sense",
-        "shelter", "shock", "shout", "sigh", "sign", "signal", "sin", "sink",
-        "ski", "slip", "smoke", "sort", "sound", "spell", "spill", "spot",
-        "squeeze", "stare", "step", "stick", "stress", "stretch", "strike", "strip",
-        "stroke", "struggle", "supply", "suspect", "swallow", "switch", "tap", "taste",
-        "test", "tip", "tour", "trade", "trap", "trick", "trip", "trouble",
-        "twist", "type", "update", "voice", "vote", "wake", "wave", "welcome",
-        "whisper", "whistle", "wire", "wish", "wrap", "wreck", "yell", "account",
-        "age", "amount", "angle", "arm", "author", "state", "group", "program",
-        "number", "eye", "side", "house", "service", "line", "team", "kid",
-        "back", "parent", "party", "result", "market", "experience", "class", "field",
-        "rate", "drug", "message", "baby", "tree", "source", "chance", "table",
-        "picture", "size", "season", "holiday", "weekend", "pound", "tax", "bill",
-        "battle", "shadow", "doctor", "nurse", "partner", "soldier", "engineer", "minister",
-        "master", "flower", "beach", "bank", "station", "wall", "floor", "corner",
-        "centre", "edge", "top", "bottom", "ground", "star", "storm", "garden",
-        "video", "shoulder", "skin", "lunch", "dish", "chair", "clock", "key",
-        "bag", "box", "bottle", "bowl", "fork", "bicycle", "bus", "boat",
-        "ship", "taxi", "wheel", "pen", "pencil", "coat", "button", "pocket",
-        "skirt", "belt", "project", "subject", "toy", "card", "ticket", "map",
-        "distance", "speed", "pride", "will", "humour", "labour", "harbour", "border",
-        "mask", "summer", "winter", "page", "email", "stone", "tail", "wing",
-        "root", "seed", "curl", "board", "boot", "bubble", "bundle", "cable",
-        "captain", "cart", "cave", "chain", "channel", "chart", "circle", "coach",
-        "coast", "coin", "condition", "contest", "couple", "craft", "crop", "crowd",
-        "curve", "cycle", "dawn", "desert", "diet", "dose", "draft", "drum",
-        "duck", "elbow", "stuff", "milk", "sweat", "transport", "waste", "iron",
-        "grace", "shame", "trust", "salt", "gas", "oil", "water", "sleep",
-        "snow", "air", "power", "pity", "cheer", "delight", "boast", "disgrace",
-        "dread", "land", "time", "home",
-        "seem", "stand", "drink", "shut", "quit", "bet", "dig", "bleed",
-        "cough", "sneeze", "scream", "text", "click", "scroll", "browse", "abandon",
-        "abuse", "access", "ache", "affirm", "aggravate", "agitate", "aid", "align",
-        "allot", "alter", "alternate", "amend", "amuse", "analyze", "anchor", "anger",
-        "animate", "archive", "arouse", "ascend", "assert", "attribute", "await", "awaken",
-        "babysit", "backfire", "baffle", "bail", "bandage", "banish", "baptize", "bar",
-        "bark", "bash", "bat", "bathe", "batter", "beam", "beep", "betray",
-        "bid", "blend", "blink", "blog", "blot", "bluff", "blush", "bolt",
-        "bomb", "bond", "bookmark", "brace", "braid", "brake", "brand", "breach",
-        "brew", "bribe", "broaden", "bruise", "buckle", "budge", "bully", "bump",
-        "burden", "bust", "buzz", "bypass", "calibrate", "campaign", "cap", "capitalize",
-        "carve", "cash", "catalog", "cater", "cease", "censor", "certify", "chant",
-        "cherish", "chill", "chip", "clarify", "cling", "clip", "coincide", "collide",
-        "commute", "compel", "complement", "compromise", "conceal", "concede", "condemn", "confide",
-        "conflict", "confront", "congratulate", "contemplate", "contend", "convey", "convince", "cope",
-        "corrupt", "crumble", "curse", "customize", "dampen", "dazzle", "decline", "defy",
-        "demolish", "denounce", "deprive", "descend", "despair", "devote", "dine", "dip",
-        "discard", "ditch", "dump", "dust", "dye", "ease", "elaborate", "elevate",
-        "embark", "embrace", "emerge", "emit", "empower", "enact", "enchant", "enclose",
-        "endorse", "endure", "enlarge", "enrich", "enroll", "envision", "envy", "erect",
-        "erode", "erupt", "evacuate", "evade", "evoke", "evolve", "exaggerate", "exceed",
-        "exhibit", "expire", "fasten", "fertilize", "finalize", "flatter", "flick", "flirt",
-        "flutter", "foil", "forbid", "forecast", "foresee", "forward", "foster", "found",
-        "frame", "fulfil", "furnish", "fuss", "gamble", "giggle", "glare", "glide",
-        "glimpse", "glitter", "glow", "glue", "gossip", "grind", "grip", "groan",
-        "hail", "halt", "hammer", "harass", "hover", "howl", "hum", "hush",
-        "improvise", "incorporate", "induce", "infect", "inflate", "interfere", "invade", "jail",
-        "jam", "knit", "leap", "lecture", "legalize", "leverage", "liberate", "license",
-        "lick", "limp", "linger", "loan", "log", "loosen", "lounge", "manipulate",
-        "mediate", "medicate", "memorize", "merge", "migrate", "modernize", "motivate", "murmur",
-        "mutter", "nap", "narrate", "neglect", "normalize", "nurture", "omit", "outline",
-        "overflow", "overlap", "overlook", "paddle", "pamper", "parade", "pardon", "paste",
-        "patch", "peek", "peel", "peep", "penetrate", "perceive", "persist", "pet",
-        "pin", "pitch", "plead", "pledge", "plunge", "poke", "ponder", "pop",
-        "pose", "post", "praise", "preach", "prove", "provoke", "pump", "queue",
-        "quote", "rattle", "rebel", "recall", "refer", "refrain", "refresh", "rinse",
-        "roast", "rotate", "ruin", "sacrifice", "salute", "scan", "scatter", "scold",
-        "shed", "shrug", "sip", "skip", "slap", "snap", "sniff", "soak",
-        "spare", "spin", "spit", "split", "spoil", "stain", "stumble", "submit",
-        "tackle", "tag", "tame", "target", "tease", "tempt", "terrify", "tickle",
-        "tilt", "toast", "toss", "tow", "trim", "tutor", "undergo", "underline",
-        "unfold", "upset", "vacuum", "veto", "vomit", "vow", "wiggle", "wink",
-        "wrinkle", "yank", "yearn", "zigzag",
+        "pronounce", "propose", "protest", "punish", "purchase", "pursue", "recommend", "recover",
+        "recruit", "reflect", "reform", "regulate", "reject", "relate", "relax", "remind",
+        "render", "represent", "resemble", "reserve", "resist", "resolve", "respond", "restore",
+        "restrict", "retain", "retire", "reveal", "revise", "satisfy", "scare", "schedule",
+        "secure", "select", "separate", "settle", "shape", "shift", "smell", "solve",
+        "specify", "strengthen", "succeed", "summarize", "suppose", "surrender", "surround", "sustain",
+        "symbolize", "threaten", "tighten", "tolerate", "trace", "transform", "translate", "treat",
+        "trigger", "unlock", "upgrade", "upload", "urge", "utilize", "vary", "verify",
+        "weigh", "witness", "yield", "permit", "occur", "equip", "grab", "chat",
+        "rob", "hug", "nod", "pat", "pinch", "plug", "stir", "strap",
+        "trot", "tug", "detail", "disable", "discipline", "interest", "isolate", "limit",
+        "mark", "amaze", "bore", "charm", "complicate", "confuse", "depress", "disgust",
+        "fascinate", "miss", "overwhelm", "refine", "surprise", "tire", "avail", "comfort",
+        "fashion", "adore", "profit", "pray", "wander", "wed", "friend", "shop",
+        "store", "question", "right", "head", "end", "face", "force", "park",
+        "average", "cloud", "colour", "cost", "date", "deal", "doubt", "drop",
+        "exchange", "excuse", "exercise", "fault", "fear", "feature", "file", "film",
+        "fire", "firm", "fish", "flash", "flavour", "flood", "flow", "fold",
+        "gaze", "glance", "grin", "guard", "guess", "guide", "hand", "harm",
+        "hate", "heat", "hurry", "increase", "influence", "joke", "judge", "jump",
+        "kick", "kiss", "knock", "label", "lift", "light", "link", "load",
+        "lock", "march", "match", "matter", "mind", "model", "note", "order",
+        "pack", "pain", "paper", "part", "pause", "phone", "plant", "plot",
+        "present", "press", "price", "promise", "race", "rain", "regard", "register",
+        "regret", "rent", "reply", "request", "rescue", "rest", "review", "reward",
+        "rise", "risk", "rock", "roll", "rub", "rule", "rush", "sack",
+        "sail", "scratch", "seat", "sense", "shelter", "shock", "shout", "sigh",
+        "sign", "signal", "sin", "sink", "ski", "slip", "smoke", "sort",
+        "sound", "spell", "spill", "spot", "squeeze", "stare", "step", "stick",
+        "stress", "stretch", "strike", "strip", "stroke", "struggle", "supply", "suspect",
+        "swallow", "switch", "tap", "taste", "test", "tip", "tour", "trade",
+        "trap", "trick", "trip", "trouble", "twist", "type", "update", "voice",
+        "vote", "wake", "wave", "welcome", "whisper", "whistle", "wire", "wish",
+        "wrap", "wreck", "yell", "account", "age", "amount", "angle", "arm",
+        "author", "state", "group", "program", "number", "eye", "side", "house",
+        "service", "line", "team", "kid", "back", "parent", "party", "result",
+        "market", "experience", "class", "field", "rate", "drug", "message", "baby",
+        "tree", "source", "chance", "table", "picture", "size", "season", "holiday",
+        "weekend", "pound", "tax", "bill", "battle", "shadow", "doctor", "nurse",
+        "partner", "soldier", "engineer", "minister", "master", "flower", "beach", "bank",
+        "station", "wall", "floor", "corner", "centre", "edge", "top", "bottom",
+        "ground", "star", "storm", "garden", "video", "shoulder", "skin", "lunch",
+        "dish", "chair", "clock", "key", "bag", "box", "bottle", "bowl",
+        "fork", "bicycle", "bus", "boat", "ship", "taxi", "wheel", "pen",
+        "pencil", "coat", "button", "pocket", "skirt", "belt", "project", "subject",
+        "toy", "card", "ticket", "map", "speed", "pride", "will", "humour",
+        "labour", "harbour", "border", "mask", "summer", "winter", "page", "email",
+        "stone", "tail", "wing", "root", "seed", "curl", "board", "boot",
+        "bubble", "bundle", "cable", "captain", "cart", "cave", "chain", "channel",
+        "chart", "circle", "coach", "coast", "coin", "condition", "contest", "couple",
+        "craft", "crop", "crowd", "curve", "cycle", "dawn", "desert", "diet",
+        "dose", "draft", "drum", "duck", "elbow", "stuff", "milk", "sweat",
+        "transport", "waste", "iron", "grace", "shame", "trust", "salt", "gas",
+        "oil", "water", "sleep", "snow", "air", "power", "pity", "cheer",
+        "delight", "boast", "disgrace", "dread", "land", "time", "home", "seem",
+        "stand", "drink", "shut", "quit", "bet", "dig", "bleed", "cough",
+        "sneeze", "scream", "text", "click", "scroll", "browse", "abandon", "abuse",
+        "access", "ache", "affirm", "aggravate", "agitate", "aid", "align", "allot",
+        "alter", "alternate", "amend", "amuse", "analyze", "anchor", "anger", "animate",
+        "archive", "arouse", "ascend", "assert", "attribute", "await", "awaken", "babysit",
+        "backfire", "baffle", "bail", "bandage", "banish", "baptize", "bar", "bark",
+        "bash", "bat", "bathe", "batter", "beam", "beep", "betray", "bid",
+        "blend", "blink", "blog", "blot", "bluff", "blush", "bolt", "bomb",
+        "bond", "bookmark", "brace", "braid", "brake", "brand", "breach", "brew",
+        "bribe", "broaden", "bruise", "buckle", "budge", "bully", "bump", "burden",
+        "bust", "buzz", "bypass", "calibrate", "campaign", "cap", "carve", "cash",
+        "catalog", "cater", "cease", "censor", "chant", "cherish", "chill", "chip",
+        "cling", "clip", "coincide", "collide", "commute", "compel", "complement", "compromise",
+        "conceal", "concede", "condemn", "confide", "conflict", "confront", "congratulate", "contemplate",
+        "contend", "convey", "convince", "cope", "corrupt", "crumble", "curse", "dampen",
+        "dazzle", "decline", "defy", "demolish", "denounce", "deprive", "descend", "despair",
+        "devote", "dine", "dip", "discard", "ditch", "dump", "dust", "dye",
+        "ease", "elaborate", "elevate", "embark", "embrace", "emerge", "emit", "empower",
+        "enact", "enchant", "enclose", "endorse", "endure", "enlarge", "enrich", "enroll",
+        "envision", "envy", "erect", "erode", "erupt", "evacuate", "evade", "evoke",
+        "evolve", "exaggerate", "exceed", "exhibit", "expire", "fasten", "fertilize", "flatter",
+        "flick", "flirt", "flutter", "foil", "forbid", "forecast", "foresee", "forward",
+        "foster", "found", "frame", "fulfil", "furnish", "fuss", "gamble", "giggle",
+        "glare", "glide", "glimpse", "glitter", "glow", "glue", "gossip", "grind",
+        "grip", "groan", "hail", "halt", "hammer", "harass", "hover", "howl",
+        "hum", "hush", "improvise", "incorporate", "induce", "infect", "inflate", "interfere",
+        "invade", "jail", "jam", "knit", "leap", "lecture", "leverage", "liberate",
+        "license", "lick", "limp", "linger", "loan", "log", "loosen", "lounge",
+        "manipulate", "mediate", "medicate", "merge", "migrate", "motivate", "murmur", "mutter",
+        "nap", "narrate", "neglect", "nurture", "omit", "outline", "overflow", "overlap",
+        "overlook", "paddle", "pamper", "parade", "pardon", "paste", "patch", "peek",
+        "peel", "peep", "penetrate", "perceive", "persist", "pet", "pin", "pitch",
+        "plead", "pledge", "plunge", "poke", "ponder", "pop", "pose", "post",
+        "praise", "preach", "prove", "provoke", "pump", "queue", "quote", "rattle",
+        "rebel", "recall", "refer", "refrain", "refresh", "rinse", "roast", "rotate",
+        "ruin", "sacrifice", "salute", "scan", "scatter", "scold", "shed", "shrug",
+        "sip", "skip", "slap", "snap", "sniff", "soak", "spare", "spin",
+        "spit", "split", "spoil", "stain", "stumble", "submit", "tackle", "tag",
+        "tame", "target", "tease", "tempt", "terrify", "tickle", "tilt", "toast",
+        "toss", "tow", "trim", "tutor", "undergo", "underline", "unfold", "upset",
+        "vacuum", "veto", "vomit", "vow", "wiggle", "wink", "wrinkle", "yank",
+        "yearn", "zigzag", "tread", "tremble", "undermine", "utter", "venture", "violate",
+        "weld", "wriggle", "outgrow", "outperform", "deactivate", "testify", "articulate", "assassinate",
+        "circulate", "collaborate", "compensate", "confiscate", "immigrate", "innovate", "rehabilitate", "renovate",
+        "replicate", "resonate", "quicken", "ripen", "sicken", "sweeten", "abide", "acclaim",
+        "acquit", "adhere", "allege", "appease", "aspire", "avenge", "avert", "babble",
+        "barricade", "caress", "conceive", "condense", "confine", "consolidate", "contaminate", "converse",
+        "correlate", "counsel", "deflate", "deteriorate", "diffuse", "displace", "fabricate", "flake",
+        "hypnotize", "inaugurate", "infiltrate", "inflict", "intercept", "laminate", "legislate", "mesmerize",
+        "monopolize", "nullify", "precede", "quantify", "reap", "revolve", "subsidize", "synthesize",
+        "commemorate", "designate", "radiate", "hasten", "moisten", "redden", "roughen", "sadden",
+        "slacken", "smarten", "stiffen", "toughen", "whiten", "cheapen", "deafen", "freshen",
+        "ally", "knead",
     ).distinct()
 
     // ------------------------------------------------------------
@@ -248,156 +260,163 @@ internal object EnglishMorphology {
         "add", "offer", "remember", "consider", "appear", "serve", "expect", "reach",
         "remain", "suggest", "raise", "pass", "require", "report", "decide", "pull",
         "return", "explain", "hope", "develop", "receive", "agree", "support", "produce",
-        "cover", "cause", "point", "realize", "place", "involve", "smile", "prepare",
-        "join", "suffer", "announce", "thank", "introduce", "marry", "push", "save",
-        "perform", "worry", "pick", "argue", "check", "arrive", "laugh", "notice",
-        "imagine", "replace", "describe", "wonder", "search", "accept", "enter", "share",
-        "reduce", "deliver", "collect", "affect", "recognize", "tend", "exist", "protect",
-        "damage", "control", "cross", "mention", "attack", "claim", "remove", "confirm",
-        "depend", "compare", "fail", "avoid", "manage", "encourage", "admit", "belong",
-        "repair", "improve", "release", "refuse", "handle", "invite", "repeat", "examine",
-        "survive", "escape", "pretend", "connect", "warn", "prefer", "discover", "complain",
-        "divide", "rely", "apply", "identify", "achieve", "act", "adapt", "address",
-        "admire", "adopt", "advance", "advise", "afford", "aim", "alarm", "alert",
-        "apologize", "appeal", "appoint", "appreciate", "approach", "approve", "arrange", "arrest",
-        "assign", "assist", "assume", "attach", "attempt", "attend", "attract", "bake",
-        "balance", "ban", "base", "beg", "behave", "blame", "bless", "blind",
-        "block", "boil", "borrow", "bother", "bounce", "bow", "branch", "breathe",
-        "brush", "bury", "calculate", "calm", "camp", "cancel", "care", "celebrate",
-        "challenge", "charge", "chase", "cheat", "chew", "chop", "clap", "clean",
-        "clear", "climb", "comb", "command", "comment", "commit", "communicate", "compete",
-        "complete", "concentrate", "concern", "conclude", "conduct", "consist", "contain", "cook",
-        "copy", "correct", "count", "crack", "crash", "crush", "cure", "debate",
-        "decay", "decorate", "delay", "demand", "deny", "design", "destroy", "detect",
-        "dial", "disappear", "disappoint", "discuss", "dismiss", "display", "drag", "drain",
-        "dress", "elect", "farm", "form", "gain", "hunt", "install", "invent",
-        "measure", "name", "own", "paint", "predict", "prevent", "print", "respect",
-        "suit", "touch", "train", "turn", "unite", "view", "wipe", "wrestle",
-        "yawn", "zip", "zoom", "drift", "drill", "drip", "drown", "earn",
-        "edit", "educate", "embarrass", "employ", "enable", "engage", "enhance", "ensure",
-        "entertain", "excite", "expand", "abolish", "absorb", "accelerate", "accommodate", "accompany",
-        "accomplish", "accumulate", "accuse", "acknowledge", "acquire", "activate", "adjust", "administer",
-        "advertise", "advocate", "allocate", "annoy", "anticipate", "applaud", "assemble", "assess",
-        "associate", "assure", "audit", "authorize", "automate", "award", "bargain", "benefit",
-        "book", "boost", "bridge", "budget", "burn", "capture", "characterize", "cite",
-        "classify", "code", "collapse", "combine", "compile", "compose", "comprehend", "compute",
-        "confess", "consent", "construct", "consult", "consume", "contact", "contract", "contrast",
-        "contribute", "convert", "cooperate", "coordinate", "correspond", "crawl", "criticize", "cultivate",
-        "dare", "deceive", "declare", "decrease", "dedicate", "defeat", "defend", "define",
-        "delete", "demonstrate", "depart", "deploy", "deposit", "derive", "deserve", "detach",
-        "determine", "differ", "differentiate", "diminish", "dispose", "dispute", "distinguish", "distribute",
-        "disturb", "dive", "divorce", "document", "dominate", "donate", "download", "dream",
-        "eliminate", "emphasize", "encounter", "enforce", "erase", "establish", "estimate", "evaluate",
-        "exclude", "execute", "exhaust", "explode", "exploit", "explore", "export", "expose",
-        "express", "extend", "extract", "facilitate", "fade", "fetch", "figure", "fill",
-        "filter", "finance", "float", "focus", "formulate", "frighten", "fry", "function",
-        "fund", "generate", "govern", "graduate", "grant", "grasp", "greet", "guarantee",
-        "harvest", "heal", "hesitate", "highlight", "hire", "ignore", "illustrate", "imitate",
-        "implement", "imply", "import", "impose", "include", "indicate", "inform", "inherit",
-        "initiate", "inject", "injure", "inquire", "insert", "insist", "inspect", "inspire",
-        "instruct", "insult", "insure", "integrate", "intend", "interact", "interpret", "interrupt",
-        "interview", "invest", "investigate", "issue", "justify", "lack", "launch", "level",
-        "locate", "lower", "maintain", "manufacture", "melt", "mimic", "minimize", "mix",
-        "modify", "monitor", "multiply", "murder", "negotiate", "notify", "obey", "observe",
+        "cover", "cause", "point", "place", "involve", "smile", "prepare", "join",
+        "suffer", "announce", "thank", "introduce", "marry", "push", "save", "perform",
+        "worry", "pick", "argue", "check", "arrive", "laugh", "notice", "imagine",
+        "replace", "describe", "wonder", "search", "accept", "enter", "share", "reduce",
+        "deliver", "collect", "affect", "recognize", "tend", "exist", "protect", "damage",
+        "control", "cross", "mention", "attack", "claim", "remove", "confirm", "depend",
+        "compare", "fail", "avoid", "manage", "encourage", "admit", "belong", "repair",
+        "improve", "release", "refuse", "handle", "invite", "repeat", "examine", "survive",
+        "escape", "pretend", "connect", "warn", "prefer", "discover", "complain", "divide",
+        "rely", "apply", "identify", "achieve", "act", "adapt", "address", "admire",
+        "adopt", "advance", "advise", "afford", "aim", "alarm", "alert", "apologize",
+        "appeal", "appoint", "appreciate", "approach", "approve", "arrange", "arrest", "assign",
+        "assist", "assume", "attach", "attempt", "attend", "attract", "bake", "balance",
+        "ban", "base", "beg", "behave", "blame", "bless", "blind", "block",
+        "boil", "borrow", "bother", "bounce", "bow", "branch", "breathe", "brush",
+        "bury", "calculate", "calm", "camp", "cancel", "care", "celebrate", "challenge",
+        "charge", "chase", "cheat", "chew", "chop", "clap", "clean", "clear",
+        "climb", "comb", "command", "comment", "commit", "communicate", "compete", "complete",
+        "concentrate", "concern", "conclude", "conduct", "consist", "contain", "cook", "copy",
+        "correct", "count", "crack", "crash", "crush", "cure", "debate", "decay",
+        "decorate", "delay", "demand", "deny", "design", "destroy", "detect", "dial",
+        "disappear", "disappoint", "discuss", "dismiss", "display", "drag", "drain", "dress",
+        "elect", "farm", "form", "gain", "hunt", "install", "invent", "measure",
+        "name", "own", "paint", "predict", "prevent", "print", "respect", "suit",
+        "touch", "train", "turn", "unite", "view", "wipe", "wrestle", "yawn",
+        "zip", "zoom", "drift", "drill", "drip", "drown", "earn", "edit",
+        "educate", "embarrass", "employ", "enable", "engage", "enhance", "ensure", "entertain",
+        "excite", "expand", "abolish", "absorb", "accelerate", "accommodate", "accompany", "accomplish",
+        "accumulate", "accuse", "acknowledge", "acquire", "activate", "adjust", "administer", "advertise",
+        "advocate", "allocate", "annoy", "anticipate", "applaud", "assemble", "assess", "associate",
+        "assure", "audit", "automate", "award", "bargain", "benefit", "book", "boost",
+        "bridge", "budget", "burn", "capture", "cite", "code", "collapse", "combine",
+        "compile", "compose", "comprehend", "compute", "confess", "consent", "construct", "consult",
+        "consume", "contact", "contract", "contrast", "contribute", "convert", "cooperate", "coordinate",
+        "correspond", "crawl", "cultivate", "dare", "deceive", "declare", "decrease", "dedicate",
+        "defeat", "defend", "define", "delete", "demonstrate", "depart", "deploy", "deposit",
+        "derive", "deserve", "detach", "determine", "differ", "differentiate", "diminish", "dispose",
+        "dispute", "distinguish", "distribute", "disturb", "dive", "divorce", "document", "dominate",
+        "donate", "download", "dream", "eliminate", "emphasize", "encounter", "enforce", "erase",
+        "establish", "estimate", "evaluate", "exclude", "execute", "exhaust", "explode", "exploit",
+        "explore", "export", "expose", "express", "extend", "extract", "facilitate", "fade",
+        "fetch", "figure", "fill", "filter", "finance", "float", "focus", "formulate",
+        "frighten", "fry", "function", "fund", "generate", "govern", "graduate", "grant",
+        "grasp", "greet", "guarantee", "harvest", "heal", "hesitate", "highlight", "hire",
+        "ignore", "illustrate", "imitate", "implement", "imply", "import", "impose", "include",
+        "indicate", "inform", "inherit", "initiate", "inject", "injure", "inquire", "insert",
+        "insist", "inspect", "inspire", "instruct", "insult", "insure", "integrate", "intend",
+        "interact", "interpret", "interrupt", "interview", "invest", "investigate", "issue", "lack",
+        "launch", "level", "locate", "lower", "maintain", "manufacture", "melt", "mimic",
+        "mix", "modify", "monitor", "multiply", "murder", "negotiate", "obey", "observe",
         "obtain", "occupy", "offend", "operate", "oppose", "organize", "originate", "owe",
         "panic", "participate", "persuade", "photograph", "picnic", "please", "polish", "pollute",
         "possess", "postpone", "pour", "practice", "preserve", "proceed", "process", "promote",
-        "pronounce", "propose", "protest", "punish", "purchase", "pursue", "qualify", "recommend",
-        "recover", "recruit", "reflect", "reform", "regulate", "reject", "relate", "relax",
-        "remind", "render", "represent", "resemble", "reserve", "resist", "resolve", "respond",
-        "restore", "restrict", "retain", "retire", "reveal", "revise", "satisfy", "scare",
-        "schedule", "secure", "select", "separate", "settle", "shape", "shift", "signify",
-        "simplify", "smell", "solve", "specify", "strengthen", "succeed", "summarize", "suppose",
-        "surrender", "surround", "sustain", "symbolize", "threaten", "tighten", "tolerate", "trace",
-        "transform", "translate", "treat", "trigger", "unify", "unlock", "upgrade", "upload",
-        "urge", "utilize", "vary", "verify", "weigh", "witness", "yield", "permit",
-        "occur", "equip", "grab", "chat", "rob", "hug", "nod", "pat",
-        "pinch", "plug", "stir", "strap", "trot", "tug", "detail", "disable",
-        "discipline", "interest", "isolate", "limit", "mark", "amaze", "bore", "charm",
-        "complicate", "confuse", "depress", "disgust", "fascinate", "miss", "overwhelm", "refine",
-        "surprise", "tire", "avail", "comfort", "fashion", "adore", "profit", "pray",
-        "wander", "wed", "friend", "shop", "store", "question", "right", "head",
-        "end", "face", "force", "park", "average", "cloud", "colour", "date",
-        "doubt", "drop", "exchange", "excuse", "exercise", "fault", "fear", "feature",
-        "file", "film", "fire", "firm", "fish", "flash", "flavour", "flood",
-        "flow", "fold", "gaze", "glance", "grin", "guard", "guess", "guide",
-        "hand", "harm", "hate", "heat", "hurry", "increase", "influence", "joke",
-        "judge", "jump", "kick", "kiss", "knock", "label", "lift", "link",
-        "load", "lock", "march", "match", "matter", "mind", "model", "note",
-        "order", "pack", "pain", "paper", "part", "pause", "phone", "plant",
-        "plot", "present", "press", "price", "promise", "race", "rain", "regard",
-        "register", "regret", "rent", "reply", "request", "rescue", "rest", "review",
-        "reward", "risk", "rock", "roll", "rub", "rule", "rush", "sack",
-        "sail", "scratch", "seat", "sense", "shelter", "shock", "shout", "sigh",
-        "sign", "signal", "sin", "ski", "slip", "smoke", "sort", "sound",
-        "spell", "spill", "spot", "squeeze", "stare", "step", "stress", "stretch",
-        "strip", "stroke", "struggle", "supply", "suspect", "swallow", "switch", "tap",
-        "taste", "test", "tip", "tour", "trade", "trap", "trick", "trip",
-        "trouble", "twist", "type", "update", "voice", "vote", "wave", "welcome",
-        "whisper", "whistle", "wire", "wish", "wrap", "wreck", "yell", "account",
-        "age", "amount", "angle", "arm", "author", "state", "group", "program",
-        "number", "eye", "side", "house", "service", "line", "team", "kid",
-        "back", "parent", "party", "result", "market", "experience", "class", "field",
-        "rate", "drug", "message", "baby", "tree", "source", "chance", "table",
-        "picture", "size", "season", "holiday", "weekend", "pound", "tax", "bill",
-        "battle", "shadow", "doctor", "nurse", "partner", "soldier", "engineer", "minister",
-        "master", "flower", "beach", "bank", "station", "wall", "floor", "corner",
-        "centre", "edge", "top", "bottom", "ground", "star", "storm", "garden",
-        "video", "shoulder", "skin", "lunch", "dish", "chair", "clock", "key",
-        "bag", "box", "bottle", "bowl", "fork", "bicycle", "bus", "boat",
-        "ship", "taxi", "wheel", "pen", "pencil", "coat", "button", "pocket",
-        "skirt", "belt", "project", "subject", "toy", "card", "ticket", "map",
-        "distance", "speed", "pride", "will", "humour", "labour", "harbour", "border",
-        "mask", "summer", "winter", "page", "email", "stone", "tail", "wing",
-        "root", "seed", "curl", "board", "boot", "bubble", "bundle", "cable",
-        "captain", "cart", "cave", "chain", "channel", "chart", "circle", "coach",
-        "coast", "coin", "condition", "contest", "couple", "craft", "crop", "crowd",
-        "curve", "cycle", "dawn", "desert", "diet", "dose", "draft", "drum",
-        "duck", "elbow", "stuff", "milk", "sweat", "transport", "waste", "iron",
-        "grace", "shame", "trust", "salt", "gas", "oil", "water", "snow",
-        "air", "power", "pity", "cheer", "delight", "boast", "disgrace", "dread",
-        "land", "time", "home",
-        "seem", "cough", "sneeze", "scream", "text", "click", "scroll", "browse",
-        "abandon", "abuse", "access", "ache", "affirm", "aggravate", "agitate", "aid",
-        "align", "allot", "alter", "alternate", "amend", "amuse", "analyze", "anchor",
-        "anger", "animate", "archive", "arouse", "ascend", "assert", "attribute", "await",
-        "awaken", "backfire", "baffle", "bail", "bandage", "banish", "baptize", "bar",
-        "bark", "bash", "bat", "bathe", "batter", "beam", "beep", "betray",
-        "blend", "blink", "blog", "blot", "bluff", "blush", "bolt", "bomb",
-        "bond", "bookmark", "brace", "braid", "brake", "brand", "breach", "brew",
-        "bribe", "broaden", "bruise", "buckle", "budge", "bully", "bump", "burden",
-        "bust", "buzz", "bypass", "calibrate", "campaign", "cap", "capitalize", "carve",
-        "cash", "catalog", "cater", "cease", "censor", "certify", "chant", "cherish",
-        "chill", "chip", "clarify", "clip", "coincide", "collide", "commute", "compel",
-        "complement", "compromise", "conceal", "concede", "condemn", "confide", "conflict", "confront",
-        "congratulate", "contemplate", "contend", "convey", "convince", "cope", "corrupt", "crumble",
-        "curse", "customize", "dampen", "dazzle", "decline", "defy", "demolish", "denounce",
-        "deprive", "descend", "despair", "devote", "dine", "dip", "discard", "ditch",
-        "dump", "dust", "dye", "ease", "elaborate", "elevate", "embark", "embrace",
-        "emerge", "emit", "empower", "enact", "enchant", "enclose", "endorse", "endure",
-        "enlarge", "enrich", "enroll", "envision", "envy", "erect", "erode", "erupt",
-        "evacuate", "evade", "evoke", "evolve", "exaggerate", "exceed", "exhibit", "expire",
-        "fasten", "fertilize", "finalize", "flatter", "flick", "flirt", "flutter", "foil",
-        "forecast", "forward", "foster", "found", "frame", "fulfil", "furnish", "fuss",
-        "gamble", "giggle", "glare", "glide", "glimpse", "glitter", "glow", "glue",
-        "gossip", "grip", "groan", "hail", "halt", "hammer", "harass", "hover",
-        "howl", "hum", "hush", "improvise", "incorporate", "induce", "infect", "inflate",
-        "interfere", "invade", "jail", "jam", "knit", "leap", "lecture", "legalize",
+        "pronounce", "propose", "protest", "punish", "purchase", "pursue", "recommend", "recover",
+        "recruit", "reflect", "reform", "regulate", "reject", "relate", "relax", "remind",
+        "render", "represent", "resemble", "reserve", "resist", "resolve", "respond", "restore",
+        "restrict", "retain", "retire", "reveal", "revise", "satisfy", "scare", "schedule",
+        "secure", "select", "separate", "settle", "shape", "shift", "smell", "solve",
+        "specify", "strengthen", "succeed", "summarize", "suppose", "surrender", "surround", "sustain",
+        "symbolize", "threaten", "tighten", "tolerate", "trace", "transform", "translate", "treat",
+        "trigger", "unlock", "upgrade", "upload", "urge", "utilize", "vary", "verify",
+        "weigh", "witness", "yield", "permit", "occur", "equip", "grab", "chat",
+        "rob", "hug", "nod", "pat", "pinch", "plug", "stir", "strap",
+        "trot", "tug", "detail", "disable", "discipline", "interest", "isolate", "limit",
+        "mark", "amaze", "bore", "charm", "complicate", "confuse", "depress", "disgust",
+        "fascinate", "miss", "overwhelm", "refine", "surprise", "tire", "avail", "comfort",
+        "fashion", "adore", "profit", "pray", "wander", "wed", "friend", "shop",
+        "store", "question", "right", "head", "end", "face", "force", "park",
+        "average", "cloud", "colour", "date", "doubt", "drop", "exchange", "excuse",
+        "exercise", "fault", "fear", "feature", "file", "film", "fire", "firm",
+        "fish", "flash", "flavour", "flood", "flow", "fold", "gaze", "glance",
+        "grin", "guard", "guess", "guide", "hand", "harm", "hate", "heat",
+        "hurry", "increase", "influence", "joke", "judge", "jump", "kick", "kiss",
+        "knock", "label", "lift", "link", "load", "lock", "march", "match",
+        "matter", "mind", "model", "note", "order", "pack", "pain", "paper",
+        "part", "pause", "phone", "plant", "plot", "present", "press", "price",
+        "promise", "race", "rain", "regard", "register", "regret", "rent", "reply",
+        "request", "rescue", "rest", "review", "reward", "risk", "rock", "roll",
+        "rub", "rule", "rush", "sack", "sail", "scratch", "seat", "sense",
+        "shelter", "shock", "shout", "sigh", "sign", "signal", "sin", "ski",
+        "slip", "smoke", "sort", "sound", "spell", "spill", "spot", "squeeze",
+        "stare", "step", "stress", "stretch", "strip", "stroke", "struggle", "supply",
+        "suspect", "swallow", "switch", "tap", "taste", "test", "tip", "tour",
+        "trade", "trap", "trick", "trip", "trouble", "twist", "type", "update",
+        "voice", "vote", "wave", "welcome", "whisper", "whistle", "wire", "wish",
+        "wrap", "wreck", "yell", "account", "age", "amount", "angle", "arm",
+        "author", "state", "group", "program", "number", "eye", "side", "house",
+        "service", "line", "team", "kid", "back", "parent", "party", "result",
+        "market", "experience", "class", "field", "rate", "drug", "message", "baby",
+        "tree", "source", "chance", "table", "picture", "size", "season", "holiday",
+        "weekend", "pound", "tax", "bill", "battle", "shadow", "doctor", "nurse",
+        "partner", "soldier", "engineer", "minister", "master", "flower", "beach", "bank",
+        "station", "wall", "floor", "corner", "centre", "edge", "top", "bottom",
+        "ground", "star", "storm", "garden", "video", "shoulder", "skin", "lunch",
+        "dish", "chair", "clock", "key", "bag", "box", "bottle", "bowl",
+        "fork", "bicycle", "bus", "boat", "ship", "taxi", "wheel", "pen",
+        "pencil", "coat", "button", "pocket", "skirt", "belt", "project", "subject",
+        "toy", "card", "ticket", "map", "speed", "pride", "will", "humour",
+        "labour", "harbour", "border", "mask", "summer", "winter", "page", "email",
+        "stone", "tail", "wing", "root", "seed", "curl", "board", "boot",
+        "bubble", "bundle", "cable", "captain", "cart", "cave", "chain", "channel",
+        "chart", "circle", "coach", "coast", "coin", "condition", "contest", "couple",
+        "craft", "crop", "crowd", "curve", "cycle", "dawn", "desert", "diet",
+        "dose", "draft", "drum", "duck", "elbow", "stuff", "milk", "sweat",
+        "transport", "waste", "iron", "grace", "shame", "trust", "salt", "gas",
+        "oil", "water", "snow", "air", "power", "pity", "cheer", "delight",
+        "boast", "disgrace", "dread", "land", "time", "home", "seem", "cough",
+        "sneeze", "scream", "text", "click", "scroll", "browse", "abandon", "abuse",
+        "access", "ache", "affirm", "aggravate", "agitate", "aid", "align", "allot",
+        "alter", "alternate", "amend", "amuse", "analyze", "anchor", "anger", "animate",
+        "archive", "arouse", "ascend", "assert", "attribute", "await", "awaken", "backfire",
+        "baffle", "bail", "bandage", "banish", "baptize", "bar", "bark", "bash",
+        "bat", "bathe", "batter", "beam", "beep", "betray", "blend", "blink",
+        "blog", "blot", "bluff", "blush", "bolt", "bomb", "bond", "bookmark",
+        "brace", "braid", "brake", "brand", "breach", "brew", "bribe", "broaden",
+        "bruise", "buckle", "budge", "bully", "bump", "burden", "bust", "buzz",
+        "bypass", "calibrate", "campaign", "cap", "carve", "cash", "catalog", "cater",
+        "cease", "censor", "chant", "cherish", "chill", "chip", "clip", "coincide",
+        "collide", "commute", "compel", "complement", "compromise", "conceal", "concede", "condemn",
+        "confide", "conflict", "confront", "congratulate", "contemplate", "contend", "convey", "convince",
+        "cope", "corrupt", "crumble", "curse", "dampen", "dazzle", "decline", "defy",
+        "demolish", "denounce", "deprive", "descend", "despair", "devote", "dine", "dip",
+        "discard", "ditch", "dump", "dust", "dye", "ease", "elaborate", "elevate",
+        "embark", "embrace", "emerge", "emit", "empower", "enact", "enchant", "enclose",
+        "endorse", "endure", "enlarge", "enrich", "enroll", "envision", "envy", "erect",
+        "erode", "erupt", "evacuate", "evade", "evoke", "evolve", "exaggerate", "exceed",
+        "exhibit", "expire", "fasten", "fertilize", "flatter", "flick", "flirt", "flutter",
+        "foil", "forecast", "forward", "foster", "found", "frame", "fulfil", "furnish",
+        "fuss", "gamble", "giggle", "glare", "glide", "glimpse", "glitter", "glow",
+        "glue", "gossip", "grip", "groan", "hail", "halt", "hammer", "harass",
+        "hover", "howl", "hum", "hush", "improvise", "incorporate", "induce", "infect",
+        "inflate", "interfere", "invade", "jail", "jam", "knit", "leap", "lecture",
         "leverage", "liberate", "license", "lick", "limp", "linger", "loan", "log",
-        "loosen", "lounge", "manipulate", "mediate", "medicate", "memorize", "merge", "migrate",
-        "modernize", "motivate", "murmur", "mutter", "nap", "narrate", "neglect", "normalize",
-        "nurture", "omit", "outline", "overflow", "overlap", "overlook", "paddle", "pamper",
-        "parade", "pardon", "paste", "patch", "peek", "peel", "peep", "penetrate",
-        "perceive", "persist", "pet", "pin", "pitch", "plead", "pledge", "plunge",
-        "poke", "ponder", "pop", "pose", "post", "praise", "preach", "prove",
-        "provoke", "pump", "queue", "quote", "rattle", "rebel", "recall", "refer",
-        "refrain", "refresh", "rinse", "roast", "rotate", "ruin", "sacrifice", "salute",
-        "scan", "scatter", "scold", "shrug", "sip", "skip", "slap", "snap",
-        "sniff", "soak", "spare", "spoil", "stain", "stumble", "submit", "tackle",
-        "tag", "tame", "target", "tease", "tempt", "terrify", "tickle", "tilt",
-        "toast", "toss", "tow", "trim", "tutor", "underline", "unfold", "vacuum",
-        "veto", "vomit", "vow", "wiggle", "wink", "wrinkle", "yank", "yearn",
-        "zigzag",
+        "loosen", "lounge", "manipulate", "mediate", "medicate", "merge", "migrate", "motivate",
+        "murmur", "mutter", "nap", "narrate", "neglect", "nurture", "omit", "outline",
+        "overflow", "overlap", "overlook", "paddle", "pamper", "parade", "pardon", "paste",
+        "patch", "peek", "peel", "peep", "penetrate", "perceive", "persist", "pet",
+        "pin", "pitch", "plead", "pledge", "plunge", "poke", "ponder", "pop",
+        "pose", "post", "praise", "preach", "prove", "provoke", "pump", "queue",
+        "quote", "rattle", "rebel", "recall", "refer", "refrain", "refresh", "rinse",
+        "roast", "rotate", "ruin", "sacrifice", "salute", "scan", "scatter", "scold",
+        "shrug", "sip", "skip", "slap", "snap", "sniff", "soak", "spare",
+        "spoil", "stain", "stumble", "submit", "tackle", "tag", "tame", "target",
+        "tease", "tempt", "terrify", "tickle", "tilt", "toast", "toss", "tow",
+        "trim", "tutor", "underline", "unfold", "vacuum", "veto", "vomit", "vow",
+        "wiggle", "wink", "wrinkle", "yank", "yearn", "zigzag", "tremble", "undermine",
+        "utter", "venture", "violate", "weld", "wriggle", "outperform", "deactivate", "testify",
+        "articulate", "assassinate", "circulate", "collaborate", "compensate", "confiscate", "immigrate", "innovate",
+        "rehabilitate", "renovate", "replicate", "resonate", "quicken", "ripen", "sicken", "sweeten",
+        "abide", "acclaim", "acquit", "adhere", "allege", "appease", "aspire", "avenge",
+        "avert", "babble", "barricade", "caress", "conceive", "condense", "confine", "consolidate",
+        "contaminate", "converse", "correlate", "counsel", "deflate", "deteriorate", "diffuse", "displace",
+        "fabricate", "flake", "hypnotize", "inaugurate", "infiltrate", "inflict", "intercept", "laminate",
+        "legislate", "mesmerize", "monopolize", "nullify", "precede", "quantify", "reap", "revolve",
+        "subsidize", "synthesize", "commemorate", "designate", "radiate", "hasten", "moisten", "redden",
+        "roughen", "sadden", "slacken", "smarten", "stiffen", "toughen", "whiten", "cheapen",
+        "deafen", "freshen", "ally", "knead",
     )
 
     // ------------------------------------------------------------
@@ -413,22 +432,21 @@ internal object EnglishMorphology {
         "produce", "record", "tell", "try", "unite", "view", "arrange", "attach",
         "connect", "decorate", "discover", "examine", "paint", "tie", "train", "bind",
         "cast", "freeze", "weave", "wind", "activate", "allocate", "assemble", "assess",
-        "book", "capture", "classify", "code", "compose", "construct", "define", "deploy",
-        "distribute", "establish", "evaluate", "fill", "finance", "focus", "fund", "generate",
-        "hire", "interpret", "issue", "launch", "locate", "mix", "negotiate", "organize",
-        "process", "qualify", "schedule", "shape", "trace", "weigh", "type", "map",
-        "house", "plant", "pack", "wrap", "seat", "wire", "test", "boot",
-        "draft", "label", "model", "price",
-        "dig", "text", "affirm", "align", "allot", "analyze", "anchor", "animate",
-        "ascend", "assert", "attribute", "awaken", "bandage", "baptize", "bid", "blend",
-        "blog", "bond", "braid", "brand", "brew", "buckle", "calibrate", "capitalize",
-        "catalog", "certify", "chill", "clip", "dip", "dye", "embark", "emerge",
+        "book", "capture", "code", "compose", "construct", "define", "deploy", "distribute",
+        "establish", "evaluate", "fill", "finance", "focus", "fund", "generate", "hire",
+        "interpret", "issue", "launch", "locate", "mix", "negotiate", "organize", "process",
+        "schedule", "shape", "trace", "weigh", "type", "map", "house", "plant",
+        "pack", "wrap", "seat", "wire", "test", "boot", "draft", "label",
+        "model", "price", "dig", "text", "affirm", "align", "allot", "analyze",
+        "anchor", "animate", "ascend", "assert", "attribute", "awaken", "bandage", "baptize",
+        "bid", "blend", "blog", "bond", "braid", "brand", "brew", "buckle",
+        "calibrate", "catalog", "chill", "clip", "dip", "dye", "embark", "emerge",
         "emit", "enact", "enroll", "erect", "fasten", "fertilize", "forecast", "forward",
         "found", "frame", "furnish", "glue", "grind", "grip", "incorporate", "infect",
-        "inflate", "invade", "knit", "legalize", "license", "loan", "log", "memorize",
-        "merge", "normalize", "paste", "patch", "pin", "pitch", "pledge", "post",
-        "queue", "quote", "scan", "spin", "split", "stain", "submit", "tag",
-        "target", "toast", "trim",
+        "inflate", "invade", "knit", "license", "loan", "log", "merge", "paste",
+        "patch", "pin", "pitch", "pledge", "post", "queue", "quote", "scan",
+        "spin", "split", "stain", "submit", "tag", "target", "toast", "trim",
+        "circulate", "consolidate", "hypnotize", "inaugurate", "laminate", "cycle",
     )
 
     // ------------------------------------------------------------
@@ -443,15 +461,15 @@ internal object EnglishMorphology {
         "wash", "work", "manage", "measure", "reason", "suit", "touch", "adapt",
         "afford", "assign", "break", "check", "choose", "clean", "clear", "collect",
         "complete", "connect", "correct", "drive", "fix", "avail", "comfort", "adore",
-        "limit", "market", "tax", "rent", "book",
-        "drink", "text", "click", "scroll", "browse", "alter", "amend", "analyze",
-        "animate", "archive", "attribute", "bail", "blend", "bond", "bookmark", "brand",
-        "bribe", "calibrate", "capitalize", "carve", "cash", "censor", "certify", "commute",
-        "condemn", "convey", "customize", "decline", "discard", "endorse", "endure", "enlarge",
-        "envy", "evolve", "fertilize", "forward", "improvise", "incorporate", "inflate", "license",
-        "lick", "loan", "manipulate", "memorize", "normalize", "pardon", "patch", "peel",
+        "limit", "market", "tax", "rent", "book", "drink", "text", "click",
+        "scroll", "browse", "alter", "amend", "analyze", "animate", "archive", "attribute",
+        "bail", "blend", "bond", "bookmark", "brand", "bribe", "calibrate", "carve",
+        "cash", "censor", "commute", "condemn", "convey", "decline", "discard", "endorse",
+        "endure", "enlarge", "envy", "evolve", "fertilize", "forward", "improvise", "incorporate",
+        "inflate", "license", "lick", "loan", "manipulate", "pardon", "patch", "peel",
         "penetrate", "perceive", "post", "prove", "quote", "recall", "refer", "rinse",
-        "rotate", "tame", "target", "tilt", "tow", "unfold", "veto",
+        "rotate", "tame", "target", "tilt", "tow", "unfold", "veto", "weld",
+        "appease", "conceive", "deflate", "hypnotize", "laminate", "nullify", "quantify",
     )
 
     // ------------------------------------------------------------
@@ -463,29 +481,29 @@ internal object EnglishMorphology {
         "teach", "write", "drive", "dance", "run", "swim", "read", "learn",
         "speak", "listen", "talk", "call", "help", "work", "play", "sing",
         "build", "lead", "manage", "own", "paint", "print", "report", "sell",
-        "send", "serve", "support", "travel", "visit", "wait", "win", "buy", "catch",
-        "clean", "cook", "draw", "farm", "fight", "follow", "hunt", "keep",
-        "kill", "make", "produce", "protect", "publish", "record", "repair", "save",
-        "search", "start", "stop", "take", "think", "train", "use", "watch",
-        "wear", "wonder", "bake", "camp", "carry", "climb", "copy", "design",
-        "develop", "discover", "dress", "examine", "perform", "spend", "walk", "wash",
-        "mark", "charm", "comfort", "pray", "wander", "bank", "garden", "box",
-        "ski", "trade", "vote", "joke", "whisper", "drum", "present", "review",
-        "rescue", "sign", "strike", "supply", "taste", "test", "shop", "hate",
-        
-        "drink", "quit", "dig", "text", "click", "browse", "abuse", "analyze",
-        "archive", "babysit", "baptize", "bat", "bathe", "batter", "betray", "bid",
-        "blend", "blog", "blot", "bluff", "bomb", "brew", "bribe", "bust",
-        "buzz", "campaign", "carve", "catalog", "cater", "certify", "chant", "chill",
-        "clarify", "clip", "collide", "commute", "conceal", "contend", "customize", "dampen",
-        "dine", "dip", "dump", "dust", "dye", "emit", "enchant", "endorse",
-        "evade", "fasten", "fertilize", "flatter", "forecast", "forward", "found", "frame",
-        "gamble", "glide", "grind", "grip", "harass", "howl", "improvise", "induce",
-        "invade", "jail", "jam", "knit", "lecture", "loan", "log", "lounge",
-        "normalize", "nurture", "paddle", "peel", "pitch", "plunge", "pop", "pose",
-        "post", "preach", "refer", "roast", "scan", "skip", "sniff", "spin",
-        "split", "spoil", "submit", "tackle", "tag", "tame", "tease", "toast",
-        "trim",
+        "send", "serve", "support", "travel", "visit", "wait", "win", "buy",
+        "catch", "clean", "cook", "draw", "farm", "fight", "follow", "hunt",
+        "keep", "kill", "make", "produce", "protect", "publish", "record", "repair",
+        "save", "search", "start", "stop", "take", "think", "train", "use",
+        "watch", "wear", "wonder", "bake", "camp", "carry", "climb", "copy",
+        "design", "develop", "discover", "dress", "examine", "perform", "spend", "walk",
+        "wash", "mark", "charm", "comfort", "pray", "wander", "bank", "garden",
+        "box", "ski", "trade", "vote", "joke", "whisper", "drum", "present",
+        "review", "rescue", "sign", "strike", "supply", "taste", "test", "shop",
+        "hate", "drink", "quit", "dig", "text", "click", "browse", "abuse",
+        "analyze", "archive", "babysit", "baptize", "bat", "bathe", "batter", "betray",
+        "bid", "blend", "blog", "blot", "bluff", "bomb", "brew", "bribe",
+        "bust", "buzz", "campaign", "carve", "catalog", "cater", "chant", "chill",
+        "clip", "collide", "commute", "conceal", "contend", "dampen", "dine", "dip",
+        "dump", "dust", "dye", "emit", "enchant", "endorse", "evade", "fasten",
+        "fertilize", "flatter", "forecast", "forward", "found", "frame", "gamble", "glide",
+        "grind", "grip", "harass", "howl", "improvise", "induce", "invade", "jail",
+        "jam", "knit", "lecture", "loan", "log", "lounge", "nurture", "paddle",
+        "peel", "pitch", "plunge", "pop", "pose", "post", "preach", "refer",
+        "roast", "scan", "skip", "sniff", "spin", "split", "spoil", "submit",
+        "tackle", "tag", "tame", "tease", "toast", "trim", "weld", "sweeten",
+        "appease", "avenge", "condense", "diffuse", "nullify", "quantify", "reap", "revolve",
+        "synthesize", "stiffen", "whiten", "freshen", "compute",
     )
 
     // ------------------------------------------------------------
@@ -496,80 +514,81 @@ internal object EnglishMorphology {
     // للجمع والملكية فقط؛ ما يصلح فعلاً بنفس اللفظ نُقل إلى الأفعال.
     // غير المعدود وغير المنتظم الجمع خارجها.
     private val countableNouns = listOf(
-        "life", "job", "kind", "brain", "breath", "chemical", "chief", "current",
-        "debt", "duty", "effort", "error", "event", "expert", "expression", "female",
-        "future", "hat", "heart", "joy", "junior", "middle", "moral", "native",
-        "patient", "plain", "representative", "resident", "secret", "skill", "speech", "standard",
-        "success", "sweet", "thought", "uniform", "accident", "activity", "actor", "actress",
-        "adult", "adventure", "affair", "afternoon", "agent", "agreement", "album", "ankle",
-        "anniversary", "apartment", "application", "appointment", "army", "arrangement", "arrow", "article",
-        "artist", "aspect", "assistant", "athlete", "attitude", "audience", "autumn", "year",
-        "day", "way", "thing", "world", "family", "student", "country", "problem",
-        "week", "government", "night", "area", "story", "fact", "month", "business",
-        "hour", "member", "car", "city", "community", "idea", "office", "door",
-        "morning", "girl", "boy", "moment", "policy", "nation", "college", "death",
-        "development", "role", "son", "relationship", "town", "road", "difference", "technology",
-        "sister", "hospital", "language", "song", "example", "evening", "decision", "choice",
-        "opportunity", "possibility", "failure", "opinion", "belief", "emotion", "character", "university",
-        "dollar", "victory", "crime", "marriage", "goal", "memory", "soul", "daughter",
-        "brother", "uncle", "aunt", "customer", "enemy", "employee", "king", "president",
-        "god", "grandmother", "grandfather", "lady", "animal", "cat", "elephant", "island",
-        "mountain", "river", "lake", "sea", "ocean", "village", "kitchen", "bathroom",
-        "bedroom", "hotel", "restaurant", "airport", "library", "church", "window", "street",
-        "magazine", "website", "photo", "ear", "apple", "banana", "orange", "lemon",
-        "meal", "dinner", "vegetable", "desk", "lamp", "engine", "newspaper", "shirt",
-        "jacket", "glove", "solution", "society", "religion", "science", "lesson", "exam",
-        "theory", "flight", "direction", "temperature", "length", "height", "width", "treatment",
-        "injury", "material", "quality", "quantity", "responsibility", "authority", "election", "spring",
-        "dictionary", "basket", "bean", "blade", "bullet", "camera", "candle", "canvas",
-        "capital", "chest", "cigarette", "citizen", "client", "colleague", "column", "comedy",
-        "component", "concept", "concert", "conference", "congress", "context", "cookie", "council",
-        "county", "cousin", "critic", "decade", "degree", "department", "deputy", "device",
-        "diamond", "disease", "domain", "dove", "dozen", "drama", "element", "elevator",
-        "elite", "envelope", "sleeve", "art", "defence", "law", "company", "system",
-        "scientist", "sky", "path", "century", "episode", "cell", "chapter", "word",
-        "mother", "father", "bone", "fruit", "joint", "mouth", "purpose", "spoon",
-        "weight", "journey", "school", "case", "room", "game", "minute", "body",
-        "war", "effect", "image", "dog", "letter", "birth", "resource", "spirit",
-        "sex", "husband", "neighbour", "guest", "queen", "lawyer", "bird", "horse",
-        "chicken", "monkey", "rabbit", "roof", "sun", "moon", "forest", "nose",
-        "tongue", "neck", "finger", "leg", "knee", "beard", "egg", "cake",
-        "breakfast", "bed", "cup", "glass", "plate", "machine", "plane", "truck",
-        "shoe", "sock", "collar", "culture", "course", "sport", "ball", "gift",
-        "fate", "clue", "tool", "noise", "bell", "berry", "brick", "calendar",
-        "carpet", "castle", "clerk", "couch", "crew", "curtain", "diagram", "dialogue",
-        "dimension", "doll", "sorrow",
-        "lot", "industry", "nature", "officer", "product", "director", "discussion", "situation",
-        "republic", "movie", "prince", "princess", "mayor", "governor", "senator", "pupil",
-        "professor", "secretary", "tourist", "passenger", "stranger", "victim", "prisoner", "detective",
-        "jury", "prison", "punishment", "weapon", "gun", "danger", "sympathy", "anxiety",
-        "pleasure", "tradition", "custom", "habit", "generation", "population", "economy", "environment",
-        "climate", "energy", "protein", "vitamin", "mineral", "earthquake", "valley", "hill",
-        "grape", "strawberry", "cherry", "onion", "carrot", "lamb", "sauce", "salad",
-        "pizza", "recipe", "ingredient", "menu", "vision", "nightmare", "rhythm", "poem",
-        "novel", "theatre", "festival", "scene", "musician", "editor", "visitor", "passport",
-        "vehicle", "forehead", "cheek", "chin", "lip", "jaw", "throat", "eyebrow",
-        "waist", "hip", "heel", "palm", "thumb", "muscle", "nerve", "vein",
-        "lung", "liver", "kidney", "skull", "toe", "fever", "virus", "infection",
-        "allergy", "symptom", "vaccine", "surgery", "operation", "therapy", "clinic", "pharmacy",
-        "dentist", "surgeon", "physician", "pill", "headache", "strength", "friendship", "membership",
-        "stair", "sofa", "scandal", "oven", "fridge", "television", "sector", "laptop",
-        "scope", "keyboard", "battery", "towel", "toothbrush", "necklace", "pattern", "competition",
-        "stadium", "gym", "medal", "birthday", "wedding", "funeral", "ceremony", "celebration",
-        "invitation", "parliament", "democracy", "kingdom", "empire", "depression", "session", "tension",
+        "life", "job", "kind", "brain", "breath", "chief", "current", "debt",
+        "duty", "effort", "error", "event", "expert", "female", "future", "hat",
+        "heart", "joy", "junior", "middle", "moral", "native", "patient", "plain",
+        "representative", "resident", "secret", "skill", "speech", "standard", "success", "sweet",
+        "thought", "uniform", "accident", "actor", "actress", "adult", "adventure", "affair",
+        "afternoon", "agent", "agreement", "album", "ankle", "anniversary", "apartment", "appointment",
+        "army", "arrangement", "arrow", "article", "artist", "aspect", "assistant", "athlete",
+        "attitude", "audience", "autumn", "year", "day", "way", "thing", "world",
+        "family", "student", "country", "problem", "week", "government", "night", "area",
+        "story", "fact", "month", "business", "hour", "member", "car", "city",
+        "community", "idea", "office", "door", "morning", "girl", "boy", "moment",
+        "policy", "nation", "college", "death", "development", "role", "son", "relationship",
+        "town", "road", "technology", "sister", "hospital", "language", "song", "example",
+        "evening", "choice", "opportunity", "failure", "opinion", "belief", "emotion", "character",
+        "university", "dollar", "victory", "crime", "marriage", "goal", "memory", "soul",
+        "daughter", "brother", "uncle", "aunt", "customer", "enemy", "employee", "king",
+        "president", "god", "grandmother", "grandfather", "lady", "animal", "cat", "elephant",
+        "island", "mountain", "river", "lake", "sea", "ocean", "village", "kitchen",
+        "bathroom", "bedroom", "hotel", "restaurant", "airport", "library", "church", "window",
+        "street", "magazine", "website", "photo", "ear", "apple", "banana", "orange",
+        "lemon", "meal", "dinner", "vegetable", "desk", "lamp", "engine", "newspaper",
+        "shirt", "jacket", "glove", "society", "religion", "science", "lesson", "exam",
+        "theory", "flight", "temperature", "length", "height", "width", "treatment", "injury",
+        "material", "quality", "quantity", "authority", "spring", "dictionary", "basket", "bean",
+        "blade", "bullet", "camera", "candle", "canvas", "capital", "chest", "cigarette",
+        "citizen", "client", "colleague", "column", "comedy", "component", "concept", "concert",
+        "conference", "congress", "context", "cookie", "council", "county", "cousin", "critic",
+        "decade", "degree", "department", "deputy", "device", "diamond", "disease", "domain",
+        "dove", "dozen", "drama", "element", "elevator", "elite", "envelope", "sleeve",
+        "art", "defence", "law", "company", "system", "scientist", "sky", "path",
+        "century", "episode", "cell", "chapter", "word", "mother", "father", "bone",
+        "fruit", "joint", "mouth", "purpose", "spoon", "weight", "journey", "school",
+        "case", "room", "game", "minute", "body", "war", "effect", "image",
+        "dog", "letter", "birth", "resource", "spirit", "sex", "husband", "neighbour",
+        "guest", "queen", "lawyer", "bird", "horse", "chicken", "monkey", "rabbit",
+        "roof", "sun", "moon", "forest", "nose", "tongue", "neck", "finger",
+        "leg", "knee", "beard", "egg", "cake", "breakfast", "bed", "cup",
+        "glass", "plate", "machine", "plane", "truck", "shoe", "sock", "collar",
+        "culture", "course", "sport", "ball", "gift", "fate", "clue", "tool",
+        "noise", "bell", "berry", "brick", "calendar", "carpet", "castle", "clerk",
+        "couch", "crew", "curtain", "diagram", "dialogue", "dimension", "doll", "sorrow",
+        "lot", "industry", "nature", "officer", "product", "director", "situation", "republic",
+        "movie", "prince", "princess", "mayor", "governor", "senator", "pupil", "professor",
+        "secretary", "tourist", "passenger", "stranger", "victim", "prisoner", "detective", "jury",
+        "prison", "punishment", "weapon", "gun", "danger", "sympathy", "anxiety", "pleasure",
+        "tradition", "custom", "habit", "population", "economy", "environment", "climate", "energy",
+        "protein", "vitamin", "mineral", "earthquake", "valley", "hill", "grape", "strawberry",
+        "cherry", "onion", "carrot", "lamb", "sauce", "salad", "pizza", "recipe",
+        "ingredient", "menu", "vision", "nightmare", "rhythm", "poem", "novel", "theatre",
+        "festival", "scene", "musician", "editor", "visitor", "passport", "vehicle", "forehead",
+        "cheek", "chin", "lip", "jaw", "throat", "eyebrow", "waist", "hip",
+        "heel", "palm", "thumb", "muscle", "nerve", "vein", "lung", "liver",
+        "kidney", "skull", "toe", "fever", "virus", "allergy", "symptom", "vaccine",
+        "surgery", "therapy", "clinic", "pharmacy", "dentist", "surgeon", "physician", "pill",
+        "headache", "strength", "friendship", "membership", "stair", "sofa", "scandal", "oven",
+        "fridge", "television", "sector", "laptop", "scope", "keyboard", "battery", "towel",
+        "toothbrush", "necklace", "pattern", "stadium", "gym", "medal", "birthday", "wedding",
+        "funeral", "ceremony", "parliament", "democracy", "kingdom", "empire", "session", "tension",
         "mood", "goat", "pig", "lion", "tiger", "fox", "rat", "frog",
         "turtle", "shark", "whale", "dolphin", "penguin", "owl", "eagle", "butterfly",
         "bee", "ant", "spider", "mosquito", "insect", "monster", "angel", "devil",
-        "planet", "rainbow", "alphabet", "vocabulary", "certificate", "percentage", "ability", "achievement",
-        "action", "advantage", "advertisement", "agency", "appearance", "argument", "association", "candidate",
-        "category", "dad", "mum", "guy", "item", "method", "period", "region",
-        "section", "status", "task", "title", "topic", "union", "unit", "version",
-        "volume", "zoo", "hall", "hole", "gate", "fee", "loss", "manner",
-        "museum", "occasion", "option", "origin", "outcome", "panel", "passion", "penny",
-        "piano", "portion", "principle", "priority", "procedure", "profession", "property", "proposal",
-        "reaction", "reality", "recovery", "reduction", "seminar", "reflection", "regulation", "remainder",
-        "replacement", "reputation", "requirement", "resolution", "response", "revenue", "revolution", "rose",
-        "routine", "salary", "sale", "fright", "insight", "talent",
+        "planet", "rainbow", "alphabet", "vocabulary", "certificate", "percentage", "achievement", "advantage",
+        "advertisement", "argument", "candidate", "category", "dad", "mum", "guy", "item",
+        "method", "period", "region", "section", "status", "task", "title", "topic",
+        "union", "unit", "version", "volume", "zoo", "hall", "hole", "gate",
+        "fee", "loss", "manner", "museum", "occasion", "option", "origin", "outcome",
+        "panel", "passion", "penny", "piano", "portion", "principle", "priority", "procedure",
+        "profession", "property", "reaction", "recovery", "seminar", "remainder", "replacement", "reputation",
+        "requirement", "response", "revenue", "revolution", "rose", "routine", "salary", "sale",
+        "fright", "insight", "talent", "pond", "shore", "frost", "tide", "fantasy",
+        "melody", "tragedy", "statue", "monument", "witch", "fairy", "dragon", "terrace",
+        "jug", "tray", "kite", "flute", "socket", "tram", "meadow", "canal",
+        "lyric", "sculpture", "souvenir", "wizard", "zombie", "electrician", "artery", "eyelid",
+        "nostril", "shin", "buttock", "skeleton", "crutch", "fibre", "scent", "odour",
+        "seam",
     )
 
     // ------------------------------------------------------------
@@ -579,24 +598,22 @@ internal object EnglishMorphology {
     // أسماء غير معدودة أو جمعها غير منتظم: أصول بلا دالة جمع.
     private val plainNouns = listOf(
         "worth", "deer", "maximum", "medium", "minimum", "potential", "hair", "faith",
-        "peace", "mercy", "truth", "youth", "security", "history", "medicine", "behaviour",
-        "meat", "food", "liquid", "tooth", "freedom", "magic", "sugar", "soup",
-        "juice", "blood",
-        "people", "person", "woman", "man", "money", "information", "health", "education",
-        "foot", "evidence", "attention", "data", "news", "music", "north", "south",
-        "east", "west", "half", "thief", "safety", "courage", "patience", "honesty",
-        "gratitude", "guilt", "relief", "excitement", "agriculture", "traffic", "wealth", "poverty",
-        "furniture", "equipment", "luggage", "homework", "knowledge", "advice", "pollution", "electricity",
+        "peace", "mercy", "truth", "youth", "history", "medicine", "behaviour", "meat",
+        "food", "liquid", "tooth", "freedom", "magic", "sugar", "soup", "juice",
+        "blood", "people", "person", "woman", "man", "money", "health", "foot",
+        "data", "news", "music", "north", "south", "east", "west", "half",
+        "thief", "courage", "gratitude", "guilt", "relief", "excitement", "agriculture", "traffic",
+        "wealth", "poverty", "furniture", "equipment", "luggage", "homework", "knowledge", "advice",
         "lightning", "grass", "rice", "bread", "cheese", "beef", "pork", "flour",
         "pasta", "chocolate", "coffee", "tea", "beer", "wine", "alcohol", "cafe",
-        "imagination", "laughter", "satisfaction", "literature", "poetry", "calf", "flu", "cancer",
-        "diabetes", "asthma", "childhood", "shelf", "mouse", "soap", "jewellery", "underwear",
-        "clothes", "football", "basketball", "tennis", "golf", "confidence", "sheep", "heaven",
-        "hell", "earth", "sunshine", "soil", "dirt", "wood", "metal", "plastic",
-        "cloth", "leather", "cotton", "wool", "gold", "silver", "steel", "grammar",
-        "mathematics", "geography", "biology", "chemistry", "physics", "economics", "politics", "philosophy",
-        "psychology", "justice", "luck", "oxygen", "privacy", "protection", "resistance", "internet",
-        "remorse", "tact",
+        "laughter", "literature", "poetry", "calf", "flu", "cancer", "diabetes", "asthma",
+        "childhood", "shelf", "mouse", "soap", "jewellery", "underwear", "clothes", "football",
+        "basketball", "tennis", "golf", "sheep", "heaven", "hell", "earth", "sunshine",
+        "soil", "dirt", "wood", "metal", "plastic", "cloth", "leather", "cotton",
+        "wool", "gold", "silver", "steel", "grammar", "mathematics", "geography", "biology",
+        "chemistry", "physics", "economics", "politics", "philosophy", "psychology", "justice", "luck",
+        "oxygen", "privacy", "internet", "remorse", "tact", "mud", "ash", "fiction",
+        "awe", "wrath", "bacteria", "friction",
     )
 
     // ------------------------------------------------------------
@@ -612,8 +629,8 @@ internal object EnglishMorphology {
         "faith", "fear", "force", "grace", "hand", "mouth", "need", "rest",
         "spoon", "stress", "watch", "youth", "bliss", "boast", "colour", "disgrace",
         "dread", "fruit", "hate", "sorrow", "resource", "soul", "master", "fate",
-        "prayer", "pride", "will", "law",
-        "fright", "insight", "remorse", "tact",
+        "prayer", "pride", "will", "law", "fright", "insight", "remorse", "tact",
+        "awe", "wrath",
     )
     // ------------------------------------------------------------
     // Nouns taking -less suffix
@@ -626,20 +643,20 @@ internal object EnglishMorphology {
         "mind", "name", "need", "point", "rest", "sense", "sleep", "speech",
         "spot", "time", "word", "effort", "flaw", "hair", "law", "child",
         "friend", "sleeve", "tooth", "air", "art", "blood", "bone", "brain",
-        "breath", "cloud", "colour", "comfort", "defence", "doubt", "expression", "faith",
-        "feature", "flavour", "form", "fruit", "head", "paper", "price", "voice",
-        "state", "number", "eye", "house", "car", "back", "parent", "door",
-        "nation", "death", "class", "drug", "son", "road", "tree", "image",
-        "song", "letter", "emotion", "character", "dream", "goal", "memory", "spirit",
-        "soul", "sex", "shadow", "god", "horse", "flower", "church", "window",
-        "roof", "edge", "top", "bottom", "ground", "sun", "moon", "star",
-        "wind", "forest", "gas", "oil", "ear", "tongue", "neck", "shoulder",
-        "finger", "leg", "skin", "beard", "food", "egg", "sugar", "salt",
-        "meat", "key", "bag", "engine", "shirt", "shoe", "coat", "button",
-        "pocket", "ring", "sock", "belt", "collar", "culture", "religion", "flight",
-        "ticket", "map", "direction", "humour", "border", "clue", "mask", "stone",
-        "tail", "wing", "path", "noise", "root", "seed",
-        "guilt", "remorse", "tact", "talent",
+        "breath", "cloud", "colour", "comfort", "defence", "doubt", "faith", "feature",
+        "flavour", "form", "fruit", "head", "paper", "price", "voice", "state",
+        "number", "eye", "house", "car", "back", "parent", "door", "nation",
+        "death", "class", "drug", "son", "road", "tree", "image", "song",
+        "letter", "emotion", "character", "dream", "goal", "memory", "spirit", "soul",
+        "sex", "shadow", "god", "horse", "flower", "church", "window", "roof",
+        "edge", "top", "bottom", "ground", "sun", "moon", "star", "wind",
+        "forest", "gas", "oil", "ear", "tongue", "neck", "shoulder", "finger",
+        "leg", "skin", "beard", "food", "egg", "sugar", "salt", "meat",
+        "key", "bag", "engine", "shirt", "shoe", "coat", "button", "pocket",
+        "ring", "sock", "belt", "collar", "culture", "religion", "flight", "ticket",
+        "map", "humour", "border", "clue", "mask", "stone", "tail", "wing",
+        "path", "noise", "root", "seed", "guilt", "remorse", "tact", "talent",
+        "scent", "odour", "friction", "seam",
     )
 
     // ------------------------------------------------------------
@@ -649,117 +666,108 @@ internal object EnglishMorphology {
     // ===== قسم الصفات =====
     // صفات قصيرة قابلة للتفضيل بـ er/est.
     private val gradableAdjectives = listOf(
-        "big", "small", "happy", "quick", "slow", "fast", "easy", "hard",
-        "hot", "cold", "warm", "cool", "new", "old", "young", "long",
-        "short", "high", "low", "strong", "weak", "rich", "poor", "clean",
-        "dirty", "busy", "free", "ready", "early", "late", "sad", "angry",
-        "hungry", "thirsty", "healthy", "wealthy", "lucky", "pretty", "funny", "heavy",
-        "light", "dark", "bright", "soft", "loud", "quiet", "polite", "simple",
-        "gentle", "true", "large", "great", "good", "near", "deep", "wide",
-        "narrow", "thick", "thin", "fat", "tall", "full", "empty", "safe",
-        "dangerous", "famous", "serious", "important", "different", "similar", "special", "general",
-        "local", "national", "natural", "normal", "regular", "popular", "necessary", "responsible",
-        "obvious", "previous", "various", "curious", "nervous", "jealous", "conscious", "delicious",
-        "anxious", "certain", "possible", "whole", "basic", "public", "final", "real",
-        "able", "likely", "welcome", "aware", "afraid", "alive", "alone", "absent",
-        "absolute", "accurate", "active", "actual", "acute", "adequate", "alert", "appropriate",
-        "approximate", "arbitrary", "artificial", "attractive", "automatic", "average", "awful", "awkward",
-        "bitter", "blank", "blind", "bold", "brave", "brief", "brilliant", "broad",
-        "broken", "calm", "capable", "casual", "cautious", "central", "cheap", "chemical",
-        "chief", "civil", "classic", "clear", "clever", "close", "collective", "commercial",
-        "common", "compact", "complete", "complex", "comprehensive", "confident", "consistent", "constant",
-        "content", "continuous", "convenient", "conventional", "cooperative", "correct", "crazy", "creative",
-        "critical", "crucial", "cruel", "cultural", "current", "cute", "damp", "deaf",
-        "decent", "definite", "delicate", "democratic", "dense", "dependent", "desperate", "difficult",
-        "dim", "direct", "discrete", "distinct", "diverse", "dizzy", "domestic", "dominant",
-        "dramatic", "dry", "dull", "eager", "economic", "effective", "efficient", "elastic",
-        "elegant", "emotional", "enormous", "enthusiastic", "entire", "equal", "essential", "ethical",
-        "evident", "exact", "excellent", "exceptional", "exclusive", "expensive", "expert", "explicit",
-        "extensive", "external", "extreme", "faint", "fair", "false", "familiar", "fancy",
-        "fantastic", "fatal", "favourite", "feeble", "female", "fierce", "financial", "fine",
+        "big", "small", "happy", "quick", "slow", "fast", "hard", "hot",
+        "cold", "warm", "cool", "new", "old", "young", "long", "short",
+        "high", "low", "strong", "weak", "rich", "poor", "clean", "busy",
+        "free", "ready", "early", "late", "sad", "hungry", "thirsty", "pretty",
+        "heavy", "light", "dark", "bright", "soft", "loud", "quiet", "polite",
+        "simple", "gentle", "true", "large", "great", "good", "near", "deep",
+        "wide", "narrow", "thick", "thin", "fat", "tall", "full", "empty",
+        "safe", "dangerous", "famous", "serious", "important", "different", "similar", "special",
+        "general", "local", "normal", "regular", "popular", "necessary", "responsible", "obvious",
+        "previous", "various", "curious", "nervous", "jealous", "conscious", "delicious", "anxious",
+        "certain", "possible", "whole", "basic", "public", "final", "real", "able",
+        "likely", "welcome", "aware", "afraid", "alive", "alone", "absent", "absolute",
+        "accurate", "active", "actual", "acute", "adequate", "alert", "appropriate", "approximate",
+        "arbitrary", "artificial", "attractive", "automatic", "average", "awful", "awkward", "bitter",
+        "blank", "blind", "bold", "brave", "brief", "brilliant", "broad", "broken",
+        "calm", "capable", "casual", "cautious", "cheap", "chief", "civil", "classic",
+        "clear", "clever", "close", "collective", "commercial", "common", "compact", "complete",
+        "complex", "comprehensive", "confident", "consistent", "constant", "content", "continuous", "convenient",
+        "conventional", "cooperative", "correct", "crazy", "creative", "crucial", "cruel", "current",
+        "cute", "damp", "deaf", "decent", "definite", "delicate", "democratic", "dense",
+        "dependent", "desperate", "difficult", "dim", "direct", "discrete", "distinct", "diverse",
+        "dizzy", "domestic", "dominant", "dramatic", "dry", "dull", "eager", "economic",
+        "effective", "efficient", "elastic", "elegant", "enormous", "enthusiastic", "entire", "equal",
+        "essential", "ethical", "evident", "exact", "excellent", "exceptional", "exclusive", "expensive",
+        "expert", "explicit", "extensive", "external", "extreme", "faint", "fair", "false",
+        "familiar", "fancy", "fantastic", "favourite", "feeble", "female", "fierce", "fine",
         "firm", "first", "fit", "flat", "flexible", "fluent", "fond", "foolish",
-        "foreign", "formal", "fortunate", "fragile", "frequent", "fresh", "frozen", "fundamental",
-        "furious", "future", "generous", "genuine", "glad", "global", "glorious", "gorgeous",
-        "grateful", "greedy", "grim", "guilty", "harsh", "hidden", "holy", "honest",
-        "horrible", "huge", "human", "humble", "ideal", "identical", "idle", "ignorant",
-        "illegal", "immediate", "immense", "impatient", "implicit", "impressive", "independent", "individual",
-        "industrial", "inevitable", "informal", "inherent", "initial", "innocent", "innovative", "insane",
-        "insecure", "instant", "intellectual", "intelligent", "intense", "intensive", "internal", "international",
-        "intimate", "invisible", "ironic", "joint", "junior", "just", "keen", "kind",
-        "known", "lame", "last", "lazy", "lean", "legal", "legitimate", "liquid",
-        "little", "loose", "loyal", "mad", "magic", "main", "major", "manual",
-        "marginal", "massive", "maximum", "mechanical", "medical", "medium", "mental", "mere",
-        "merry", "middle", "mild", "military", "minimal", "minimum", "minor", "miserable",
-        "abnormal", "abrupt", "absurd", "abstract", "accessible", "accidental", "additional", "administrative",
-        "adventurous", "affectionate", "aggressive", "alternative", "ambitious", "ample", "ancient", "annual",
-        "apparent", "arrogant", "artistic", "ashamed", "asleep", "athletic", "attentive", "awake",
-        "bad", "bare", "beneficial", "biological", "bizarre", "black", "blue", "brown",
-        "brutal", "childish", "classical", "clinical", "cloudy", "clumsy", "competitive", "conservative",
-        "contemporary", "courageous", "criminal", "dead", "decisive", "defensive", "double", "dumb",
-        "educational", "electric", "energetic", "environmental", "eventual", "extraordinary", "far", "grey",
-        "historical", "hurt", "impossible", "improbable", "incredible", "irregular", "irrelevant", "logical",
-        "magnificent", "male", "marvellous", "mature", "messy", "mistaken", "modern", "modest",
-        "moist", "mortal", "mysterious", "naive", "naked", "nasty", "neat", "negative",
-        "nice", "noble", "noisy", "nuclear", "numerous", "obedient", "occasional", "odd",
-        "offensive", "official", "only", "opposite", "optimistic", "ordinary", "organic", "original",
-        "other", "outstanding", "overall", "pale", "partial", "particular", "passionate", "passive",
-        "perfect", "permanent", "personal", "pessimistic", "physical", "pleasant", "political", "positive",
-        "practical", "precious", "precise", "pregnant", "premature", "primary", "principal", "private",
-        "probable", "productive", "professional", "profound", "prominent", "proper", "protective", "proud",
-        "pure", "purple", "racial", "radical", "rainy", "random", "rapid", "rare",
-        "rational", "raw", "realistic", "recent", "reckless", "relative", "religious", "reluctant",
-        "remote", "ridiculous", "rigid", "ripe", "risky", "romantic", "rough", "round",
-        "royal", "rude", "rural", "same", "satisfactory", "scary", "scientific", "secondary",
-        "secure", "selfish", "senior", "sensitive", "separate", "severe", "shallow", "sharp",
-        "shiny", "shy", "sick", "significant", "silent", "silly", "single", "skilled",
-        "sleepy", "slight", "slim", "smart", "smooth", "social", "solid", "sore",
-        "sorry", "sour", "specific", "spicy", "spiritual", "stable", "steady", "steep",
-        "stiff", "still", "straight", "strange", "strict", "stupid", "substantial", "subtle",
-        "sudden", "sunny", "super", "sure", "suspicious", "swift", "sympathetic", "tasty",
+        "foreign", "fortunate", "fragile", "frequent", "fresh", "frozen", "furious", "future",
+        "generous", "genuine", "glad", "global", "glorious", "gorgeous", "grateful", "greedy",
+        "grim", "harsh", "hidden", "holy", "honest", "horrible", "huge", "human",
+        "humble", "identical", "idle", "ignorant", "illegal", "immediate", "immense", "impatient",
+        "implicit", "impressive", "independent", "individual", "inevitable", "informal", "inherent", "innocent",
+        "innovative", "insane", "insecure", "instant", "intellectual", "intelligent", "intense", "intensive",
+        "internal", "international", "intimate", "invisible", "ironic", "joint", "junior", "just",
+        "keen", "kind", "known", "lame", "last", "lazy", "lean", "legal",
+        "legitimate", "liquid", "little", "loose", "loyal", "mad", "magic", "main",
+        "major", "manual", "marginal", "massive", "maximum", "medium", "mental", "mere",
+        "merry", "middle", "mild", "military", "minimum", "minor", "miserable", "abnormal",
+        "abrupt", "absurd", "abstract", "accessible", "additional", "administrative", "adventurous", "affectionate",
+        "aggressive", "alternative", "ambitious", "ample", "ancient", "annual", "apparent", "arrogant",
+        "artistic", "ashamed", "asleep", "athletic", "attentive", "awake", "bad", "bare",
+        "bizarre", "black", "blue", "brown", "brutal", "childish", "clumsy", "competitive",
+        "conservative", "contemporary", "courageous", "dead", "decisive", "defensive", "double", "dumb",
+        "electric", "energetic", "eventual", "extraordinary", "far", "grey", "hurt", "impossible",
+        "improbable", "incredible", "irregular", "irrelevant", "logical", "magnificent", "male", "marvellous",
+        "mature", "messy", "mistaken", "modern", "modest", "moist", "mortal", "mysterious",
+        "naive", "naked", "nasty", "neat", "negative", "nice", "noble", "nuclear",
+        "numerous", "obedient", "odd", "offensive", "only", "opposite", "optimistic", "ordinary",
+        "organic", "other", "outstanding", "overall", "pale", "particular", "passionate", "passive",
+        "perfect", "permanent", "pessimistic", "pleasant", "positive", "precious", "precise", "pregnant",
+        "premature", "primary", "principal", "private", "probable", "productive", "profound", "prominent",
+        "proper", "protective", "proud", "pure", "purple", "radical", "random", "rapid",
+        "rare", "raw", "realistic", "recent", "reckless", "relative", "religious", "reluctant",
+        "remote", "ridiculous", "rigid", "ripe", "romantic", "rough", "round", "royal",
+        "rude", "rural", "same", "satisfactory", "scientific", "secondary", "secure", "selfish",
+        "senior", "sensitive", "separate", "severe", "shallow", "sharp", "shy", "sick",
+        "significant", "silent", "silly", "single", "skilled", "slight", "slim", "smart",
+        "smooth", "solid", "sore", "sorry", "sour", "specific", "spicy", "stable",
+        "steady", "steep", "stiff", "still", "straight", "strange", "strict", "stupid",
+        "substantial", "subtle", "sudden", "super", "sure", "suspicious", "swift", "sympathetic",
         "technical", "temporary", "tender", "tense", "terrible", "thorough", "tidy", "tight",
-        "tiny", "tough", "traditional", "tragic", "transparent", "tremendous", "tricky", "trustworthy",
-        "typical", "ugly", "ultimate", "unique", "universal", "urban", "urgent", "usual",
-        "vague", "valid", "vast", "vertical", "violent", "virtual", "visible", "visual",
-        "vital", "vivid", "vulnerable", "weird", "well", "white", "wild", "willing",
-        "wise", "worthwhile", "worthy", "wrong", "yellow", "lone", "elder",
-        "red", "wet", "violet", "green", "pink", "golden", "soggy", "salty",
-        "bland", "stale", "rotten", "crisp", "blunt", "square", "crooked", "skinny",
-        "plump", "chubby", "muscular", "bald", "curly", "wavy", "spiky", "hairy",
-        "teenage", "gloomy", "grumpy", "moody", "sociable", "dishonest", "sincere", "disloyal",
-        "stingy", "tolerant", "intolerant", "lenient", "diligent", "imaginative", "nosy", "talkative",
-        "humorous", "witty", "handsome", "ill", "drowsy", "sober", "mute", "envious",
-        "superb", "splendid", "fake", "former", "punctual", "prompt", "gradual", "optional",
-        "sufficient", "scarce", "abundant", "sparse", "hollow", "coarse", "sticky", "slippery",
-        "greasy", "oily", "dusty", "muddy", "sandy", "rocky", "icy", "snowy",
-        "foggy", "windy", "stormy", "chilly", "frosty", "humid", "opaque", "yummy",
-        "northern", "southern", "eastern", "western", "upper", "inner", "outer", "front",
-        "left", "nearby", "distant", "indoor", "outdoor", "luxurious", "filthy", "impure",
-        "sensible", "illogical", "irrational", "sane", "impolite", "outgoing", "inactive", "mighty",
-        "obese", "overweight", "even", "circular", "triangular", "rectangular", "horizontal", "diagonal",
-        "parallel", "stuck", "lukewarm", "fragrant", "smelly", "stinky", "antique", "immature",
-        "eternal", "infrequent", "atypical", "indefinite", "ambiguous", "incorrect", "inaccurate", "incomplete",
-        "total", "triple", "multiple", "extra", "inadequate", "insufficient", "giant", "miniature",
-        "juicy", "creamy", "crunchy", "chewy", "edible", "inedible", "metallic", "silky",
-        "numb", "stubborn", "insensitive", "supportive", "expressive", "inclusive", "indecisive", "progressive",
-        "ineffective", "inefficient", "deficient", "gracious", "vicious", "tedious", "fabulous", "regional",
-        "agricultural", "surgical", "psychological", "theoretical", "tropical", "ethnic", "historic", "patriotic",
+        "tiny", "tough", "tragic", "transparent", "tremendous", "trustworthy", "ugly", "ultimate",
+        "unique", "universal", "urban", "urgent", "usual", "vague", "valid", "vast",
+        "vertical", "violent", "virtual", "visible", "vital", "vivid", "vulnerable", "weird",
+        "well", "white", "wild", "willing", "wise", "worthwhile", "wrong", "yellow",
+        "lone", "elder", "red", "wet", "violet", "green", "pink", "golden",
+        "soggy", "bland", "stale", "rotten", "crisp", "blunt", "square", "crooked",
+        "plump", "chubby", "muscular", "bald", "spiky", "teenage", "gloomy", "grumpy",
+        "sociable", "dishonest", "sincere", "disloyal", "stingy", "tolerant", "intolerant", "lenient",
+        "diligent", "imaginative", "talkative", "humorous", "witty", "handsome", "ill", "drowsy",
+        "sober", "mute", "envious", "superb", "splendid", "fake", "former", "punctual",
+        "prompt", "gradual", "sufficient", "scarce", "abundant", "sparse", "hollow", "coarse",
+        "greasy", "muddy", "sandy", "icy", "foggy", "frosty", "humid", "opaque",
+        "yummy", "northern", "southern", "eastern", "western", "upper", "inner", "outer",
+        "front", "left", "nearby", "distant", "indoor", "outdoor", "luxurious", "filthy",
+        "impure", "sensible", "illogical", "irrational", "sane", "impolite", "outgoing", "inactive",
+        "mighty", "obese", "overweight", "even", "triangular", "rectangular", "horizontal", "diagonal",
+        "parallel", "stuck", "lukewarm", "fragrant", "stinky", "antique", "immature", "eternal",
+        "infrequent", "atypical", "indefinite", "ambiguous", "incorrect", "inaccurate", "incomplete", "total",
+        "triple", "multiple", "extra", "inadequate", "insufficient", "giant", "miniature", "creamy",
+        "crunchy", "chewy", "edible", "inedible", "silky", "numb", "stubborn", "insensitive",
+        "supportive", "expressive", "inclusive", "indecisive", "progressive", "ineffective", "inefficient", "deficient",
+        "gracious", "vicious", "tedious", "fabulous", "tropical", "ethnic", "historic", "patriotic",
         "compulsory", "mandatory", "voluntary", "imaginary", "legendary", "literary", "relevant", "moderate",
         "fashionable", "vacant", "alike", "due", "concrete", "deliberate", "dissimilar", "contrary",
         "subsequent", "supreme", "insignificant", "trivial", "inaccessible", "inconvenient", "inappropriate", "improper",
-        "imperfect", "incapable", "irresponsible", "immoral", "inhuman", "next", "fun", "musical",
-        "academic", "mutual", "lush", "portable", "electronic", "digital", "durable", "sturdy",
-        "robust", "overnight", "overdue", "newborn", "gay", "seasonal", "bankrupt", "profitable",
-        "allergic", "chronic", "immune", "frank", "indirect", "secretive", "assertive", "submissive",
-        "disobedient", "rebellious", "stylish", "trendy", "scruffy", "shabby", "glamorous", "nutritious",
-        "vegetarian", "itchy", "sustainable", "renewable", "recyclable", "sweaty", "bloody", "bony",
-        "fleshy", "wrinkly", "spotty", "bushy", "slender", "cosy", "roomy", "spacious",
-        "airy", "stuffy", "rusty", "glossy", "sparkly", "fuzzy", "fluffy", "spongy",
-        "woody", "glassy", "waxy", "grainy", "lumpy", "bumpy", "hilly", "knowledgeable",
-        "literate", "illiterate", "bilingual", "multilingual", "liberal", "secular", "divine", "sacred",
-        "evil", "wicked", "invalid", "festive", "naughty", "bossy", "pushy", "fussy",
-        "picky", "choosy", "needy", "clingy", "possessive", "homesick", "chatty", "sarcastic",
-        "comical", "hilarious", "theatrical", "poetic", "sentimental", "nostalgic", "dynamic", "online",
-        "offline", "mobile", "waterproof", "everyday",
+        "imperfect", "incapable", "irresponsible", "immoral", "inhuman", "next", "fun", "academic",
+        "mutual", "lush", "portable", "electronic", "digital", "durable", "sturdy", "robust",
+        "overnight", "overdue", "newborn", "gay", "bankrupt", "profitable", "allergic", "chronic",
+        "immune", "frank", "indirect", "secretive", "assertive", "submissive", "disobedient", "rebellious",
+        "stylish", "trendy", "scruffy", "shabby", "glamorous", "nutritious", "vegetarian", "itchy",
+        "sustainable", "renewable", "recyclable", "fleshy", "bushy", "slender", "cosy", "spacious",
+        "rusty", "glossy", "sparkly", "fuzzy", "fluffy", "spongy", "waxy", "grainy",
+        "lumpy", "knowledgeable", "literate", "illiterate", "bilingual", "multilingual", "liberal", "secular",
+        "divine", "sacred", "evil", "wicked", "invalid", "festive", "naughty", "bossy",
+        "possessive", "homesick", "sarcastic", "hilarious", "poetic", "sentimental", "nostalgic", "dynamic",
+        "online", "offline", "mobile", "waterproof", "everyday", "furry", "translucent", "matte",
+        "drab", "wily", "devious", "altruistic", "benevolent", "colossal", "minuscule", "copious",
+        "oblique", "cubic", "spiral", "jagged", "lofty", "sunken", "faraway", "offshore",
+        "provincial", "peripheral", "foremost", "transient", "perennial", "prehistoric", "bogus", "phony",
+        "pristine", "atrocious", "obnoxious", "wretched", "lonesome", "strenuous", "painstaking", "meticulous",
+        "intricate", "impractical", "plausible", "tentative", "provisional", "hypothetical", "tangible", "fanatical",
     ).distinct()
 
     // ------------------------------------------------------------
@@ -768,40 +776,34 @@ internal object EnglishMorphology {
     // ------------------------------------------------------------
     // صفات التفضيل بـ er/est فقط، لا الطويلة التي تأخذ more/most.
     private val erEstAdjectives = setOf(
-        "big", "small", "happy", "quick", "slow", "fast", "easy", "hard",
-        "hot", "cold", "warm", "cool", "new", "old", "young", "long",
-        "short", "high", "low", "strong", "weak", "rich", "poor", "clean",
-        "dirty", "busy", "free", "ready", "early", "late", "sad", "angry",
-        "hungry", "thirsty", "healthy", "wealthy", "lucky", "pretty", "funny", "heavy",
-        "light", "dark", "bright", "soft", "loud", "quiet", "polite", "simple",
-        "gentle", "large", "great", "near", "deep", "wide", "narrow", "thick",
-        "thin", "fat", "tall", "full", "empty", "safe", "brave", "brief",
-        "broad", "calm", "cheap", "clear", "clever", "close", "cruel", "cute",
-        "damp", "dry", "dull", "fair", "fierce", "fine", "firm", "flat",
-        "fond", "fresh", "glad", "grim", "harsh", "kind", "lame", "lean",
-        "mad", "mild", "true", "ample", "bare", "black", "blue", "brown",
-        "cloudy", "clumsy", "dumb", "grey", "messy", "moist", "nasty", "neat",
-        "nice", "noble", "noisy", "odd", "pale", "proud", "pure", "rainy",
-        "rare", "raw", "remote", "ripe", "risky", "rough", "round", "rude",
-        "scary", "shallow", "sharp", "shiny", "shy", "sick", "silly", "sleepy",
-        "slight", "slim", "smart", "smooth", "sore", "sorry", "sour", "spicy",
-        "stable", "steady", "steep", "stiff", "straight", "strange", "strict", "stupid",
-        "subtle", "sunny", "sure", "swift", "tasty", "tense", "tidy", "tight",
-        "tiny", "tough", "tricky", "ugly", "vague", "vast", "weird", "white",
-        "wild", "wise", "worthy", "yellow",
-        "red", "wet", "green", "pink", "soggy", "salty", "bland", "stale",
-        "crisp", "blunt", "square", "skinny", "plump", "chubby", "bald", "curly",
-        "wavy", "spiky", "hairy", "gloomy", "grumpy", "moody", "stingy", "nosy",
-        "witty", "handsome", "drowsy", "sober", "prompt", "scarce", "sparse", "hollow",
-        "coarse", "sticky", "greasy", "oily", "dusty", "muddy", "sandy", "rocky",
-        "icy", "snowy", "foggy", "windy", "stormy", "chilly", "frosty", "yummy",
-        "filthy", "sane", "mighty", "smelly", "stinky", "juicy", "creamy", "crunchy",
-        "chewy", "silky", "lush", "sturdy", "gay", "frank", "trendy", "scruffy",
-        "shabby", "itchy", "sweaty", "bloody", "bony", "fleshy", "wrinkly", "spotty",
-        "bushy", "slender", "cosy", "roomy", "airy", "stuffy", "rusty", "glossy",
-        "sparkly", "fuzzy", "fluffy", "spongy", "woody", "glassy", "waxy", "grainy",
-        "lumpy", "bumpy", "hilly", "divine", "evil", "wicked", "naughty", "bossy",
-        "pushy", "fussy", "picky", "choosy", "needy", "clingy", "chatty",
+        "big", "small", "happy", "quick", "slow", "fast", "hard", "hot",
+        "cold", "warm", "cool", "new", "old", "young", "long", "short",
+        "high", "low", "strong", "weak", "rich", "poor", "clean", "busy",
+        "free", "ready", "early", "late", "sad", "hungry", "thirsty", "pretty",
+        "heavy", "light", "dark", "bright", "soft", "loud", "quiet", "polite",
+        "simple", "gentle", "large", "great", "near", "deep", "wide", "narrow",
+        "thick", "thin", "fat", "tall", "full", "empty", "safe", "brave",
+        "brief", "broad", "calm", "cheap", "clear", "clever", "close", "cruel",
+        "cute", "damp", "dry", "dull", "fair", "fierce", "fine", "firm",
+        "flat", "fond", "fresh", "glad", "grim", "harsh", "kind", "lame",
+        "lean", "mad", "mild", "true", "ample", "bare", "black", "blue",
+        "brown", "clumsy", "dumb", "grey", "messy", "moist", "nasty", "neat",
+        "nice", "noble", "odd", "pale", "proud", "pure", "rare", "raw",
+        "remote", "ripe", "rough", "round", "rude", "shallow", "sharp", "shy",
+        "sick", "silly", "slight", "slim", "smart", "smooth", "sore", "sorry",
+        "sour", "spicy", "stable", "steady", "steep", "stiff", "straight", "strange",
+        "strict", "stupid", "subtle", "sure", "swift", "tense", "tidy", "tight",
+        "tiny", "tough", "ugly", "vague", "vast", "weird", "white", "wild",
+        "wise", "yellow", "red", "wet", "green", "pink", "soggy", "bland",
+        "stale", "crisp", "blunt", "square", "plump", "chubby", "bald", "spiky",
+        "gloomy", "grumpy", "stingy", "witty", "handsome", "drowsy", "sober", "prompt",
+        "scarce", "sparse", "hollow", "coarse", "greasy", "muddy", "sandy", "icy",
+        "foggy", "frosty", "yummy", "filthy", "sane", "mighty", "stinky", "creamy",
+        "crunchy", "chewy", "silky", "lush", "sturdy", "gay", "frank", "trendy",
+        "scruffy", "shabby", "itchy", "fleshy", "bushy", "slender", "cosy", "rusty",
+        "glossy", "sparkly", "fuzzy", "fluffy", "spongy", "waxy", "grainy", "lumpy",
+        "divine", "evil", "wicked", "naughty", "bossy", "furry", "drab", "wily",
+        "lofty", "phony",
     )
 
     // ------------------------------------------------------------
@@ -810,79 +812,74 @@ internal object EnglishMorphology {
     // ------------------------------------------------------------
     // صفات تقبل ly ظرفاً وتُستخدم به.
     private val lyAdjectives = setOf(
-        "quick", "happy", "slow", "easy", "sad", "angry", "healthy", "lucky",
-        "funny", "heavy", "light", "bright", "soft", "loud", "quiet", "polite",
-        "simple", "gentle", "true", "whole", "basic", "public", "final", "real",
-        "certain", "possible", "important", "different", "similar", "special", "general", "local",
-        "national", "natural", "normal", "regular", "popular", "necessary", "dangerous", "serious",
-        "obvious", "previous", "various", "famous", "curious", "nervous", "jealous", "conscious",
-        "delicious", "anxious", "strong", "weak", "clean", "dirty", "busy", "free",
+        "quick", "happy", "slow", "sad", "heavy", "light", "bright", "soft",
+        "loud", "quiet", "polite", "simple", "gentle", "true", "whole", "basic",
+        "public", "final", "real", "certain", "possible", "important", "different", "similar",
+        "special", "general", "local", "normal", "regular", "popular", "necessary", "dangerous",
+        "serious", "obvious", "previous", "various", "famous", "curious", "nervous", "jealous",
+        "conscious", "delicious", "anxious", "strong", "weak", "clean", "busy", "free",
         "ready", "large", "great", "near", "deep", "wide", "safe", "full",
         "empty", "absolute", "accurate", "active", "actual", "acute", "adequate", "appropriate",
         "approximate", "arbitrary", "artificial", "automatic", "average", "awful", "bitter", "blank",
         "blind", "bold", "brave", "brief", "brilliant", "broad", "calm", "capable",
-        "casual", "cautious", "central", "cheap", "civil", "classic", "clear", "clever",
-        "close", "collective", "commercial", "common", "complete", "complex", "comprehensive", "confident",
-        "consistent", "constant", "continuous", "convenient", "conventional", "correct", "creative", "critical",
-        "crucial", "cruel", "cultural", "current", "decent", "definite", "delicate", "democratic",
-        "dense", "dependent", "desperate", "difficult", "direct", "distinct", "diverse", "domestic",
-        "dominant", "dramatic", "dry", "eager", "economic", "effective", "efficient", "elegant",
-        "emotional", "enormous", "enthusiastic", "entire", "equal", "essential", "ethical", "evident",
-        "exact", "excellent", "exceptional", "exclusive", "expensive", "explicit", "extensive", "external",
-        "extreme", "fair", "false", "familiar", "fantastic", "fatal", "favourite", "fierce",
-        "financial", "fine", "firm", "first", "flexible", "fluent", "foolish", "foreign",
-        "formal", "fortunate", "frequent", "fresh", "fundamental", "furious", "generous", "genuine",
-        "glad", "global", "glorious", "grateful", "greedy", "grim", "guilty", "harsh",
-        "honest", "horrible", "huge", "human", "humble", "ideal", "identical", "ignorant",
-        "illegal", "immediate", "immense", "impatient", "implicit", "impressive", "abnormal", "abrupt",
-        "absurd", "abstract", "accessible", "accidental", "additional", "administrative", "adventurous", "affectionate",
-        "aggressive", "alternative", "ambitious", "ample", "annual", "apparent", "arrogant", "artistic",
-        "athletic", "attentive", "bad", "beneficial", "biological", "bizarre", "brutal", "childish",
-        "classical", "clinical", "clumsy", "competitive", "conservative", "courageous", "criminal", "decisive",
-        "defensive", "double", "dumb", "educational", "electric", "energetic", "environmental", "eventual",
-        "extraordinary", "historical", "impossible", "improbable", "incredible", "irregular", "irrelevant", "logical",
-        "magnificent", "marvellous", "mature", "messy", "mistaken", "modest", "moist", "mortal",
-        "mysterious", "naive", "naked", "nasty", "neat", "negative", "nice", "noble",
-        "noisy", "numerous", "obedient", "occasional", "odd", "offensive", "official", "optimistic",
-        "ordinary", "organic", "original", "outstanding", "pale", "partial", "particular", "passionate",
-        "passive", "perfect", "permanent", "personal", "pessimistic", "physical", "pleasant", "political",
-        "positive", "practical", "precious", "precise", "premature", "primary", "principal", "private",
-        "probable", "productive", "professional", "profound", "prominent", "proper", "protective", "proud",
-        "pure", "racial", "radical", "random", "rapid", "rare", "rational", "raw",
-        "realistic", "recent", "reckless", "relative", "religious", "reluctant", "remote", "ridiculous",
-        "rigid", "ripe", "risky", "romantic", "rough", "round", "royal", "rude",
-        "satisfactory", "scary", "scientific", "secondary", "secure", "selfish", "sensitive", "separate",
-        "severe", "shallow", "sharp", "shiny", "significant", "silent", "silly", "single",
-        "sleepy", "slight", "slim", "smart", "smooth", "social", "solid", "sore",
-        "sour", "specific", "spicy", "spiritual", "stable", "steady", "steep", "stiff",
-        "strange", "strict", "stupid", "substantial", "subtle", "sudden", "sure", "suspicious",
-        "swift", "sympathetic", "tasty", "technical", "temporary", "tender", "tense", "terrible",
-        "thorough", "tidy", "tight", "traditional", "tragic", "transparent", "tremendous", "tricky",
-        "typical", "ultimate", "unique", "universal", "urgent", "usual", "vague", "valid",
-        "vast", "vertical", "violent", "virtual", "visible", "visual", "vital", "vivid",
-        "vulnerable", "weird", "wild", "willing", "wise", "worthy", "wrong", "cost",
-        "day", "friend", "live", "lone", "love", "curl", "elder",
-        "soggy", "bland", "crisp", "blunt", "square", "crooked", "gloomy", "grumpy",
-        "moody", "dishonest", "sincere", "disloyal", "stingy", "tolerant", "intolerant", "lenient",
-        "diligent", "imaginative", "nosy", "humorous", "witty", "handsome", "drowsy", "sober",
-        "mute", "envious", "superb", "splendid", "former", "punctual", "prompt", "gradual",
-        "optional", "sufficient", "abundant", "sparse", "hollow", "coarse", "sticky", "icy",
-        "chilly", "frosty", "opaque", "distant", "luxurious", "filthy", "impure", "sensible",
-        "illogical", "irrational", "sane", "impolite", "inactive", "mighty", "even", "horizontal",
-        "diagonal", "fragrant", "immature", "eternal", "infrequent", "atypical", "indefinite", "ambiguous",
-        "incorrect", "inaccurate", "incomplete", "total", "inadequate", "insufficient", "numb", "stubborn",
-        "insensitive", "supportive", "expressive", "inclusive", "indecisive", "progressive", "ineffective", "inefficient",
-        "deficient", "gracious", "vicious", "tedious", "fabulous", "regional", "surgical", "psychological",
-        "theoretical", "ethnic", "historic", "patriotic", "compulsory", "voluntary", "relevant", "moderate",
-        "fashionable", "vacant", "concrete", "deliberate", "dissimilar", "subsequent", "supreme", "insignificant",
-        "trivial", "inconvenient", "inappropriate", "improper", "imperfect", "irresponsible", "immoral", "inhuman",
-        "musical", "academic", "mutual", "lush", "electronic", "digital", "sturdy", "robust",
-        "seasonal", "profitable", "chronic", "frank", "indirect", "secretive", "assertive", "submissive",
-        "disobedient", "rebellious", "stylish", "trendy", "scruffy", "shabby", "glamorous", "nutritious",
-        "sustainable", "cosy", "spacious", "airy", "stuffy", "glossy", "fuzzy", "fluffy",
-        "glassy", "bumpy", "knowledgeable", "liberal", "divine", "sacred", "evil", "wicked",
-        "invalid", "festive", "naughty", "bossy", "pushy", "fussy", "possessive", "chatty",
-        "sarcastic", "comical", "hilarious", "theatrical", "poetic", "sentimental", "nostalgic", "dynamic",
+        "casual", "cautious", "cheap", "civil", "classic", "clear", "clever", "close",
+        "collective", "commercial", "common", "complete", "complex", "comprehensive", "confident", "consistent",
+        "constant", "continuous", "convenient", "conventional", "correct", "creative", "crucial", "cruel",
+        "current", "decent", "definite", "delicate", "democratic", "dense", "dependent", "desperate",
+        "difficult", "direct", "distinct", "diverse", "domestic", "dominant", "dramatic", "dry",
+        "eager", "economic", "effective", "efficient", "elegant", "enormous", "enthusiastic", "entire",
+        "equal", "essential", "ethical", "evident", "exact", "excellent", "exceptional", "exclusive",
+        "expensive", "explicit", "extensive", "external", "extreme", "fair", "false", "familiar",
+        "fantastic", "favourite", "fierce", "fine", "firm", "first", "flexible", "fluent",
+        "foolish", "foreign", "fortunate", "frequent", "fresh", "furious", "generous", "genuine",
+        "glad", "global", "glorious", "grateful", "greedy", "grim", "harsh", "honest",
+        "horrible", "huge", "human", "humble", "identical", "ignorant", "illegal", "immediate",
+        "immense", "impatient", "implicit", "impressive", "abnormal", "abrupt", "absurd", "abstract",
+        "accessible", "additional", "administrative", "adventurous", "affectionate", "aggressive", "alternative", "ambitious",
+        "ample", "annual", "apparent", "arrogant", "artistic", "athletic", "attentive", "bad",
+        "bizarre", "brutal", "childish", "clumsy", "competitive", "conservative", "courageous", "decisive",
+        "defensive", "double", "dumb", "electric", "energetic", "eventual", "extraordinary", "impossible",
+        "improbable", "incredible", "irregular", "irrelevant", "logical", "magnificent", "marvellous", "mature",
+        "messy", "mistaken", "modest", "moist", "mortal", "mysterious", "naive", "naked",
+        "nasty", "neat", "negative", "nice", "noble", "numerous", "obedient", "odd",
+        "offensive", "optimistic", "ordinary", "organic", "outstanding", "pale", "particular", "passionate",
+        "passive", "perfect", "permanent", "pessimistic", "pleasant", "positive", "precious", "precise",
+        "premature", "primary", "principal", "private", "probable", "productive", "profound", "prominent",
+        "proper", "protective", "proud", "pure", "radical", "random", "rapid", "rare",
+        "raw", "realistic", "recent", "reckless", "relative", "religious", "reluctant", "remote",
+        "ridiculous", "rigid", "ripe", "romantic", "rough", "round", "royal", "rude",
+        "satisfactory", "scientific", "secondary", "secure", "selfish", "sensitive", "separate", "severe",
+        "shallow", "sharp", "significant", "silent", "silly", "single", "slight", "slim",
+        "smart", "smooth", "solid", "sore", "sour", "specific", "spicy", "stable",
+        "steady", "steep", "stiff", "strange", "strict", "stupid", "substantial", "subtle",
+        "sudden", "sure", "suspicious", "swift", "sympathetic", "technical", "temporary", "tender",
+        "tense", "terrible", "thorough", "tidy", "tight", "tragic", "transparent", "tremendous",
+        "ultimate", "unique", "universal", "urgent", "usual", "vague", "valid", "vast",
+        "vertical", "violent", "virtual", "visible", "vital", "vivid", "vulnerable", "weird",
+        "wild", "willing", "wise", "wrong", "cost", "day", "friend", "live",
+        "lone", "love", "curl", "elder", "soggy", "bland", "crisp", "blunt",
+        "square", "crooked", "gloomy", "grumpy", "dishonest", "sincere", "disloyal", "stingy",
+        "tolerant", "intolerant", "lenient", "diligent", "imaginative", "humorous", "witty", "handsome",
+        "drowsy", "sober", "mute", "envious", "superb", "splendid", "former", "punctual",
+        "prompt", "gradual", "sufficient", "abundant", "sparse", "hollow", "coarse", "icy",
+        "frosty", "opaque", "distant", "luxurious", "filthy", "impure", "sensible", "illogical",
+        "irrational", "sane", "impolite", "inactive", "mighty", "even", "horizontal", "diagonal",
+        "fragrant", "immature", "eternal", "infrequent", "atypical", "indefinite", "ambiguous", "incorrect",
+        "inaccurate", "incomplete", "total", "inadequate", "insufficient", "numb", "stubborn", "insensitive",
+        "supportive", "expressive", "inclusive", "indecisive", "progressive", "ineffective", "inefficient", "deficient",
+        "gracious", "vicious", "tedious", "fabulous", "ethnic", "historic", "patriotic", "compulsory",
+        "voluntary", "relevant", "moderate", "fashionable", "vacant", "concrete", "deliberate", "dissimilar",
+        "subsequent", "supreme", "insignificant", "trivial", "inconvenient", "inappropriate", "improper", "imperfect",
+        "irresponsible", "immoral", "inhuman", "academic", "mutual", "lush", "electronic", "digital",
+        "sturdy", "robust", "profitable", "chronic", "frank", "indirect", "secretive", "assertive",
+        "submissive", "disobedient", "rebellious", "stylish", "trendy", "scruffy", "shabby", "glamorous",
+        "nutritious", "sustainable", "cosy", "spacious", "glossy", "fuzzy", "fluffy", "knowledgeable",
+        "liberal", "divine", "sacred", "evil", "wicked", "invalid", "festive", "naughty",
+        "bossy", "possessive", "sarcastic", "hilarious", "poetic", "sentimental", "nostalgic", "dynamic",
+        "translucent", "drab", "devious", "altruistic", "benevolent", "colossal", "copious", "oblique",
+        "spiral", "jagged", "lofty", "provincial", "peripheral", "transient", "perennial", "atrocious",
+        "obnoxious", "wretched", "strenuous", "painstaking", "meticulous", "intricate", "impractical", "plausible",
+        "tentative", "provisional", "hypothetical", "tangible", "fanatical",
     )
 
     // ------------------------------------------------------------
@@ -891,63 +888,58 @@ internal object EnglishMorphology {
     // ------------------------------------------------------------
     // صفات تقبل ness مصدراً وتُستخدم به.
     private val nessAdjectives = setOf(
-        "happy", "sad", "kind", "dark", "weak", "ready", "busy", "easy",
-        "heavy", "aware", "bitter", "blind", "bold", "calm", "clever", "close",
-        "cold", "cool", "correct", "crazy", "cruel", "damp", "deaf", "deep",
-        "dense", "dim", "dry", "eager", "empty", "fair", "false", "fat",
-        "fierce", "firm", "fit", "flat", "fond", "foolish", "fresh", "full",
-        "gentle", "glad", "good", "great", "grim", "guilty", "hard", "harsh",
-        "hot", "humble", "hungry", "idle", "keen", "lame", "large", "late",
-        "lazy", "lean", "light", "likely", "loud", "low", "mad", "mild",
-        "narrow", "nervous", "new", "old", "polite", "poor", "quick", "quiet",
-        "real", "rich", "safe", "serious", "simple", "slow", "small", "soft",
-        "strong", "thick", "thin", "thirsty", "true", "warm", "wide", "young",
-        "absent", "absolute", "accurate", "active", "acute", "adequate", "alert", "appropriate",
-        "arbitrary", "awkward", "blank", "brave", "brief", "bright", "broad", "capable",
-        "casual", "cautious", "certain", "cheap", "civil", "common", "compact", "complete",
-        "complex", "conscious", "constant", "convenient", "creative", "curious", "decent", "definite",
-        "delicate", "dependent", "desperate", "different", "difficult", "direct", "dirty", "discrete",
-        "distinct", "dizzy", "dramatic", "dull", "effective", "efficient", "elegant", "enormous",
-        "equal", "essential", "exact", "excellent", "exclusive", "expensive", "explicit", "external",
-        "extreme", "faint", "fancy", "feeble", "fine", "flexible", "fluent", "foreign",
-        "fragile", "free", "frequent", "furious", "glorious", "gorgeous", "grateful", "greedy",
-        "healthy", "hidden", "high", "holy", "honest", "horrible", "huge", "human",
-        "ignorant", "immediate", "immense", "impressive", "abrupt", "abstract", "adventurous", "aggressive",
-        "ambitious", "ample", "attentive", "bad", "bare", "black", "blue", "brown",
-        "childish", "cloudy", "clumsy", "competitive", "dead", "decisive", "dumb", "grey",
-        "male", "messy", "moist", "mysterious", "naive", "naked", "nasty", "neat",
-        "nice", "noble", "noisy", "numerous", "odd", "offensive", "ordinary", "pale",
-        "passive", "perfect", "pleasant", "precious", "precise", "productive", "profound", "proud",
-        "pure", "purple", "rainy", "random", "rapid", "rare", "raw", "reckless",
-        "religious", "remote", "ridiculous", "rigid", "ripe", "risky", "rough", "round",
-        "rude", "same", "scary", "selfish", "sensitive", "separate", "severe", "shallow",
-        "sharp", "shiny", "sick", "silent", "silly", "single", "sleepy", "slight",
-        "slim", "smart", "smooth", "solid", "sore", "sorry", "sour", "spicy",
-        "steady", "steep", "stiff", "still", "straight", "strange", "strict", "stupid",
-        "subtle", "sudden", "sunny", "sure", "suspicious", "swift", "tasty", "temporary",
-        "tender", "tense", "thorough", "tidy", "tight", "tiny", "tough", "tremendous",
-        "tricky", "trustworthy", "ugly", "unique", "usual", "vague", "vast", "vivid",
-        "vulnerable", "weird", "well", "white", "wild", "willing", "wise", "worthy",
-        "wrong", "yellow",
-        "red", "wet", "green", "pink", "soggy", "salty", "bland", "stale",
-        "rotten", "crisp", "blunt", "square", "crooked", "skinny", "plump", "chubby",
-        "bald", "curly", "wavy", "spiky", "hairy", "gloomy", "grumpy", "moody",
-        "stingy", "nosy", "talkative", "witty", "handsome", "ill", "drowsy", "sober",
-        "mute", "envious", "prompt", "gradual", "scarce", "sparse", "hollow", "coarse",
-        "sticky", "slippery", "greasy", "oily", "dusty", "muddy", "sandy", "rocky",
-        "icy", "foggy", "windy", "stormy", "chilly", "frosty", "opaque", "yummy",
-        "luxurious", "filthy", "sensible", "sane", "impolite", "mighty", "even", "smelly",
-        "stinky", "indefinite", "ambiguous", "incorrect", "incomplete", "juicy", "creamy", "crunchy",
-        "chewy", "silky", "numb", "stubborn", "supportive", "expressive", "inclusive", "indecisive",
-        "ineffective", "gracious", "vicious", "tedious", "fabulous", "moderate", "concrete", "deliberate",
-        "inappropriate", "imperfect", "lush", "sturdy", "robust", "gay", "frank", "indirect",
-        "secretive", "assertive", "submissive", "rebellious", "stylish", "trendy", "scruffy", "shabby",
-        "nutritious", "itchy", "sweaty", "bloody", "bony", "fleshy", "wrinkly", "spotty",
-        "bushy", "slender", "cosy", "roomy", "spacious", "airy", "stuffy", "rusty",
-        "glossy", "sparkly", "fuzzy", "fluffy", "spongy", "woody", "glassy", "waxy",
-        "grainy", "lumpy", "bumpy", "hilly", "divine", "sacred", "evil", "wicked",
-        "festive", "naughty", "bossy", "pushy", "fussy", "picky", "choosy", "needy",
-        "clingy", "possessive", "homesick", "chatty", "hilarious",
+        "happy", "sad", "kind", "dark", "weak", "ready", "busy", "heavy",
+        "aware", "bitter", "blind", "bold", "calm", "clever", "close", "cold",
+        "cool", "correct", "crazy", "cruel", "damp", "deaf", "deep", "dense",
+        "dim", "dry", "eager", "empty", "fair", "false", "fat", "fierce",
+        "firm", "fit", "flat", "fond", "foolish", "fresh", "full", "gentle",
+        "glad", "good", "great", "grim", "hard", "harsh", "hot", "humble",
+        "hungry", "idle", "keen", "lame", "large", "late", "lazy", "lean",
+        "light", "likely", "loud", "low", "mad", "mild", "narrow", "nervous",
+        "new", "old", "polite", "poor", "quick", "quiet", "real", "rich",
+        "safe", "serious", "simple", "slow", "small", "soft", "strong", "thick",
+        "thin", "thirsty", "true", "warm", "wide", "young", "absent", "absolute",
+        "accurate", "active", "acute", "adequate", "alert", "appropriate", "arbitrary", "awkward",
+        "blank", "brave", "brief", "bright", "broad", "capable", "casual", "cautious",
+        "certain", "cheap", "civil", "common", "compact", "complete", "complex", "conscious",
+        "constant", "convenient", "creative", "curious", "decent", "definite", "delicate", "dependent",
+        "desperate", "different", "difficult", "direct", "discrete", "distinct", "dizzy", "dramatic",
+        "dull", "effective", "efficient", "elegant", "enormous", "equal", "essential", "exact",
+        "excellent", "exclusive", "expensive", "explicit", "external", "extreme", "faint", "fancy",
+        "feeble", "fine", "flexible", "fluent", "foreign", "fragile", "free", "frequent",
+        "furious", "glorious", "gorgeous", "grateful", "greedy", "hidden", "high", "holy",
+        "honest", "horrible", "huge", "human", "ignorant", "immediate", "immense", "impressive",
+        "abrupt", "abstract", "adventurous", "aggressive", "ambitious", "ample", "attentive", "bad",
+        "bare", "black", "blue", "brown", "childish", "clumsy", "competitive", "dead",
+        "decisive", "dumb", "grey", "male", "messy", "moist", "mysterious", "naive",
+        "naked", "nasty", "neat", "nice", "noble", "numerous", "odd", "offensive",
+        "ordinary", "pale", "passive", "perfect", "pleasant", "precious", "precise", "productive",
+        "profound", "proud", "pure", "purple", "random", "rapid", "rare", "raw",
+        "reckless", "religious", "remote", "ridiculous", "rigid", "ripe", "rough", "round",
+        "rude", "same", "selfish", "sensitive", "separate", "severe", "shallow", "sharp",
+        "sick", "silent", "silly", "single", "slight", "slim", "smart", "smooth",
+        "solid", "sore", "sorry", "sour", "spicy", "steady", "steep", "stiff",
+        "still", "straight", "strange", "strict", "stupid", "subtle", "sudden", "sure",
+        "suspicious", "swift", "temporary", "tender", "tense", "thorough", "tidy", "tight",
+        "tiny", "tough", "tremendous", "trustworthy", "ugly", "unique", "usual", "vague",
+        "vast", "vivid", "vulnerable", "weird", "well", "white", "wild", "willing",
+        "wise", "wrong", "yellow", "red", "wet", "green", "pink", "soggy",
+        "bland", "stale", "rotten", "crisp", "blunt", "square", "crooked", "plump",
+        "chubby", "bald", "spiky", "gloomy", "grumpy", "stingy", "talkative", "witty",
+        "handsome", "ill", "drowsy", "sober", "mute", "envious", "prompt", "gradual",
+        "scarce", "sparse", "hollow", "coarse", "greasy", "muddy", "sandy", "icy",
+        "foggy", "frosty", "opaque", "yummy", "luxurious", "filthy", "sensible", "sane",
+        "impolite", "mighty", "even", "stinky", "indefinite", "ambiguous", "incorrect", "incomplete",
+        "creamy", "crunchy", "chewy", "silky", "numb", "stubborn", "supportive", "expressive",
+        "inclusive", "indecisive", "ineffective", "gracious", "vicious", "tedious", "fabulous", "moderate",
+        "concrete", "deliberate", "inappropriate", "imperfect", "lush", "sturdy", "robust", "gay",
+        "frank", "indirect", "secretive", "assertive", "submissive", "rebellious", "stylish", "trendy",
+        "scruffy", "shabby", "nutritious", "itchy", "fleshy", "bushy", "slender", "cosy",
+        "spacious", "rusty", "glossy", "sparkly", "fuzzy", "fluffy", "spongy", "waxy",
+        "grainy", "lumpy", "divine", "sacred", "evil", "wicked", "festive", "naughty",
+        "bossy", "possessive", "homesick", "hilarious", "furry", "matte", "drab", "wily",
+        "devious", "copious", "oblique", "jagged", "lofty", "sunken", "bogus", "phony",
+        "pristine", "atrocious", "obnoxious", "wretched", "lonesome", "strenuous", "meticulous", "tentative",
     )
 
     // ------------------------------------------------------------
@@ -957,17 +949,167 @@ internal object EnglishMorphology {
     // صفات تقبل un النفي وتُستخدم بها.
     private val unAdjectives = setOf(
         "happy", "able", "aware", "certain", "clear", "common", "conscious", "fair",
-        "fit", "fortunate", "healthy", "important", "kind", "known", "likely", "lucky",
-        "natural", "necessary", "popular", "ready", "real", "safe", "true", "welcome",
-        "afraid", "attractive", "broken", "clean", "conventional", "cooperative", "equal", "familiar",
-        "grateful", "just", "adventurous", "aggressive", "ambitious", "ashamed", "beneficial", "competitive",
-        "conservative", "official", "original", "pleasant", "productive", "professional", "realistic", "religious",
-        "ripe", "romantic", "satisfactory", "scientific", "selfish", "skilled", "social", "stable",
+        "fit", "fortunate", "important", "kind", "known", "likely", "necessary", "popular",
+        "ready", "real", "safe", "true", "welcome", "afraid", "attractive", "broken",
+        "clean", "conventional", "cooperative", "equal", "familiar", "grateful", "just", "adventurous",
+        "aggressive", "ambitious", "ashamed", "competitive", "conservative", "pleasant", "productive", "realistic",
+        "religious", "ripe", "romantic", "satisfactory", "scientific", "selfish", "skilled", "stable",
         "steady", "sure", "sympathetic", "tidy", "trustworthy", "usual", "willing", "wise",
-        "worthy",
         "sociable", "imaginative", "even", "stuck", "ambiguous", "supportive", "gracious", "patriotic",
-        "fashionable", "musical", "academic", "seasonal", "profitable", "assertive", "sustainable", "fussy",
-        "poetic", "sentimental",
+        "fashionable", "academic", "profitable", "assertive", "sustainable", "poetic", "sentimental", "altruistic",
+        "benevolent", "well", "ethical",
+    )
+
+    // ------------------------------------------------------------
+    // SECTION 3B: -TION NOUN BASES
+    // قسم أصول أسماء tion: أفعال تولّد اسماً بلاحقة tion وation وsion، مثل create تولّد creation وdecide تولّد decision.
+    // ------------------------------------------------------------
+    private val tionNounVerbs = setOf(
+        "abolish", "absorb", "accelerate", "accommodate", "accumulate", "accuse", "acquire", "act",
+        "activate", "adapt", "administer", "admire", "admit", "adopt", "affirm", "aggravate",
+        "agitate", "allocate", "alter", "animate", "anticipate", "apply", "appreciate", "assert",
+        "associate", "assume", "attend", "attract", "attribute", "authorize", "automate", "calculate",
+        "calibrate", "cancel", "capitalize", "cease", "celebrate", "certify", "characterize", "cite",
+        "classify", "collect", "collide", "combine", "communicate", "compare", "compel", "compete",
+        "complete", "complicate", "compose", "compute", "concede", "concentrate", "conclude", "condemn",
+        "confess", "confirm", "confront", "connect", "consider", "construct", "consult", "consume",
+        "contemplate", "contend", "continue", "contract", "contribute", "convert", "convince", "cooperate",
+        "coordinate", "correct", "corrupt", "create", "criticize", "cultivate", "customize", "deceive",
+        "decide", "declare", "decorate", "dedicate", "define", "delete", "demolish", "demonstrate",
+        "depress", "deprive", "derive", "describe", "desert", "destroy", "detect", "determine",
+        "devote", "differentiate", "direct", "discuss", "dispose", "distinguish", "distribute", "divide",
+        "document", "dominate", "donate", "edit", "educate", "elaborate", "elect", "elevate",
+        "eliminate", "emit", "emphasize", "erect", "erode", "erupt", "estimate", "evacuate",
+        "evade", "evaluate", "evolve", "exaggerate", "examine", "exclude", "execute", "exhaust",
+        "exhibit", "expand", "expect", "expire", "explain", "explode", "exploit", "explore",
+        "express", "extend", "extract", "facilitate", "fascinate", "fertilize", "finalize", "flirt",
+        "form", "formulate", "found", "generate", "graduate", "hesitate", "identify", "illustrate",
+        "imagine", "imitate", "implement", "imply", "impose", "improvise", "include", "incorporate",
+        "indicate", "induce", "infect", "inflate", "inform", "initiate", "inject", "insert",
+        "inspect", "inspire", "install", "instruct", "integrate", "intend", "interact", "interpret",
+        "interrupt", "introduce", "invade", "invent", "investigate", "invite", "isolate", "justify",
+        "legalize", "liberate", "limit", "locate", "manipulate", "mediate", "medicate", "memorize",
+        "migrate", "minimize", "modify", "motivate", "move", "multiply", "narrate", "negotiate",
+        "normalize", "notify", "observe", "occupy", "omit", "operate", "oppose", "organize",
+        "participate", "penetrate", "perceive", "perfect", "permit", "persuade", "pollute", "possess",
+        "predict", "prepare", "present", "preserve", "prevent", "produce", "project", "promote",
+        "pronounce", "propose", "protect", "provide", "provoke", "publish", "qualify", "quote",
+        "realize", "receive", "recognize", "recommend", "reduce", "reflect", "register", "regulate",
+        "reject", "relate", "relax", "repeat", "represent", "reserve", "resolve", "restore",
+        "restrict", "retain", "reveal", "revise", "rotate", "satisfy", "select", "sense",
+        "separate", "simplify", "solve", "specify", "submit", "suggest", "summarize", "suspect",
+        "tax", "tempt", "transform", "translate", "transport", "unify", "utilize", "vary",
+        "verify",
+    )
+
+    // ------------------------------------------------------------
+    // SECTION 3C: -ITY/-TY NOUN BASES
+    // قسم أصول أسماء ity وty: صفات تولّد اسماً بلاحقة ity أو ty، مثل active تولّد activity وsafe تولّد safety.
+    // ------------------------------------------------------------
+    private val ityNounAdjectives = setOf(
+        "able", "abnormal", "absurd", "accessible", "active", "actual", "ambiguous", "antique",
+        "brief", "brutal", "capable", "civil", "clear", "complex", "continuous", "creative",
+        "criminal", "curious", "dense", "dissimilar", "diverse", "divine", "durable", "elastic",
+        "electric", "enormous", "equal", "eternal", "ethnic", "eventual", "exclusive", "extreme",
+        "false", "familiar", "fatal", "festive", "final", "flexible", "formal", "fragile",
+        "general", "generous", "human", "humble", "humid", "identical", "illegal", "immature",
+        "immense", "immoral", "immune", "impossible", "improbable", "impure", "inaccessible", "inactive",
+        "incapable", "inclusive", "incredible", "individual", "inevitable", "informal", "inhuman", "insane",
+        "insecure", "insensitive", "intense", "invalid", "invisible", "irrational", "irregular", "irresponsible",
+        "junior", "legal", "liquid", "local", "major", "marginal", "mature", "mental",
+        "minor", "mobile", "modern", "moral", "mortal", "multiple", "musical", "mutual",
+        "national", "necessary", "negative", "noble", "normal", "obese", "opaque", "original",
+        "partial", "particular", "passive", "personal", "popular", "portable", "positive", "possible",
+        "practical", "premature", "probable", "productive", "profitable", "profound", "public", "punctual",
+        "pure", "rapid", "rare", "rational", "real", "regular", "relative", "responsible",
+        "rigid", "sane", "scarce", "seasonal", "secure", "senior", "sensible", "sensitive",
+        "sentimental", "severe", "similar", "simple", "sincere", "sociable", "solid", "special",
+        "specific", "spiritual", "stable", "stupid", "sustainable", "technical", "total", "trivial",
+        "uniform", "universal", "urban", "valid", "visible", "vital", "vulnerable", "certain",
+        "cruel", "difficult", "entire", "honest", "loyal", "modest", "naive", "novel",
+        "royal", "safe", "sober", "subtle",
+    )
+
+    // ------------------------------------------------------------
+    // SECTION 3D: -AL/-ICAL BASES
+    // قسم أصول al وical: أسماء وأفعال تولّد صفة أو اسماً بلاحقة al أو ical، مثل nation تولّد national وhistory تولّد historical وarrive تولّد arrival.
+    // ------------------------------------------------------------
+    private val alSuffixBases = setOf(
+        "accident", "air", "agriculture", "alphabet", "approve", "arrive", "autumn", "behaviour",
+        "benefit", "betray", "biology", "bury", "category", "cell", "centre", "ceremony",
+        "chemistry", "circle", "classic", "clerk", "clinic", "coast", "comedy", "community",
+        "concept", "confidence", "congress", "context", "crime", "critic", "culture", "deny",
+        "department", "development", "differ", "dimension", "direction", "dismiss", "dispose", "economy",
+        "edit", "education", "election", "electricity", "emotion", "environment", "exist", "experience",
+        "face", "family", "fate", "finance", "form", "front", "function", "generation",
+        "geography", "government", "grammar", "habit", "history", "idea", "industry", "influence",
+        "information", "magic", "marriage", "mother", "mathematics", "maximum", "mayor", "machine",
+        "medicine", "memory", "method", "minimum", "music", "nose", "nation", "nature",
+        "occasion", "office", "operation", "option", "origin", "parent", "father", "period",
+        "person", "pharmacy", "philosophy", "physics", "politics", "practice", "president", "procedure",
+        "profession", "portion", "propose", "psychology", "race", "refuse", "region", "remove",
+        "rent", "reputation", "resident", "season", "secretary", "section", "sex", "situation",
+        "spirit", "surgery", "survive", "technology", "theatre", "theory", "topic", "tradition",
+        "tutor", "virus", "vision", "voice", "withdraw", "flower", "focus", "fund",
+        "metal", "number", "part", "reason", "society", "type", "empire", "initiate",
+        "judge", "sun", "element",
+    )
+
+    // ------------------------------------------------------------
+    // SECTION 3E: -Y ADJECTIVE BASES
+    // قسم أصول صفات y: أسماء وأفعال تولّد صفة بلاحقة y، مثل health تولّد healthy وrain تولّد rainy وspeed تولّد speedy.
+    // ------------------------------------------------------------
+    private val yAdjectiveBases = setOf(
+        "air", "blood", "bone", "bounce", "bump", "chat", "cheek", "cheese",
+        "chill", "choose", "class", "cling", "cloud", "curl", "curve", "dirt",
+        "dream", "dust", "earth", "edge", "fault", "fire", "fish", "fruit",
+        "fun", "fuss", "glass", "grass", "guilt", "hair", "hand", "health",
+        "hill", "juice", "jump", "luck", "milk", "mood", "need", "noise",
+        "nose", "oil", "pick", "push", "rain", "risk", "rock", "room",
+        "salt", "scare", "seed", "skin", "sleep", "slip", "smell", "smile",
+        "smoke", "snow", "spot", "spring", "star", "steel", "stick", "stone",
+        "storm", "stuff", "sugar", "sun", "sweat", "taste", "touch", "water",
+        "wave", "wealth", "wind", "wood", "wool", "worth", "wrinkle", "anger",
+        "ease", "speed", "cheer", "price", "catch", "ache", "run", "brain",
+        "dress", "fat", "head", "heart", "home", "length", "live", "love",
+        "paste", "patch", "pig", "rose", "sauce", "shake", "shine", "snap",
+        "trick", "winter", "tooth", "weight", "bubble", "wear",
+    )
+
+    // ------------------------------------------------------------
+    // SECTION 3F: -IZE/-IFY VERB BASES
+    // قسم أصول أفعال ize وify: صفات وأسماء تولّد فعلاً بلاحقة ize أو ify، مثل real تولّد realize وsimple تولّد simplify.
+    // ------------------------------------------------------------
+    private val izeIfyVerbBases = setOf(
+        "actual", "author", "beauty", "capital", "category", "central", "certain", "character",
+        "civil", "clear", "class", "code", "collective", "commercial", "criminal", "critic",
+        "custom", "democracy", "diverse", "dramatic", "economics", "electric", "energy", "equal",
+        "example", "external", "false", "familiar", "final", "formal", "general", "global",
+        "hospital", "human", "ideal", "individual", "industry", "intense", "internal", "international",
+        "item", "just", "legal", "legitimate", "liberal", "liquid", "local", "marginal",
+        "maximum", "mechanical", "memory", "military", "minimum", "mobile", "modern", "nation",
+        "normal", "note", "personal", "person", "politics", "popular", "priority", "private",
+        "professional", "public", "pure", "quality", "radical", "real", "regional", "regular",
+        "romantic", "scandal", "sign", "simple", "social", "solid", "special", "stable",
+        "standard", "sympathy", "system", "theory", "unit", "urban", "victim", "western",
+    )
+
+    // ------------------------------------------------------------
+    // SECTION 3G: -ANCE/-ENCE/-ANCY/-ENCY NOUN BASES
+    // قسم أصول أسماء ance وence وancy وency: صفات وأفعال تولّد اسماً بهذه اللواحق، مثل important تولّد importance وexist تولّد existence وurgent تولّد urgency.
+    // ------------------------------------------------------------
+    private val anceEnceNounBases = setOf(
+        "absent", "abundant", "accept", "allow", "annoy", "appear", "arrogant", "assist",
+        "assure", "attend", "avoid", "brilliant", "clear", "coincide", "confident", "convenient",
+        "correspond", "defy", "depend", "different", "diligent", "disappear", "disobedient", "distant",
+        "disturb", "dominant", "elegant", "emerge", "endure", "enter", "evident", "excellent",
+        "exist", "fragrant", "govern", "guide", "ignorant", "impatient", "important", "inconvenient",
+        "independent", "inherit", "innocent", "insignificant", "insist", "insure", "intelligent", "interfere",
+        "intolerant", "irrelevant", "maintain", "obedient", "occur", "patient", "perform", "permanent",
+        "persist", "prefer", "present", "refer", "relevant", "reluctant", "rely", "remember",
+        "resemble", "resist", "significant", "silent", "sustain", "tolerant", "violent", "agent",
+        "current", "decent", "deficient", "dependent", "efficient", "fluent", "frequent", "occupy",
+        "pregnant", "resident", "sufficient", "tend", "transparent", "urgent", "vacant",
     )
 
     // ------------------------------------------------------------
@@ -976,19 +1118,20 @@ internal object EnglishMorphology {
     // ------------------------------------------------------------
     private val doublingBases = setOf(
         "run", "swim", "stop", "plan", "sit", "get", "put", "cut",
-        "big", "hot", "sad", "fat", "thin", "wet", "red", "begin", "forget", "prefer",
-        "admit", "control", "permit", "occur", "regret", "equip", "grab", "drop",
-        "shop", "chat", "rob", "hug", "nod", "pat", "rub", "slip",
-        "step", "trip", "wrap", "drag", "pinch", "plot", "plug", "spot",
-        "stir", "strap", "tap", "tip", "trap", "trot", "tug", "slim",
-        "wed", "grin", "sin", "drug", "top", "star", "skin", "bag",
-        "map", "pen", "ship", "bus", "gas", "kid", "program", 
-        "shut", "quit", "bet", "dig", "allot", "bar", "bat", "bid",
-        "blog", "blot", "cap", "chip", "clip", "compel", "dip", "emit",
-        "forbid", "grip", "hum", "jam", "knit", "log", "nap", "omit",
-        "pet", "pin", "pop", "rebel", "refer", "scan", "shed", "shrug",
-        "sip", "skip", "slap", "snap", "spin", "spit", "split", "submit",
-        "tag", "trim", "upset", "zigzag", "babysit", "fulfil",
+        "big", "hot", "sad", "fat", "thin", "wet", "red", "begin",
+        "forget", "prefer", "admit", "control", "permit", "occur", "regret", "equip",
+        "grab", "drop", "shop", "chat", "rob", "hug", "nod", "pat",
+        "rub", "slip", "step", "trip", "wrap", "drag", "pinch", "plot",
+        "plug", "spot", "stir", "strap", "tap", "tip", "trap", "trot",
+        "tug", "slim", "wed", "grin", "sin", "drug", "top", "star",
+        "skin", "bag", "map", "pen", "ship", "bus", "gas", "kid",
+        "program", "shut", "quit", "bet", "dig", "allot", "bar", "bat",
+        "bid", "blog", "blot", "cap", "chip", "clip", "compel", "dip",
+        "emit", "forbid", "grip", "hum", "jam", "knit", "log", "nap",
+        "omit", "pet", "pin", "pop", "rebel", "refer", "scan", "shed",
+        "shrug", "sip", "skip", "slap", "snap", "spin", "spit", "split",
+        "submit", "tag", "trim", "upset", "zigzag", "babysit", "fulfil", "acquit",
+        "fun", "pig",
     )
 
     // ------------------------------------------------------------
@@ -1187,6 +1330,444 @@ internal object EnglishMorphology {
     }
 
     // ------------------------------------------------------------
+    // Function: englishTionNounForm — -tion/-ation/-sion noun
+    // دالة اسم tion وation وsion من الفعل المعين، مع استثناءات إملائية.
+    // ------------------------------------------------------------
+    /** دالة اسم tion: create تصير creation وdecide تصير decision وapply تصير application. */
+    fun englishTionNounForm(verb: String): String = when (verb) {
+        "abolish" -> "abolition"
+        "absorb" -> "absorption"
+        "accuse" -> "accusation"
+        "acquire" -> "acquisition"
+        "admire" -> "admiration"
+        "admit" -> "admission"
+        "assume" -> "assumption"
+        "attend" -> "attention"
+        "cease" -> "cessation"
+        "cite" -> "citation"
+        "collide" -> "collision"
+        "compare" -> "comparison"
+        "compel" -> "compulsion"
+        "compete" -> "competition"
+        "concede" -> "concession"
+        "conclude" -> "conclusion"
+        "condemn" -> "condemnation"
+        "confess" -> "confession"
+        "consume" -> "consumption"
+        "contend" -> "contention"
+        "deceive" -> "deception"
+        "decide" -> "decision"
+        "declare" -> "declaration"
+        "define" -> "definition"
+        "delete" -> "deletion"
+        "demolish" -> "demolition"
+        "depress" -> "depression"
+        "deprive" -> "deprivation"
+        "derive" -> "derivation"
+        "describe" -> "description"
+        "desert" -> "desertion"
+        "destroy" -> "destruction"
+        "determine" -> "determination"
+        "devote" -> "devotion"
+        "discuss" -> "discussion"
+        "dispose" -> "disposition"
+        "distinguish" -> "distinction"
+        "divide" -> "division"
+        "document" -> "documentation"
+        "emit" -> "emission"
+        "erode" -> "erosion"
+        "evade" -> "evasion"
+        "evolve" -> "evolution"
+        "examine" -> "examination"
+        "exclude" -> "exclusion"
+        "execute" -> "execution"
+        "expand" -> "expansion"
+        "expire" -> "expiration"
+        "explain" -> "explanation"
+        "explode" -> "explosion"
+        "explore" -> "exploration"
+        "express" -> "expression"
+        "extend" -> "extension"
+        "flirt" -> "flirtation"
+        "form" -> "formation"
+        "found" -> "foundation"
+        "imagine" -> "imagination"
+        "imply" -> "implication"
+        "impose" -> "imposition"
+        "improvise" -> "improvisation"
+        "include" -> "inclusion"
+        "induce" -> "induction"
+        "intend" -> "intention"
+        "introduce" -> "introduction"
+        "invade" -> "invasion"
+        "move" -> "motion"
+        "observe" -> "observation"
+        "omit" -> "omission"
+        "oppose" -> "opposition"
+        "perceive" -> "perception"
+        "perfect" -> "perfection"
+        "permit" -> "permission"
+        "persuade" -> "persuasion"
+        "pollute" -> "pollution"
+        "possess" -> "possession"
+        "prepare" -> "preparation"
+        "preserve" -> "preservation"
+        "produce" -> "production"
+        "promote" -> "promotion"
+        "pronounce" -> "pronunciation"
+        "propose" -> "proposition"
+        "provide" -> "provision"
+        "provoke" -> "provocation"
+        "publish" -> "publication"
+        "quote" -> "quotation"
+        "receive" -> "reception"
+        "recognize" -> "recognition"
+        "recommend" -> "recommendation"
+        "reduce" -> "reduction"
+        "register" -> "registration"
+        "relate" -> "relation"
+        "repeat" -> "repetition"
+        "represent" -> "representation"
+        "reserve" -> "reservation"
+        "resolve" -> "resolution"
+        "restore" -> "restoration"
+        "retain" -> "retention"
+        "reveal" -> "revelation"
+        "revise" -> "revision"
+        "satisfy" -> "satisfaction"
+        "sense" -> "sensation"
+        "solve" -> "solution"
+        "submit" -> "submission"
+        "suspect" -> "suspicion"
+        "tax" -> "taxation"
+        "tempt" -> "temptation"
+        "transform" -> "transformation"
+        "transport" -> "transportation"
+        "vary" -> "variation"
+        "adapt" -> "adaptation"
+        "attribute" -> "attribution"
+        "combine" -> "combination"
+        "complete" -> "completion"
+        "compose" -> "composition"
+        "compute" -> "computation"
+        "continue" -> "continuation"
+        "contribute" -> "contribution"
+        "convert" -> "conversion"
+        "convince" -> "conviction"
+        "expect" -> "expectation"
+        "limit" -> "limitation"
+        "present" -> "presentation"
+        "separate" -> "separation"
+        "administer" -> "administration"
+        "affirm" -> "affirmation"
+        "alter" -> "alteration"
+        "cancel" -> "cancellation"
+        "confirm" -> "confirmation"
+        "confront" -> "confrontation"
+        "consider" -> "consideration"
+        "consult" -> "consultation"
+        "exploit" -> "exploitation"
+        "implement" -> "implementation"
+        "inform" -> "information"
+        "inspire" -> "inspiration"
+        "install" -> "installation"
+        "interpret" -> "interpretation"
+        "invite" -> "invitation"
+        "occupy" -> "occupation"
+        "relax" -> "relaxation"
+        else -> when {
+            verb.endsWith("ify") -> verb.dropLast(3) + "ification"
+            verb.endsWith("ize") -> verb.dropLast(3) + "ization"
+            endsConsonantY(verb) -> verb.dropLast(1) + "ication"
+            verb.endsWith("e") -> verb.dropLast(1) + "ion"
+            else -> verb + "ion"
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Function: englishItyNounForm — -ity/-ty noun
+    // دالة اسم ity وty من الصفة المعينة، مع استثناءات إملائية.
+    // ------------------------------------------------------------
+    /** دالة اسم ity وty: active تصير activity وpossible تصير possibility وsafe تصير safety. */
+    fun englishItyNounForm(adjective: String): String = when (adjective) {
+        "able" -> "ability"
+        "accessible" -> "accessibility"
+        "ambiguous" -> "ambiguity"
+        "antique" -> "antiquity"
+        "brief" -> "brevity"
+        "capable" -> "capability"
+        "continuous" -> "continuity"
+        "curious" -> "curiosity"
+        "divine" -> "divinity"
+        "durable" -> "durability"
+        "enormous" -> "enormity"
+        "equal" -> "equality"
+        "false" -> "falsity"
+        "flexible" -> "flexibility"
+        "fragile" -> "fragility"
+        "generous" -> "generosity"
+        "humble" -> "humility"
+        "identical" -> "identity"
+        "impossible" -> "impossibility"
+        "improbable" -> "improbability"
+        "incapable" -> "incapability"
+        "incredible" -> "incredibility"
+        "inevitable" -> "inevitability"
+        "invisible" -> "invisibility"
+        "irresponsible" -> "irresponsibility"
+        "mobile" -> "mobility"
+        "multiple" -> "multiplicity"
+        "necessary" -> "necessity"
+        "noble" -> "nobility"
+        "opaque" -> "opacity"
+        "portable" -> "portability"
+        "possible" -> "possibility"
+        "probable" -> "probability"
+        "profitable" -> "profitability"
+        "real" -> "reality"
+        "responsible" -> "responsibility"
+        "sensible" -> "sensibility"
+        "simple" -> "simplicity"
+        "sociable" -> "sociability"
+        "stable" -> "stability"
+        "sustainable" -> "sustainability"
+        "visible" -> "visibility"
+        "vulnerable" -> "vulnerability"
+        "certain" -> "certainty"
+        "cruel" -> "cruelty"
+        "difficult" -> "difficulty"
+        "entire" -> "entirety"
+        "honest" -> "honesty"
+        "loyal" -> "loyalty"
+        "modest" -> "modesty"
+        "naive" -> "naivety"
+        "novel" -> "novelty"
+        "royal" -> "royalty"
+        "safe" -> "safety"
+        "sober" -> "sobriety"
+        "subtle" -> "subtlety"
+        "clear" -> "clarity"
+        "eternal" -> "eternity"
+        "inaccessible" -> "inaccessibility"
+        "profound" -> "profundity"
+        else -> if (adjective.endsWith("e")) adjective.dropLast(1) + "ity"
+            else adjective + "ity"
+    }
+
+    // ------------------------------------------------------------
+    // Function: englishAlSuffixForm — -al/-ical adjective or noun
+    // دالة لاحقة al وical من الاسم أو الفعل المعين، مع استثناءات إملائية.
+    // ------------------------------------------------------------
+    /** دالة al وical: nation تصير national وhistory تصير historical وarrive تصير arrival. */
+    fun englishAlSuffixForm(base: String): String = when (base) {
+        "agriculture" -> "agricultural"
+        "alphabet" -> "alphabetical"
+        "benefit" -> "beneficial"
+        "category" -> "categorical"
+        "cell" -> "cellular"
+        "centre" -> "central"
+        "ceremony" -> "ceremonial"
+        "chemistry" -> "chemical"
+        "circle" -> "circular"
+        "classic" -> "classical"
+        "clerk" -> "clerical"
+        "comedy" -> "comical"
+        "community" -> "communal"
+        "confidence" -> "confidential"
+        "culture" -> "cultural"
+        "differ" -> "differential"
+        "edit" -> "editorial"
+        "electricity" -> "electrical"
+        "exist" -> "existential"
+        "experience" -> "experiential"
+        "face" -> "facial"
+        "family" -> "familial"
+        "fate" -> "fatal"
+        "finance" -> "financial"
+        "geography" -> "geographical"
+        "grammar" -> "grammatical"
+        "history" -> "historical"
+        "idea" -> "ideal"
+        "industry" -> "industrial"
+        "influence" -> "influential"
+        "machine" -> "mechanical"
+        "marriage" -> "marital"
+        "mathematics" -> "mathematical"
+        "maximum" -> "maximal"
+        "medicine" -> "medical"
+        "memory" -> "memorial"
+        "method" -> "methodical"
+        "minimum" -> "minimal"
+        "mother" -> "maternal"
+        "father" -> "paternal"
+        "nature" -> "natural"
+        "nose" -> "nasal"
+        "office" -> "official"
+        "period" -> "periodical"
+        "pharmacy" -> "pharmaceutical"
+        "philosophy" -> "philosophical"
+        "physics" -> "physical"
+        "politics" -> "political"
+        "practice" -> "practical"
+        "president" -> "presidential"
+        "psychology" -> "psychological"
+        "race" -> "racial"
+        "resident" -> "residential"
+        "secretary" -> "secretarial"
+        "sex" -> "sexual"
+        "surgery" -> "surgical"
+        "technology" -> "technological"
+        "theatre" -> "theatrical"
+        "theory" -> "theoretical"
+        "tutor" -> "tutorial"
+        "virus" -> "viral"
+        "vision" -> "visual"
+        "voice" -> "vocal"
+        "flower" -> "floral"
+        "focus" -> "focal"
+        "fund" -> "fundamental"
+        "metal" -> "metallic"
+        "number" -> "numerical"
+        "part" -> "partial"
+        "reason" -> "rational"
+        "society" -> "social"
+        "type" -> "typical"
+        "empire" -> "imperial"
+        "initiate" -> "initial"
+        "judge" -> "judicial"
+        "sun" -> "solar"
+        "element" -> "elementary"
+        "biology" -> "biological"
+        "economy" -> "economical"
+        "air" -> "aerial"
+        "bury" -> "burial"
+        "concept" -> "conceptual"
+        "congress" -> "congressional"
+        "context" -> "contextual"
+        "crime" -> "criminal"
+        "deny" -> "denial"
+        "election" -> "electoral"
+        "habit" -> "habitual"
+        "portion" -> "proportional"
+        "spirit" -> "spiritual"
+        else -> when {
+            endsConsonantY(base) -> base.dropLast(1) + "ical"
+            base.endsWith("e") -> base.dropLast(1) + "al"
+            else -> base + "al"
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Function: englishYAdjectiveForm — -y adjective
+    // دالة صفة y من الاسم أو الفعل المعين، مع حذف e ومضاعفة الحرف حيث يصح.
+    // ------------------------------------------------------------
+    /** دالة صفة y: health تصير healthy وrain تصير rainy وsun تصير sunny وspeed تصير speedy. */
+    fun englishYAdjectiveForm(base: String): String = when (base) {
+        "choose" -> "choosy"
+        "fire" -> "fiery"
+        "slip" -> "slippery"
+        "smile" -> "smiley"
+        "price" -> "pricey"
+        "home" -> "homely"
+        "live" -> "lively"
+        "love" -> "lovely"
+        "winter" -> "wintry"
+        "wear" -> "weary"
+        "wool" -> "woolly"
+        "anger" -> "angry"
+        else -> when {
+            base in doublingBases && base.last() !in "aeiouwxy" -> base + base.last() + "y"
+            base.endsWith("e") -> base.dropLast(1) + "y"
+            else -> base + "y"
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Function: englishIzeIfyVerbForm — -ize/-ify verb
+    // دالة فعل ize وify من الصفة أو الاسم المعين، مع استثناءات إملائية.
+    // ------------------------------------------------------------
+    /** دالة فعل ize وify: real تصير realize وsimple تصير simplify وcategory تصير categorize. */
+    fun englishIzeIfyVerbForm(base: String): String = when (base) {
+        "beauty" -> "beautify"
+        "certain" -> "certify"
+        "code" -> "codify"
+        "democracy" -> "democratize"
+        "diverse" -> "diversify"
+        "dramatic" -> "dramatize"
+        "economics" -> "economize"
+        "electric" -> "electrify"
+        "example" -> "exemplify"
+        "false" -> "falsify"
+        "industry" -> "industrialize"
+        "intense" -> "intensify"
+        "just" -> "justify"
+        "legitimate" -> "legitimize"
+        "liquid" -> "liquefy"
+        "maximum" -> "maximize"
+        "mechanical" -> "mechanize"
+        "minimum" -> "minimize"
+        "nation" -> "nationalize"
+        "note" -> "notify"
+        "person" -> "personify"
+        "politics" -> "politicize"
+        "pure" -> "purify"
+        "quality" -> "qualify"
+        "sign" -> "signify"
+        "simple" -> "simplify"
+        "solid" -> "solidify"
+        "stable" -> "stabilize"
+        "system" -> "systematize"
+        "unit" -> "unify"
+        "clear" -> "clarify"
+        "class" -> "classify"
+        else -> when {
+            endsConsonantY(base) -> base.dropLast(1) + "ize"
+            base.endsWith("e") -> base.dropLast(1) + "ize"
+            else -> base + "ize"
+        }
+    }
+
+    // ------------------------------------------------------------
+    // Function: englishAnceEnceNounForm — -ance/-ence/-ancy/-ency noun
+    // دالة اسم ance وence وancy وency من الصفة أو الفعل المعين، مع استثناءات إملائية.
+    // ------------------------------------------------------------
+    /** دالة اسم ance وence: important تصير importance وexist تصير existence وurgent تصير urgency. */
+    fun englishAnceEnceNounForm(base: String): String = when (base) {
+        "agent" -> "agency"
+        "current" -> "currency"
+        "decent" -> "decency"
+        "deficient" -> "deficiency"
+        "dependent" -> "dependency"
+        "efficient" -> "efficiency"
+        "fluent" -> "fluency"
+        "frequent" -> "frequency"
+        "occupy" -> "occupancy"
+        "pregnant" -> "pregnancy"
+        "resident" -> "residency"
+        "sufficient" -> "sufficiency"
+        "tend" -> "tendency"
+        "transparent" -> "transparency"
+        "urgent" -> "urgency"
+        "vacant" -> "vacancy"
+        "defy" -> "defiance"
+        "maintain" -> "maintenance"
+        "occur" -> "occurrence"
+        "prefer" -> "preference"
+        "present" -> "presence"
+        "refer" -> "reference"
+        "rely" -> "reliance"
+        "remember" -> "remembrance"
+        "sustain" -> "sustenance"
+        "enter" -> "entrance"
+        else -> when {
+            base.endsWith("ant") || base.endsWith("ent") -> base.dropLast(1) + "ce"
+            base in setOf("coincide", "correspond", "depend", "emerge", "exist", "insist", "interfere", "persist", "reside") ->
+                (if (base.endsWith("e")) base.dropLast(1) else base) + "ence"
+            else -> (if (base.endsWith("e")) base.dropLast(1) else base) + "ance"
+        }
+    }
+
+    // ------------------------------------------------------------
     // Function: englishFormsOf — all forms of one word
     // كل صيغ كلمة واحدة بدوالها المناسبة، للفحص والعرض.
     // ------------------------------------------------------------
@@ -1229,6 +1810,24 @@ internal object EnglishMorphology {
         if (word in unAdjectives) {
             forms += "englishUnPrefixForm" to englishUnPrefixForm(word)
         }
+        if (word in tionNounVerbs) {
+            forms += "englishTionNounForm" to englishTionNounForm(word)
+        }
+        if (word in ityNounAdjectives) {
+            forms += "englishItyNounForm" to englishItyNounForm(word)
+        }
+        if (word in alSuffixBases) {
+            forms += "englishAlSuffixForm" to englishAlSuffixForm(word)
+        }
+        if (word in yAdjectiveBases) {
+            forms += "englishYAdjectiveForm" to englishYAdjectiveForm(word)
+        }
+        if (word in izeIfyVerbBases) {
+            forms += "englishIzeIfyVerbForm" to englishIzeIfyVerbForm(word)
+        }
+        if (word in anceEnceNounBases) {
+            forms += "englishAnceEnceNounForm" to englishAnceEnceNounForm(word)
+        }
         return forms.distinctBy { it.second }
     }
 
@@ -1253,10 +1852,13 @@ internal object EnglishMorphology {
     // كل الصيغ المولدة من كل الأصول، بلا تكرار، لبحث الاقتراحات.
     // ------------------------------------------------------------
     private val allForms: List<String> by lazy {
-        (verbs + countableNouns + plainNouns + gradableAdjectives + fulNouns + lessNouns +
-            nessAdjectives + unAdjectives).distinct()
-            .flatMap { word -> englishFormsOf(word).map { it.second } }
-            .distinct()
+        val roots = (verbs + countableNouns + plainNouns + gradableAdjectives + fulNouns +
+            lessNouns + nessAdjectives + unAdjectives).distinct()
+        val direct = roots.flatMap { word -> englishFormsOf(word).map { it.second } }
+        // صيغ من صيغ: nation تولّد national ثم nationality، وeducate تولّد
+        // education ثم educational، فلا تضيع المشتقة الثانية.
+        val chained = direct.flatMap { form -> englishFormsOf(form).map { it.second } }
+        (direct + chained).distinct()
     }
 
     // ------------------------------------------------------------
