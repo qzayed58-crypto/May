@@ -7,7 +7,7 @@ package com.yaman.keyboard.ime
  * لماضي ed، والأسماء المعدودة وحدها للجمع والملكية، والصفات القصيرة
  * القابلة للتفضيل وحدها لـ er/est، وأدوات التعريف والتنكير كلمات عادية
  * لا دوال لها.
- * الألف الأول وأهم ألف ثانٍ: 2000 كلمة مصنفة، والحد الأقصى عشرة آلاف.
+ * الألف الأول وأهم ألف ثانٍ وثالث: 3000 كلمة مصنفة، والحد الأقصى عشرة آلاف.
  * قاعدة اللواحق: الأصل وحده في القائمة، والمشتق بأي لاحقة تولّده الدالة
  * ولا يوضع أصلاً مستقلاً: depress تولّد depressed، وdisgust تولّد
  * disgusting، وwonder تولّد wonderful بدالة ful.
@@ -157,6 +157,49 @@ internal object EnglishMorphology {
         "grace", "shame", "trust", "salt", "gas", "oil", "water", "sleep",
         "snow", "air", "power", "pity", "cheer", "delight", "boast", "disgrace",
         "dread", "land", "time", "home",
+        "seem", "stand", "drink", "shut", "quit", "bet", "dig", "bleed",
+        "cough", "sneeze", "scream", "text", "click", "scroll", "browse", "abandon",
+        "abuse", "access", "ache", "affirm", "aggravate", "agitate", "aid", "align",
+        "allot", "alter", "alternate", "amend", "amuse", "analyze", "anchor", "anger",
+        "animate", "archive", "arouse", "ascend", "assert", "attribute", "await", "awaken",
+        "babysit", "backfire", "baffle", "bail", "bandage", "banish", "baptize", "bar",
+        "bark", "bash", "bat", "bathe", "batter", "beam", "beep", "betray",
+        "bid", "blend", "blink", "blog", "blot", "bluff", "blush", "bolt",
+        "bomb", "bond", "bookmark", "brace", "braid", "brake", "brand", "breach",
+        "brew", "bribe", "broaden", "bruise", "buckle", "budge", "bully", "bump",
+        "burden", "bust", "buzz", "bypass", "calibrate", "campaign", "cap", "capitalize",
+        "carve", "cash", "catalog", "cater", "cease", "censor", "certify", "chant",
+        "cherish", "chill", "chip", "clarify", "cling", "clip", "coincide", "collide",
+        "commute", "compel", "complement", "compromise", "conceal", "concede", "condemn", "confide",
+        "conflict", "confront", "congratulate", "contemplate", "contend", "convey", "convince", "cope",
+        "corrupt", "crumble", "curse", "customize", "dampen", "dazzle", "decline", "defy",
+        "demolish", "denounce", "deprive", "descend", "despair", "devote", "dine", "dip",
+        "discard", "ditch", "dump", "dust", "dye", "ease", "elaborate", "elevate",
+        "embark", "embrace", "emerge", "emit", "empower", "enact", "enchant", "enclose",
+        "endorse", "endure", "enlarge", "enrich", "enroll", "envision", "envy", "erect",
+        "erode", "erupt", "evacuate", "evade", "evoke", "evolve", "exaggerate", "exceed",
+        "exhibit", "expire", "fasten", "fertilize", "finalize", "flatter", "flick", "flirt",
+        "flutter", "foil", "forbid", "forecast", "foresee", "forward", "foster", "found",
+        "frame", "fulfil", "furnish", "fuss", "gamble", "giggle", "glare", "glide",
+        "glimpse", "glitter", "glow", "glue", "gossip", "grind", "grip", "groan",
+        "hail", "halt", "hammer", "harass", "hover", "howl", "hum", "hush",
+        "improvise", "incorporate", "induce", "infect", "inflate", "interfere", "invade", "jail",
+        "jam", "knit", "leap", "lecture", "legalize", "leverage", "liberate", "license",
+        "lick", "limp", "linger", "loan", "log", "loosen", "lounge", "manipulate",
+        "mediate", "medicate", "memorize", "merge", "migrate", "modernize", "motivate", "murmur",
+        "mutter", "nap", "narrate", "neglect", "normalize", "nurture", "omit", "outline",
+        "overflow", "overlap", "overlook", "paddle", "pamper", "parade", "pardon", "paste",
+        "patch", "peek", "peel", "peep", "penetrate", "perceive", "persist", "pet",
+        "pin", "pitch", "plead", "pledge", "plunge", "poke", "ponder", "pop",
+        "pose", "post", "praise", "preach", "prove", "provoke", "pump", "queue",
+        "quote", "rattle", "rebel", "recall", "refer", "refrain", "refresh", "rinse",
+        "roast", "rotate", "ruin", "sacrifice", "salute", "scan", "scatter", "scold",
+        "shed", "shrug", "sip", "skip", "slap", "snap", "sniff", "soak",
+        "spare", "spin", "spit", "split", "spoil", "stain", "stumble", "submit",
+        "tackle", "tag", "tame", "target", "tease", "tempt", "terrify", "tickle",
+        "tilt", "toast", "toss", "tow", "trim", "tutor", "undergo", "underline",
+        "unfold", "upset", "vacuum", "veto", "vomit", "vow", "wiggle", "wink",
+        "wrinkle", "yank", "yearn", "zigzag",
     ).distinct()
 
     // أفعال منتظمة وحدها لماضي ed.
@@ -279,6 +322,47 @@ internal object EnglishMorphology {
         "grace", "shame", "trust", "salt", "gas", "oil", "water", "snow",
         "air", "power", "pity", "cheer", "delight", "boast", "disgrace", "dread",
         "land", "time", "home",
+        "seem", "cough", "sneeze", "scream", "text", "click", "scroll", "browse",
+        "abandon", "abuse", "access", "ache", "affirm", "aggravate", "agitate", "aid",
+        "align", "allot", "alter", "alternate", "amend", "amuse", "analyze", "anchor",
+        "anger", "animate", "archive", "arouse", "ascend", "assert", "attribute", "await",
+        "awaken", "backfire", "baffle", "bail", "bandage", "banish", "baptize", "bar",
+        "bark", "bash", "bat", "bathe", "batter", "beam", "beep", "betray",
+        "blend", "blink", "blog", "blot", "bluff", "blush", "bolt", "bomb",
+        "bond", "bookmark", "brace", "braid", "brake", "brand", "breach", "brew",
+        "bribe", "broaden", "bruise", "buckle", "budge", "bully", "bump", "burden",
+        "bust", "buzz", "bypass", "calibrate", "campaign", "cap", "capitalize", "carve",
+        "cash", "catalog", "cater", "cease", "censor", "certify", "chant", "cherish",
+        "chill", "chip", "clarify", "clip", "coincide", "collide", "commute", "compel",
+        "complement", "compromise", "conceal", "concede", "condemn", "confide", "conflict", "confront",
+        "congratulate", "contemplate", "contend", "convey", "convince", "cope", "corrupt", "crumble",
+        "curse", "customize", "dampen", "dazzle", "decline", "defy", "demolish", "denounce",
+        "deprive", "descend", "despair", "devote", "dine", "dip", "discard", "ditch",
+        "dump", "dust", "dye", "ease", "elaborate", "elevate", "embark", "embrace",
+        "emerge", "emit", "empower", "enact", "enchant", "enclose", "endorse", "endure",
+        "enlarge", "enrich", "enroll", "envision", "envy", "erect", "erode", "erupt",
+        "evacuate", "evade", "evoke", "evolve", "exaggerate", "exceed", "exhibit", "expire",
+        "fasten", "fertilize", "finalize", "flatter", "flick", "flirt", "flutter", "foil",
+        "forecast", "forward", "foster", "found", "frame", "fulfil", "furnish", "fuss",
+        "gamble", "giggle", "glare", "glide", "glimpse", "glitter", "glow", "glue",
+        "gossip", "grip", "groan", "hail", "halt", "hammer", "harass", "hover",
+        "howl", "hum", "hush", "improvise", "incorporate", "induce", "infect", "inflate",
+        "interfere", "invade", "jail", "jam", "knit", "leap", "lecture", "legalize",
+        "leverage", "liberate", "license", "lick", "limp", "linger", "loan", "log",
+        "loosen", "lounge", "manipulate", "mediate", "medicate", "memorize", "merge", "migrate",
+        "modernize", "motivate", "murmur", "mutter", "nap", "narrate", "neglect", "normalize",
+        "nurture", "omit", "outline", "overflow", "overlap", "overlook", "paddle", "pamper",
+        "parade", "pardon", "paste", "patch", "peek", "peel", "peep", "penetrate",
+        "perceive", "persist", "pet", "pin", "pitch", "plead", "pledge", "plunge",
+        "poke", "ponder", "pop", "pose", "post", "praise", "preach", "prove",
+        "provoke", "pump", "queue", "quote", "rattle", "rebel", "recall", "refer",
+        "refrain", "refresh", "rinse", "roast", "rotate", "ruin", "sacrifice", "salute",
+        "scan", "scatter", "scold", "shrug", "sip", "skip", "slap", "snap",
+        "sniff", "soak", "spare", "spoil", "stain", "stumble", "submit", "tackle",
+        "tag", "tame", "target", "tease", "tempt", "terrify", "tickle", "tilt",
+        "toast", "toss", "tow", "trim", "tutor", "underline", "unfold", "vacuum",
+        "veto", "vomit", "vow", "wiggle", "wink", "wrinkle", "yank", "yearn",
+        "zigzag",
     )
 
     // أفعال تقبل re الإعادة وتُستخدم بها.
@@ -296,6 +380,16 @@ internal object EnglishMorphology {
         "process", "qualify", "schedule", "shape", "trace", "weigh", "type", "map",
         "house", "plant", "pack", "wrap", "seat", "wire", "test", "boot",
         "draft", "label", "model", "price",
+        "dig", "text", "affirm", "align", "allot", "analyze", "anchor", "animate",
+        "ascend", "assert", "attribute", "awaken", "bandage", "baptize", "bid", "blend",
+        "blog", "bond", "braid", "brand", "brew", "buckle", "calibrate", "capitalize",
+        "catalog", "certify", "chill", "clip", "dip", "dye", "embark", "emerge",
+        "emit", "enact", "enroll", "erect", "fasten", "fertilize", "forecast", "forward",
+        "found", "frame", "furnish", "glue", "grind", "grip", "incorporate", "infect",
+        "inflate", "invade", "knit", "legalize", "license", "loan", "log", "memorize",
+        "merge", "normalize", "paste", "patch", "pin", "pitch", "pledge", "post",
+        "queue", "quote", "scan", "spin", "split", "stain", "submit", "tag",
+        "target", "toast", "trim",
     )
 
     // أفعال تقبل able القابلية وتُستخدم بها.
@@ -307,6 +401,14 @@ internal object EnglishMorphology {
         "afford", "assign", "break", "check", "choose", "clean", "clear", "collect",
         "complete", "connect", "correct", "drive", "fix", "avail", "comfort", "adore",
         "limit", "market", "tax", "rent", "book",
+        "drink", "text", "click", "scroll", "browse", "alter", "amend", "analyze",
+        "animate", "archive", "attribute", "bail", "blend", "bond", "bookmark", "brand",
+        "bribe", "calibrate", "capitalize", "carve", "cash", "censor", "certify", "commute",
+        "condemn", "convey", "customize", "decline", "discard", "endorse", "endure", "enlarge",
+        "envy", "evolve", "fertilize", "forward", "improvise", "incorporate", "inflate", "license",
+        "lick", "loan", "manipulate", "memorize", "normalize", "pardon", "patch", "peel",
+        "penetrate", "perceive", "post", "prove", "quote", "recall", "refer", "rinse",
+        "rotate", "tame", "target", "tilt", "tow", "unfold", "veto",
     )
 
     // أفعال اسم فاعلها بـ er ويُستخدم.
@@ -314,16 +416,29 @@ internal object EnglishMorphology {
         "teach", "write", "drive", "dance", "run", "swim", "read", "learn",
         "speak", "listen", "talk", "call", "help", "work", "play", "sing",
         "build", "lead", "manage", "own", "paint", "print", "report", "sell",
-        "send", "serve", "support", "travel", "visit", "wait", "win", "buy",
-        "catch", "clean", "cook", "draw", "farm", "fight", "follow", "hunt",
-        "keep", "kill", "make", "produce", "protect", "publish", "record", "repair",
-        "save", "search", "start", "stop", "take", "think", "train", "use",
-        "watch", "wear", "wonder", "bake", "camp", "carry", "climb", "copy",
-        "design", "develop", "discover", "dress", "examine", "perform", "spend", "walk",
-        "wash", "mark", "charm", "comfort", "pray", "wander", "bank", "garden",
-        "box", "ski", "trade", "vote", "joke", "whisper", "drum", "present",
-        "review", "rescue", "sign", "strike", "supply", "taste", "test", "shop",
-        "hate",
+        "send", "serve", "support", "travel", "visit", "wait", "win", "buy", "catch",
+        "clean", "cook", "draw", "farm", "fight", "follow", "hunt", "keep",
+        "kill", "make", "produce", "protect", "publish", "record", "repair", "save",
+        "search", "start", "stop", "take", "think", "train", "use", "watch",
+        "wear", "wonder", "bake", "camp", "carry", "climb", "copy", "design",
+        "develop", "discover", "dress", "examine", "perform", "spend", "walk", "wash",
+        "mark", "charm", "comfort", "pray", "wander", "bank", "garden", "box",
+        "ski", "trade", "vote", "joke", "whisper", "drum", "present", "review",
+        "rescue", "sign", "strike", "supply", "taste", "test", "shop", "hate",
+        
+        "drink", "quit", "dig", "text", "click", "browse", "abuse", "analyze",
+        "archive", "babysit", "baptize", "bat", "bathe", "batter", "betray", "bid",
+        "blend", "blog", "blot", "bluff", "bomb", "brew", "bribe", "bust",
+        "buzz", "campaign", "carve", "catalog", "cater", "certify", "chant", "chill",
+        "clarify", "clip", "collide", "commute", "conceal", "contend", "customize", "dampen",
+        "dine", "dip", "dump", "dust", "dye", "emit", "enchant", "endorse",
+        "evade", "fasten", "fertilize", "flatter", "forecast", "forward", "found", "frame",
+        "gamble", "glide", "grind", "grip", "harass", "howl", "improvise", "induce",
+        "invade", "jail", "jam", "knit", "lecture", "loan", "log", "lounge",
+        "normalize", "nurture", "paddle", "peel", "pitch", "plunge", "pop", "pose",
+        "post", "preach", "refer", "roast", "scan", "skip", "sniff", "spin",
+        "split", "spoil", "submit", "tackle", "tag", "tame", "tease", "toast",
+        "trim",
     )
 
     // ===== قسم الأسماء المعدودة =====
@@ -373,6 +488,37 @@ internal object EnglishMorphology {
         "fate", "clue", "tool", "noise", "bell", "berry", "brick", "calendar",
         "carpet", "castle", "clerk", "couch", "crew", "curtain", "diagram", "dialogue",
         "dimension", "doll", "sorrow",
+        "lot", "industry", "nature", "officer", "product", "director", "discussion", "situation",
+        "republic", "movie", "prince", "princess", "mayor", "governor", "senator", "pupil",
+        "professor", "secretary", "tourist", "passenger", "stranger", "victim", "prisoner", "detective",
+        "jury", "prison", "punishment", "weapon", "gun", "danger", "sympathy", "anxiety",
+        "pleasure", "tradition", "custom", "habit", "generation", "population", "economy", "environment",
+        "climate", "energy", "protein", "vitamin", "mineral", "earthquake", "valley", "hill",
+        "grape", "strawberry", "cherry", "onion", "carrot", "lamb", "sauce", "salad",
+        "pizza", "recipe", "ingredient", "menu", "vision", "nightmare", "rhythm", "poem",
+        "novel", "theatre", "festival", "scene", "musician", "editor", "visitor", "passport",
+        "vehicle", "forehead", "cheek", "chin", "lip", "jaw", "throat", "eyebrow",
+        "waist", "hip", "heel", "palm", "thumb", "muscle", "nerve", "vein",
+        "lung", "liver", "kidney", "skull", "toe", "fever", "virus", "infection",
+        "allergy", "symptom", "vaccine", "surgery", "operation", "therapy", "clinic", "pharmacy",
+        "dentist", "surgeon", "physician", "pill", "headache", "strength", "friendship", "membership",
+        "stair", "sofa", "scandal", "oven", "fridge", "television", "sector", "laptop",
+        "scope", "keyboard", "battery", "towel", "toothbrush", "necklace", "pattern", "competition",
+        "stadium", "gym", "medal", "birthday", "wedding", "funeral", "ceremony", "celebration",
+        "invitation", "parliament", "democracy", "kingdom", "empire", "depression", "session", "tension",
+        "mood", "goat", "pig", "lion", "tiger", "fox", "rat", "frog",
+        "turtle", "shark", "whale", "dolphin", "penguin", "owl", "eagle", "butterfly",
+        "bee", "ant", "spider", "mosquito", "insect", "monster", "angel", "devil",
+        "planet", "rainbow", "alphabet", "vocabulary", "certificate", "percentage", "ability", "achievement",
+        "action", "advantage", "advertisement", "agency", "appearance", "argument", "association", "candidate",
+        "category", "dad", "mum", "guy", "item", "method", "period", "region",
+        "section", "status", "task", "title", "topic", "union", "unit", "version",
+        "volume", "zoo", "hall", "hole", "gate", "fee", "loss", "manner",
+        "museum", "occasion", "option", "origin", "outcome", "panel", "passion", "penny",
+        "piano", "portion", "principle", "priority", "procedure", "profession", "property", "proposal",
+        "reaction", "reality", "recovery", "reduction", "seminar", "reflection", "regulation", "remainder",
+        "replacement", "reputation", "requirement", "resolution", "response", "revenue", "revolution", "rose",
+        "routine", "salary", "sale", "fright", "insight", "talent",
     )
 
     // أسماء غير معدودة أو جمعها غير منتظم: أصول بلا دالة جمع.
@@ -381,6 +527,21 @@ internal object EnglishMorphology {
         "peace", "mercy", "truth", "youth", "security", "history", "medicine", "behaviour",
         "meat", "food", "liquid", "tooth", "freedom", "magic", "sugar", "soup",
         "juice", "blood",
+        "people", "person", "woman", "man", "money", "information", "health", "education",
+        "foot", "evidence", "attention", "data", "news", "music", "north", "south",
+        "east", "west", "half", "thief", "safety", "courage", "patience", "honesty",
+        "gratitude", "guilt", "relief", "excitement", "agriculture", "traffic", "wealth", "poverty",
+        "furniture", "equipment", "luggage", "homework", "knowledge", "advice", "pollution", "electricity",
+        "lightning", "grass", "rice", "bread", "cheese", "beef", "pork", "flour",
+        "pasta", "chocolate", "coffee", "tea", "beer", "wine", "alcohol", "cafe",
+        "imagination", "laughter", "satisfaction", "literature", "poetry", "calf", "flu", "cancer",
+        "diabetes", "asthma", "childhood", "shelf", "mouse", "soap", "jewellery", "underwear",
+        "clothes", "football", "basketball", "tennis", "golf", "confidence", "sheep", "heaven",
+        "hell", "earth", "sunshine", "soil", "dirt", "wood", "metal", "plastic",
+        "cloth", "leather", "cotton", "wool", "gold", "silver", "steel", "grammar",
+        "mathematics", "geography", "biology", "chemistry", "physics", "economics", "politics", "philosophy",
+        "psychology", "justice", "luck", "oxygen", "privacy", "protection", "resistance", "internet",
+        "remorse", "tact",
     )
 
     // أسماء تقبل ful وless أو أحدهما وتُستخدم به.
@@ -393,6 +554,7 @@ internal object EnglishMorphology {
         "spoon", "stress", "watch", "youth", "bliss", "boast", "colour", "disgrace",
         "dread", "fruit", "hate", "sorrow", "resource", "soul", "master", "fate",
         "prayer", "pride", "will", "law",
+        "fright", "insight", "remorse", "tact",
     )
     private val lessNouns = setOf(
         "hope", "care", "help", "use", "power", "pain", "home", "job",
@@ -414,6 +576,7 @@ internal object EnglishMorphology {
         "pocket", "ring", "sock", "belt", "collar", "culture", "religion", "flight",
         "ticket", "map", "direction", "humour", "border", "clue", "mask", "stone",
         "tail", "wing", "path", "noise", "root", "seed",
+        "guilt", "remorse", "tact", "talent",
     )
 
     // ===== قسم الصفات =====
@@ -492,6 +655,44 @@ internal object EnglishMorphology {
         "vague", "valid", "vast", "vertical", "violent", "virtual", "visible", "visual",
         "vital", "vivid", "vulnerable", "weird", "well", "white", "wild", "willing",
         "wise", "worthwhile", "worthy", "wrong", "yellow", "lone", "elder",
+        "red", "wet", "violet", "green", "pink", "golden", "soggy", "salty",
+        "bland", "stale", "rotten", "crisp", "blunt", "square", "crooked", "skinny",
+        "plump", "chubby", "muscular", "bald", "curly", "wavy", "spiky", "hairy",
+        "teenage", "gloomy", "grumpy", "moody", "sociable", "dishonest", "sincere", "disloyal",
+        "stingy", "tolerant", "intolerant", "lenient", "diligent", "imaginative", "nosy", "talkative",
+        "humorous", "witty", "handsome", "ill", "drowsy", "sober", "mute", "envious",
+        "superb", "splendid", "fake", "former", "punctual", "prompt", "gradual", "optional",
+        "sufficient", "scarce", "abundant", "sparse", "hollow", "coarse", "sticky", "slippery",
+        "greasy", "oily", "dusty", "muddy", "sandy", "rocky", "icy", "snowy",
+        "foggy", "windy", "stormy", "chilly", "frosty", "humid", "opaque", "yummy",
+        "northern", "southern", "eastern", "western", "upper", "inner", "outer", "front",
+        "left", "nearby", "distant", "indoor", "outdoor", "luxurious", "filthy", "impure",
+        "sensible", "illogical", "irrational", "sane", "impolite", "outgoing", "inactive", "mighty",
+        "obese", "overweight", "even", "circular", "triangular", "rectangular", "horizontal", "diagonal",
+        "parallel", "stuck", "lukewarm", "fragrant", "smelly", "stinky", "antique", "immature",
+        "eternal", "infrequent", "atypical", "indefinite", "ambiguous", "incorrect", "inaccurate", "incomplete",
+        "total", "triple", "multiple", "extra", "inadequate", "insufficient", "giant", "miniature",
+        "juicy", "creamy", "crunchy", "chewy", "edible", "inedible", "metallic", "silky",
+        "numb", "stubborn", "insensitive", "supportive", "expressive", "inclusive", "indecisive", "progressive",
+        "ineffective", "inefficient", "deficient", "gracious", "vicious", "tedious", "fabulous", "regional",
+        "agricultural", "surgical", "psychological", "theoretical", "tropical", "ethnic", "historic", "patriotic",
+        "compulsory", "mandatory", "voluntary", "imaginary", "legendary", "literary", "relevant", "moderate",
+        "fashionable", "vacant", "alike", "due", "concrete", "deliberate", "dissimilar", "contrary",
+        "subsequent", "supreme", "insignificant", "trivial", "inaccessible", "inconvenient", "inappropriate", "improper",
+        "imperfect", "incapable", "irresponsible", "immoral", "inhuman", "next", "fun", "musical",
+        "academic", "mutual", "lush", "portable", "electronic", "digital", "durable", "sturdy",
+        "robust", "overnight", "overdue", "newborn", "gay", "seasonal", "bankrupt", "profitable",
+        "allergic", "chronic", "immune", "frank", "indirect", "secretive", "assertive", "submissive",
+        "disobedient", "rebellious", "stylish", "trendy", "scruffy", "shabby", "glamorous", "nutritious",
+        "vegetarian", "itchy", "sustainable", "renewable", "recyclable", "sweaty", "bloody", "bony",
+        "fleshy", "wrinkly", "spotty", "bushy", "slender", "cosy", "roomy", "spacious",
+        "airy", "stuffy", "rusty", "glossy", "sparkly", "fuzzy", "fluffy", "spongy",
+        "woody", "glassy", "waxy", "grainy", "lumpy", "bumpy", "hilly", "knowledgeable",
+        "literate", "illiterate", "bilingual", "multilingual", "liberal", "secular", "divine", "sacred",
+        "evil", "wicked", "invalid", "festive", "naughty", "bossy", "pushy", "fussy",
+        "picky", "choosy", "needy", "clingy", "possessive", "homesick", "chatty", "sarcastic",
+        "comical", "hilarious", "theatrical", "poetic", "sentimental", "nostalgic", "dynamic", "online",
+        "offline", "mobile", "waterproof", "everyday",
     ).distinct()
 
     // صفات التفضيل بـ er/est فقط، لا الطويلة التي تأخذ more/most.
@@ -517,6 +718,19 @@ internal object EnglishMorphology {
         "subtle", "sunny", "sure", "swift", "tasty", "tense", "tidy", "tight",
         "tiny", "tough", "tricky", "ugly", "vague", "vast", "weird", "white",
         "wild", "wise", "worthy", "yellow",
+        "red", "wet", "green", "pink", "soggy", "salty", "bland", "stale",
+        "crisp", "blunt", "square", "skinny", "plump", "chubby", "bald", "curly",
+        "wavy", "spiky", "hairy", "gloomy", "grumpy", "moody", "stingy", "nosy",
+        "witty", "handsome", "drowsy", "sober", "prompt", "scarce", "sparse", "hollow",
+        "coarse", "sticky", "greasy", "oily", "dusty", "muddy", "sandy", "rocky",
+        "icy", "snowy", "foggy", "windy", "stormy", "chilly", "frosty", "yummy",
+        "filthy", "sane", "mighty", "smelly", "stinky", "juicy", "creamy", "crunchy",
+        "chewy", "silky", "lush", "sturdy", "gay", "frank", "trendy", "scruffy",
+        "shabby", "itchy", "sweaty", "bloody", "bony", "fleshy", "wrinkly", "spotty",
+        "bushy", "slender", "cosy", "roomy", "airy", "stuffy", "rusty", "glossy",
+        "sparkly", "fuzzy", "fluffy", "spongy", "woody", "glassy", "waxy", "grainy",
+        "lumpy", "bumpy", "hilly", "divine", "evil", "wicked", "naughty", "bossy",
+        "pushy", "fussy", "picky", "choosy", "needy", "clingy", "chatty",
     )
 
     // صفات تقبل ly ظرفاً وتُستخدم به.
@@ -573,6 +787,27 @@ internal object EnglishMorphology {
         "vast", "vertical", "violent", "virtual", "visible", "visual", "vital", "vivid",
         "vulnerable", "weird", "wild", "willing", "wise", "worthy", "wrong", "cost",
         "day", "friend", "live", "lone", "love", "curl", "elder",
+        "soggy", "bland", "crisp", "blunt", "square", "crooked", "gloomy", "grumpy",
+        "moody", "dishonest", "sincere", "disloyal", "stingy", "tolerant", "intolerant", "lenient",
+        "diligent", "imaginative", "nosy", "humorous", "witty", "handsome", "drowsy", "sober",
+        "mute", "envious", "superb", "splendid", "former", "punctual", "prompt", "gradual",
+        "optional", "sufficient", "abundant", "sparse", "hollow", "coarse", "sticky", "icy",
+        "chilly", "frosty", "opaque", "distant", "luxurious", "filthy", "impure", "sensible",
+        "illogical", "irrational", "sane", "impolite", "inactive", "mighty", "even", "horizontal",
+        "diagonal", "fragrant", "immature", "eternal", "infrequent", "atypical", "indefinite", "ambiguous",
+        "incorrect", "inaccurate", "incomplete", "total", "inadequate", "insufficient", "numb", "stubborn",
+        "insensitive", "supportive", "expressive", "inclusive", "indecisive", "progressive", "ineffective", "inefficient",
+        "deficient", "gracious", "vicious", "tedious", "fabulous", "regional", "surgical", "psychological",
+        "theoretical", "ethnic", "historic", "patriotic", "compulsory", "voluntary", "relevant", "moderate",
+        "fashionable", "vacant", "concrete", "deliberate", "dissimilar", "subsequent", "supreme", "insignificant",
+        "trivial", "inconvenient", "inappropriate", "improper", "imperfect", "irresponsible", "immoral", "inhuman",
+        "musical", "academic", "mutual", "lush", "electronic", "digital", "sturdy", "robust",
+        "seasonal", "profitable", "chronic", "frank", "indirect", "secretive", "assertive", "submissive",
+        "disobedient", "rebellious", "stylish", "trendy", "scruffy", "shabby", "glamorous", "nutritious",
+        "sustainable", "cosy", "spacious", "airy", "stuffy", "glossy", "fuzzy", "fluffy",
+        "glassy", "bumpy", "knowledgeable", "liberal", "divine", "sacred", "evil", "wicked",
+        "invalid", "festive", "naughty", "bossy", "pushy", "fussy", "possessive", "chatty",
+        "sarcastic", "comical", "hilarious", "theatrical", "poetic", "sentimental", "nostalgic", "dynamic",
     )
 
     // صفات تقبل ness مصدراً وتُستخدم به.
@@ -615,6 +850,25 @@ internal object EnglishMorphology {
         "tricky", "trustworthy", "ugly", "unique", "usual", "vague", "vast", "vivid",
         "vulnerable", "weird", "well", "white", "wild", "willing", "wise", "worthy",
         "wrong", "yellow",
+        "red", "wet", "green", "pink", "soggy", "salty", "bland", "stale",
+        "rotten", "crisp", "blunt", "square", "crooked", "skinny", "plump", "chubby",
+        "bald", "curly", "wavy", "spiky", "hairy", "gloomy", "grumpy", "moody",
+        "stingy", "nosy", "talkative", "witty", "handsome", "ill", "drowsy", "sober",
+        "mute", "envious", "prompt", "gradual", "scarce", "sparse", "hollow", "coarse",
+        "sticky", "slippery", "greasy", "oily", "dusty", "muddy", "sandy", "rocky",
+        "icy", "foggy", "windy", "stormy", "chilly", "frosty", "opaque", "yummy",
+        "luxurious", "filthy", "sensible", "sane", "impolite", "mighty", "even", "smelly",
+        "stinky", "indefinite", "ambiguous", "incorrect", "incomplete", "juicy", "creamy", "crunchy",
+        "chewy", "silky", "numb", "stubborn", "supportive", "expressive", "inclusive", "indecisive",
+        "ineffective", "gracious", "vicious", "tedious", "fabulous", "moderate", "concrete", "deliberate",
+        "inappropriate", "imperfect", "lush", "sturdy", "robust", "gay", "frank", "indirect",
+        "secretive", "assertive", "submissive", "rebellious", "stylish", "trendy", "scruffy", "shabby",
+        "nutritious", "itchy", "sweaty", "bloody", "bony", "fleshy", "wrinkly", "spotty",
+        "bushy", "slender", "cosy", "roomy", "spacious", "airy", "stuffy", "rusty",
+        "glossy", "sparkly", "fuzzy", "fluffy", "spongy", "woody", "glassy", "waxy",
+        "grainy", "lumpy", "bumpy", "hilly", "divine", "sacred", "evil", "wicked",
+        "festive", "naughty", "bossy", "pushy", "fussy", "picky", "choosy", "needy",
+        "clingy", "possessive", "homesick", "chatty", "hilarious",
     )
 
     // صفات تقبل un النفي وتُستخدم بها.
@@ -628,18 +882,26 @@ internal object EnglishMorphology {
         "ripe", "romantic", "satisfactory", "scientific", "selfish", "skilled", "social", "stable",
         "steady", "sure", "sympathetic", "tidy", "trustworthy", "usual", "willing", "wise",
         "worthy",
+        "sociable", "imaginative", "even", "stuck", "ambiguous", "supportive", "gracious", "patriotic",
+        "fashionable", "musical", "academic", "seasonal", "profitable", "assertive", "sustainable", "fussy",
+        "poetic", "sentimental",
     )
 
     private val doublingBases = setOf(
         "run", "swim", "stop", "plan", "sit", "get", "put", "cut",
-        "big", "hot", "sad", "fat", "thin", "wet", "red", "begin",
-        "forget", "prefer", "admit", "control", "permit", "occur", "regret", "equip",
-        "grab", "drop", "shop", "chat", "rob", "hug", "nod", "pat",
-        "rub", "slip", "step", "trip", "wrap", "drag", "pinch", "plot",
-        "plug", "spot", "stir", "strap", "tap", "tip", "trap", "trot",
-        "tug", "slim", "wed", "grin", "sin", "drug", "top", "star",
-        "skin", "bag", "map", "pen", "ship", "bus", "gas", "kid",
-        "program",
+        "big", "hot", "sad", "fat", "thin", "wet", "red", "begin", "forget", "prefer",
+        "admit", "control", "permit", "occur", "regret", "equip", "grab", "drop",
+        "shop", "chat", "rob", "hug", "nod", "pat", "rub", "slip",
+        "step", "trip", "wrap", "drag", "pinch", "plot", "plug", "spot",
+        "stir", "strap", "tap", "tip", "trap", "trot", "tug", "slim",
+        "wed", "grin", "sin", "drug", "top", "star", "skin", "bag",
+        "map", "pen", "ship", "bus", "gas", "kid", "program", 
+        "shut", "quit", "bet", "dig", "allot", "bar", "bat", "bid",
+        "blog", "blot", "cap", "chip", "clip", "compel", "dip", "emit",
+        "forbid", "grip", "hum", "jam", "knit", "log", "nap", "omit",
+        "pet", "pin", "pop", "rebel", "refer", "scan", "shed", "shrug",
+        "sip", "skip", "slap", "snap", "spin", "spit", "split", "submit",
+        "tag", "trim", "upset", "zigzag", "babysit", "fulfil",
     )
 
     private fun endsConsonantY(word: String): Boolean =
@@ -664,7 +926,7 @@ internal object EnglishMorphology {
         endsConsonantY(word) -> word.dropLast(1) + "ies"
         word.endsWith("s") || word.endsWith("x") || word.endsWith("z") ||
             word.endsWith("ch") || word.endsWith("sh") -> word + "es"
-        word in setOf("hero", "tomato", "potato", "echo", "volcano") -> word + "es"
+        word in setOf("hero", "tomato", "potato", "echo", "volcano", "veto", "mosquito") -> word + "es"
         word.endsWith("fe") -> word.dropLast(2) + "ves"
         word in setOf("life", "wife", "knife", "leaf", "wolf") ->
             if (word.endsWith("fe")) word.dropLast(2) + "ves" else word.dropLast(1) + "ves"
@@ -674,6 +936,7 @@ internal object EnglishMorphology {
     /** دالة ing مع حذف e ومضاعفة الحرف: write تصير writing وrun تصير running وbe تصير being. */
     fun englishIngForm(verb: String): String = when {
         verb == "be" -> "being"
+        verb == "dye" -> "dyeing"
         verb.endsWith("ie") -> verb.dropLast(2) + "ying"
         verb.endsWith("c") -> verb + "king"
         verb.endsWith("e") && !verb.endsWith("ee") && !verb.endsWith("ye") &&
