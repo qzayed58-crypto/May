@@ -7,7 +7,7 @@ package com.yaman.keyboard.ime
  * لماضي ed، والأسماء المعدودة وحدها للجمع والملكية، والصفات القصيرة
  * القابلة للتفضيل وحدها لـ er/est، وأدوات التعريف والتنكير كلمات عادية
  * لا دوال لها.
- * الألف الأول وأهم ألف ثانٍ وثالث ورابع وخامس: 5000 كلمة مصنفة، والحد الأقصى عشرة آلاف.
+ * الألف الأول وأهم ألف ثانٍ وثالث ورابع وخامس وسادس بدائي: 6000 كلمة مصنفة، والحد الأقصى عشرة آلاف.
  * قاعدة اللواحق: الأصل وحده في القائمة، والمشتق بأي لاحقة تولّده الدالة
  * ولا يوضع أصلاً مستقلاً: depress تولّد depressed، وdisgust تولّد
  * disgusting، وwonder تولّد wonderful بدالة ful.
@@ -19,8 +19,9 @@ package com.yaman.keyboard.ime
  * ============================================================
  * ENGLISH MORPHOLOGY — قواعد العمل لمن يعمل على هذا الملف
  * ============================================================
- * 1) الحد الأقصى عشرة آلاف كلمة مصنفة، والهدف العملي خمسة آلاف جذر؛
- *    تُضاف الكلمات بأهميتها وشيوعها، الأهم أولاً.
+ * 1) الحد الأقصى عشرة آلاف كلمة مصنفة؛ الهدف العملي كان خمسة آلاف جذر
+ *    ثم أُضيف ألف سادس بدائي فصار العدد ستة آلاف، وتُضاف الكلمات
+ *    بأهميتها وشيوعها، الأهم والبدائي أولاً.
  * 2) الأصل وحده في القائمة، والمشتق بأي لاحقة تولّده الدالة ولا يوضع
  *    أصلاً مستقلاً: depress تولّد depressed، وdisgust تولّد disgusting،
  *    وwonder تولّد wonderful.
@@ -333,6 +334,27 @@ internal object EnglishMorphology {
         "magnify", "oblige", "query", "ramble", "forge", "dismantle", "eradicate", "extinguish",
         "knot", "disarm", "addict", "detest", "loathe", "resent", "grieve", "prosper",
         "prosecute",
+        "doze", "flex", "clench", "grit", "peer", "savour", "smack", "spank",
+        "stamp", "stomp", "trample", "trek", "hobble", "breastfeed", "wean", "sleepwalk",
+        "feast", "gnaw", "gobble", "slurp", "guzzle", "inhabit", "sublet", "evict",
+        "refurbish", "stash", "latch", "creak", "squeak", "cartwheel", "mingle", "treasure",
+        "console", "rip", "fray", "recuperate", "relapse", "overdose", "cuddle", "snuggle",
+        "prod", "nudge", "tumble", "perspire", "ferment", "refrigerate", "scour", "peg",
+        "starch", "scorch", "singe", "lisp", "dwell", "pave", "chatter", "research",
+        "chomp", "nestle", "thump", "raid", "loot", "haggle", "auction", "twirl",
+        "squirm", "rumble", "crackle", "chime", "rustle", "clatter", "clang", "thud",
+        "flap", "slither", "coo", "quack", "bleat", "neigh", "moo", "oink",
+        "throb", "enrol", "drench", "puff", "gauge", "snare", "ambush", "strangle",
+        "suffocate", "spade", "hoe", "lever", "wrench", "staple", "clamp", "clasp",
+        "summon", "opt", "rot", "evaporate", "mill", "forage", "photocopy", "proofread",
+        "shear", "practise", "freelance", "mentor", "stall", "twinkle", "gust", "pounce",
+        "google", "snowboard", "disembark", "annotate", "paraphrase", "expel", "suspend", "detain",
+        "network", "shoplift", "hitchhike", "jaywalk", "hibernate", "podcast", "troubleshoot", "checkmate",
+        "splurge", "carpool", "rideshare", "tailgate", "valet", "irrigate", "plagiarize", "pickpocket",
+        "miscarry", "menstruate", "urinate", "reprimand", "darn", "curtsy", "enamel", "frizz",
+        "husk", "squash", "sponge", "hedge", "fan", "curb", "package", "bike",
+        "trail", "pool", "net", "screen", "spark", "hinge", "pivot", "loaf",
+        "term", "drone", "riddle",
     ).distinct()
 
     // ------------------------------------------------------------
@@ -586,7 +608,27 @@ internal object EnglishMorphology {
         "illuminate", "immobilize", "impersonate", "implant", "jolt", "jot", "kidnap", "lash",
         "launder", "magnify", "oblige", "query", "ramble", "forge", "dismantle", "eradicate",
         "extinguish", "knot", "disarm", "addict", "detest", "loathe", "resent", "grieve",
-        "prosper", "prosecute",
+        "prosper", "prosecute", "doze", "flex", "clench", "grit", "peer", "savour",
+        "smack", "spank", "stamp", "stomp", "trample", "trek", "hobble", "wean",
+        "sleepwalk", "feast", "gnaw", "gobble", "slurp", "guzzle", "inhabit", "evict",
+        "refurbish", "stash", "latch", "creak", "squeak", "cartwheel", "mingle", "treasure",
+        "console", "rip", "fray", "recuperate", "relapse", "overdose", "cuddle", "snuggle",
+        "prod", "nudge", "tumble", "perspire", "ferment", "refrigerate", "scour", "peg",
+        "starch", "scorch", "singe", "lisp", "dwell", "pave", "chatter", "research",
+        "chomp", "nestle", "thump", "raid", "loot", "haggle", "auction", "twirl",
+        "squirm", "rumble", "crackle", "chime", "rustle", "clatter", "clang", "thud",
+        "flap", "slither", "coo", "quack", "bleat", "neigh", "moo", "oink",
+        "throb", "enrol", "drench", "puff", "gauge", "snare", "ambush", "strangle",
+        "suffocate", "spade", "hoe", "lever", "wrench", "staple", "clamp", "clasp",
+        "summon", "opt", "rot", "evaporate", "mill", "forage", "photocopy", "shear",
+        "practise", "freelance", "mentor", "stall", "twinkle", "gust", "pounce", "google",
+        "snowboard", "disembark", "annotate", "paraphrase", "expel", "suspend", "detain", "network",
+        "shoplift", "hitchhike", "jaywalk", "hibernate", "podcast", "checkmate", "splurge", "carpool",
+        "rideshare", "tailgate", "valet", "irrigate", "plagiarize", "pickpocket", "miscarry", "menstruate",
+        "urinate", "reprimand", "darn", "curtsy", "enamel", "frizz", "husk", "squash",
+        "sponge", "hedge", "fan", "curb", "package", "bike", "trail", "pool",
+        "net", "screen", "spark", "hinge", "pivot", "loaf", "term", "drone",
+        "riddle",
     )
 
     // ------------------------------------------------------------
@@ -648,6 +690,8 @@ internal object EnglishMorphology {
         "resume", "seal", "spray", "steam", "steer", "stream", "surf", "flush",
         "mount", "skate", "track", "transfer", "tune", "undo", "dilute", "dissolve",
         "index", "perish", "substitute", "disagree", "hack", "binge", "compost", "transplant",
+        "inhabit", "refurbish", "rip", "ferment", "summon", "photocopy", "annotate", "paraphrase",
+        "suspend", "detain", "network", "plagiarize",
     )
 
     // ------------------------------------------------------------
@@ -697,6 +741,11 @@ internal object EnglishMorphology {
         "transmit", "sprint", "squat", "grade", "stutter", "poach", "hack", "spam",
         "scam", "livestream", "vlog", "tweet", "dodge", "hurdle", "vault", "rave",
         "daydream", "fence", "underperform", "outbid", "transcribe", "multitask", "profile",
+        "trek", "sleepwalk", "gobble", "guzzle", "refurbish", "console", "rip", "cuddle",
+        "snuggle", "dwell", "pave", "research", "raid", "loot", "haggle", "rustle",
+        "flap", "enrol", "strangle", "summon", "mill", "forage", "photocopy", "proofread",
+        "shear", "freelance", "snowboard", "network", "shoplift", "hitchhike", "jaywalk", "podcast",
+        "troubleshoot", "carpool", "rideshare", "tailgate", "darn", "husk", "chatter", "mingle",
     )
 
     // ------------------------------------------------------------
@@ -850,7 +899,74 @@ internal object EnglishMorphology {
         "investment", "disappointment", "apology", "asset", "background", "barrier", "bonus", "boundary",
         "substance", "pension", "destiny", "badge", "band", "basin", "beast", "brow",
         "campus", "catalogue", "cemetery", "chamber", "clause", "club", "committee", "consequence",
-        "conversation", "crown", "destination", "dilemma", "dinosaur", "employer",
+        "conversation", "crown", "destination", "dilemma", "dinosaur", "employer", "scalp", "dimple",
+        "freckle", "mole", "wart", "pimple", "blister", "fingertip", "kneecap", "navel",
+        "nipple", "heartbeat", "migraine", "earache", "ointment", "thermometer", "syringe", "sling",
+        "denture", "deodorant", "tampon", "dummy", "nappy", "fringe", "ponytail", "bun",
+        "bum", "appendix", "tonsil", "hormone", "germ", "nosebleed", "chemist", "ward",
+        "coma", "lentil", "chickpea", "cashew", "hazelnut", "apricot", "tangerine", "grapefruit",
+        "pomegranate", "leek", "beetroot", "aubergine", "courgette", "yolk", "omelette", "prawn",
+        "oyster", "clam", "squid", "falafel", "dumpling", "pastry", "croissant", "muffin",
+        "cupcake", "doughnut", "cola", "espresso", "latte", "cappuccino", "cocktail", "brunch",
+        "supper", "bagel", "scone", "baguette", "pitta", "naan", "tortilla", "cheesecake",
+        "brownie", "mousse", "tiramisu", "meatball", "refrigerator", "hob", "dishwasher", "pantry",
+        "spatula", "teapot", "lunchbox", "thermos", "tablecloth", "dishcloth", "dustpan", "breadboard",
+        "platter", "teacup", "beaker", "flask", "serviette", "rucksack", "holdall", "keyring",
+        "doorstep", "keyhole", "peephole", "beanbag", "hammock", "pushchair", "pram", "briefcase",
+        "driveway", "doorbell", "doorknob", "letterbox", "mailbox", "windowsill", "radiator", "thermostat",
+        "lampshade", "chandelier", "ashtray", "bookshelf", "cot", "crib", "bedsheet", "pillowcase",
+        "bedspread", "doormat", "vase", "ornament", "hairdryer", "loofah", "flannel", "lawnmower",
+        "chainsaw", "axe", "trowel", "hosepipe", "wheelbarrow", "stepmother", "stepfather", "stepsister",
+        "stepbrother", "stepdaughter", "stepson", "godmother", "godfather", "fiance", "fiancee", "bridesmaid",
+        "flatmate", "housemate", "landlord", "landlady", "coworker", "schoolmate", "nanny", "housekeeper",
+        "hairdresser", "barber", "florist", "pharmacist", "vet", "fisherman", "postman", "bartender",
+        "barista", "shopkeeper", "salesperson", "receptionist", "librarian", "retiree", "cyclist", "guitarist",
+        "pianist", "violinist", "novelist", "nun", "monk", "imam", "rabbi", "bishop",
+        "pope", "teen", "competitor", "grandparent", "inspector", "sergeant", "bodyguard", "lifeguard",
+        "solicitor", "gymnast", "clown", "magician", "comedian", "soprano", "tenor", "playwright",
+        "cartoonist", "cameraman", "janitor", "caretaker", "physiotherapist", "nutritionist", "zookeeper", "shepherd",
+        "jockey", "weightlifter", "bodybuilder", "sweatshirt", "cardigan", "fleece", "overcoat", "blazer",
+        "miniskirt", "nightdress", "bathrobe", "wetsuit", "beanie", "beret", "shawl", "wellington",
+        "loafer", "handkerchief", "wristwatch", "headband", "satin", "nylon", "polyester", "stripe",
+        "buttonhole", "shoelace", "turtleneck", "cloak", "necktie", "locket", "bangle", "anklet",
+        "stud", "kilt", "sarong", "jumpsuit", "playsuit", "romper", "bodysuit", "leotard",
+        "catsuit", "snowsuit", "tracksuit", "garter", "sundress", "nightgown", "pinafore", "lifejacket",
+        "armband", "parasol", "sunshade", "windbreak", "semester", "workbook", "worksheet", "whiteboard",
+        "blackboard", "stapler", "calculator", "nursery", "preschool", "syllabus", "stairwell", "cafeteria",
+        "canteen", "gymnasium", "laboratory", "dormitory", "headteacher", "paramedic", "researcher", "inventor",
+        "pencilcase", "notepad", "sketchbook", "transcript", "detergent", "greenhouse", "cellar", "loft",
+        "lamppost", "postbox", "kiosk", "cheque", "bookshop", "newsagent", "grocer", "trolley",
+        "postcard", "alley", "crosswalk", "junction", "intersection", "motorway", "carpark", "metro",
+        "fare", "conductor", "cab", "trailer", "caravan", "motorbike", "scooter", "seatbelt",
+        "bonnet", "windscreen", "headlight", "indicator", "departure", "terminal", "runway", "ferry",
+        "yacht", "canoe", "kayak", "neighborhood", "plaza", "skyscraper", "arena", "peninsula",
+        "iceberg", "escalator", "painkiller", "antibiotic", "campfire", "bonfire", "snorkel", "surfboard",
+        "sailboat", "lifeboat", "downpour", "thunderstorm", "blizzard", "drought", "heatwave", "comet",
+        "meteor", "breeze", "monsoon", "avalanche", "tsunami", "wildfire", "shrub", "lily",
+        "daffodil", "ivy", "pasture", "straw", "papaya", "mule", "piglet", "windmill",
+        "chick", "duckling", "robin", "hawk", "ostrich", "peacock", "flamingo", "parrot",
+        "seagull", "crane", "woodpecker", "hedgehog", "otter", "raccoon", "buffalo", "llama",
+        "hippopotamus", "rhinoceros", "leopard", "cheetah", "jaguar", "hyena", "chimpanzee", "orangutan",
+        "jellyfish", "starfish", "seahorse", "slug", "wasp", "caterpillar", "ladybird", "dragonfly",
+        "grasshopper", "cricket", "scorpion", "cockroach", "flea", "firefly", "toad", "lizard",
+        "chameleon", "python", "cobra", "alligator", "fossil", "cub", "pup", "tadpole",
+        "cocoon", "burrow", "den", "hive", "scale", "fin", "beak", "hoof",
+        "mane", "willow", "maple", "delta", "marsh", "swamp", "savanna", "rainforest",
+        "orchard", "ranch", "lodge", "aquarium", "spa", "circus", "treasurer", "accountant",
+        "operator", "hotline", "helpline", "gang", "orchestra", "choir", "chorus", "songwriter",
+        "bookseller", "therapist", "counselor", "stopwatch", "millennium", "weekday", "fortnight", "webcam",
+        "earphone", "headset", "voicemail", "ringtone", "webpage", "homepage", "app", "inbox",
+        "attachment", "icon", "cursor", "touchscreen", "joystick", "tournament", "marathon", "rink",
+        "hoop", "racket", "shuttlecock", "domino", "crossword", "sudoku", "jigsaw", "arcade",
+        "seesaw", "trampoline", "teddy", "puppet", "costume", "desktop", "stylus", "modem",
+        "tripod", "chatbot", "audiobook", "smartwatch", "hourglass", "cartoon", "comic", "ballet",
+        "carnival", "referendum", "ballot", "leaflet", "brochure", "statement", "licence", "volleyball",
+        "badminton", "cane", "appetizer", "aroma", "texture", "chunk", "pistachio", "groin",
+        "forearm", "collarbone", "ribcage", "pelvis", "backbone", "disc", "foal", "mare",
+        "ember", "web", "moth", "beetle", "knob", "syrup", "toothpick", "paintbrush",
+        "stepladder", "screwdriver", "daytime", "nighttime", "bedtime", "lunchtime", "dinnertime", "trial",
+        "hardship", "playroom", "washroom", "sauna", "login", "logout", "checkout", "handstand",
+        "timer",
     ).distinct()
 
     // ------------------------------------------------------------
@@ -893,7 +1009,20 @@ internal object EnglishMorphology {
         "space", "media", "basis", "series", "species", "wit", "self", "deceit",
         "spite", "glee", "mirth", "employment", "unemployment", "retirement", "entertainment", "management",
         "leadership", "growth", "analysis", "baggage", "petrol", "coal", "empathy", "compassion",
-        "contempt", "jealousy", "boredom", "apathy", "bulk", "crisis",
+        "contempt", "jealousy", "boredom", "apathy", "bulk", "crisis", "acne", "saliva",
+        "urine", "nausea", "diarrhoea", "heartburn", "mouthwash", "sunscreen", "tweezers", "stubble",
+        "earwax", "eczema", "dandruff", "lice", "cholesterol", "insulin", "influenza", "menopause",
+        "puberty", "lotion", "tofu", "sweetcorn", "turmeric", "parsley", "coriander", "rosemary",
+        "thyme", "margarine", "cheddar", "mozzarella", "parmesan", "hummus", "salsa", "spaghetti",
+        "lasagne", "sushi", "champagne", "whisky", "vodka", "gin", "rum", "muesli",
+        "granola", "veal", "cutlery", "clingfilm", "tinfoil", "underpants", "knickers", "dungarees",
+        "stationery", "diesel", "oasis", "rainfall", "snowfall", "dew", "sunlight", "moonlight",
+        "dusk", "twilight", "cement", "hay", "algae", "seaweed", "wifi", "software",
+        "hardware", "gymnastics", "yoga", "vertebra", "cashmere", "charcoal", "binoculars", "tongs",
+        "pliers", "geese", "aircraft", "slime", "foam", "froth", "sweatpants", "jeggings",
+        "olympics", "celsius", "fahrenheit", "asparagus", "cod", "moose", "reindeer", "rugby",
+        "judo", "karate", "archery", "hockey", "oatmeal", "henna", "suede", "mascara",
+        "eyeliner", "eyeshadow", "aftershave", "tuition", "broadband",
     ).distinct()
 
     // ------------------------------------------------------------
@@ -965,6 +1094,20 @@ internal object EnglishMorphology {
         "again", "together", "maybe", "perhaps", "really", "quite", "rather", "almost",
         "nearly", "especially", "probably", "actually", "finally", "recently", "soon", "away",
         "apart", "abroad", "everywhere", "somewhere", "anywhere", "nowhere",
+        "can", "could", "shall", "should", "would", "must", "ought", "cannot",
+        "am", "are", "was", "were", "been", "had", "did", "tonight",
+        "ever", "off", "despite", "whether", "though", "any", "some", "every",
+        "all", "none", "somebody", "anybody", "everybody", "once", "twice", "per",
+        "via", "etc", "indeed", "wow", "yeah", "oh", "ah", "oops",
+        "ouch", "hooray", "bravo", "alright", "upon", "onto", "ahead", "indoors",
+        "outdoors", "instead", "however", "therefore", "meanwhile", "otherwise", "besides", "moreover",
+        "furthermore", "nevertheless", "seldom", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth",
+        "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth", "thirtieth", "fortieth", "fiftieth",
+        "sixtieth", "seventieth", "eightieth", "ninetieth", "hundredth", "thousandth", "mr", "mrs",
+        "ms", "dr", "onward", "afterward", "afterwards", "beforehand", "meantime", "thus",
+        "hence", "aside", "such", "likewise", "nonetheless", "consequently", "accordingly", "undoubtedly",
+        "presumably", "beyond", "beneath", "underneath", "whereas", "whatever", "whoever", "whichever",
+        "whenever", "wherever", "trillion", "versus", "congratulations", "yourselves", "cheers",
     ).distinct()
 
     // ------------------------------------------------------------
@@ -1136,6 +1279,18 @@ internal object EnglishMorphology {
         "intolerable", "invincible", "invulnerable", "irreconcilable", "irreplaceable", "irresistible", "irreversible", "irrevocable",
         "justifiable", "legible", "liveable", "navigable", "negotiable", "observable", "passable", "payable",
         "perceptible", "permissible", "predictable", "recoverable", "tertiary", "requisite",
+        "vintage", "retro", "feverish", "bloated", "constipated", "frizzy", "takeaway", "windproof",
+        "padded", "creased", "introverted", "extroverted", "cowardly", "underweight", "fatigued", "tart",
+        "gooey", "succulent", "draughty", "dingy", "downtown", "congested", "pastel", "polar",
+        "extinct", "venomous", "nocturnal", "prior", "obsolete", "handheld", "robotic", "olympic",
+        "overpriced", "savoury", "appetizing", "tepid", "aromatic", "parched", "lilac", "ivory",
+        "burgundy", "khaki", "blonde", "hazel", "amber", "emerald", "ruby", "crimson",
+        "scarlet", "famished", "ravenous", "rundown", "groggy", "nimble", "elated", "melancholy",
+        "uneasy", "bipolar", "lovesick", "airsick", "mammoth", "monstrous", "primitive", "outdated",
+        "resilient", "slack", "taut", "thunderous", "fuchsia", "mauve", "indigo", "peckish",
+        "coy", "meek", "manic", "sheepish", "wistful", "diabetic", "asthmatic", "epileptic",
+        "arthritic", "malnourished", "flabby", "gaunt", "stout", "burly", "lanky", "scrumptious",
+        "mouthwatering", "appetising", "tasty", "funny",
     ).distinct()
 
     // ------------------------------------------------------------
@@ -1180,6 +1335,9 @@ internal object EnglishMorphology {
         "flaky", "tacky", "shrill", "unruly", "rowdy", "jittery", "breezy", "vile",
         "sulky", "sullen", "glum", "hefty", "chunky", "queasy", "barren", "tangy",
         "nutty", "mouldy", "musty", "gray", "few", "vain",
+        "tart", "frizzy", "dingy", "draughty", "groggy", "nimble", "uneasy", "slack",
+        "taut", "coy", "meek", "flabby", "gaunt", "stout", "burly", "lanky",
+        "tasty", "funny",
     )
 
     // ------------------------------------------------------------
@@ -1298,6 +1456,11 @@ internal object EnglishMorphology {
         "intelligible", "interchangeable", "intolerable", "invincible", "invulnerable", "irreconcilable", "irreplaceable", "irresistible",
         "irreversible", "irrevocable", "justifiable", "legible", "observable", "passable", "perceptible", "permissible",
         "predictable", "week", "month", "year", "hour",
+        "feverish", "tart", "succulent", "dingy", "venomous", "nocturnal", "robotic", "appetizing",
+        "tepid", "aromatic", "ravenous", "groggy", "nimble", "elated", "uneasy", "monstrous",
+        "primitive", "resilient", "slack", "taut", "thunderous", "coy", "meek", "manic",
+        "sheepish", "wistful", "gaunt", "stout", "scrumptious", "mouthwatering", "appetising", "tasty",
+        "funny",
     )
 
     // ------------------------------------------------------------
@@ -1380,7 +1543,11 @@ internal object EnglishMorphology {
         "greyish", "brownish", "pinkish", "purplish", "blackish", "whitish", "brazen", "exquisite",
         "picturesque", "selfless", "resolute", "unreasonable", "virtuous", "constructive", "descriptive", "inventive",
         "persuasive", "reflective", "responsive", "selective", "communicative", "informative", "authoritative", "repetitive",
-        "addictive", "destructive", "instructive", "defective", "agreeable",
+        "addictive", "destructive", "instructive", "defective", "agreeable", "feverish", "frizzy", "tart",
+        "gooey", "dingy", "venomous", "savoury", "tepid", "ravenous", "groggy", "nimble",
+        "uneasy", "monstrous", "primitive", "outdated", "slack", "taut", "thunderous", "peckish",
+        "coy", "meek", "sheepish", "wistful", "flabby", "gaunt", "stout", "burly",
+        "lanky", "scrumptious", "cowardly", "bloated", "draughty", "tasty", "funny",
     )
 
     // ------------------------------------------------------------
@@ -1407,6 +1574,7 @@ internal object EnglishMorphology {
         "responsive", "communicative", "informative", "authoritative", "favourable", "memorable", "noticeable", "recognisable",
         "wearable", "bearable", "charitable", "foreseeable", "forgivable", "identifiable", "imaginable", "intelligible",
         "justifiable", "observable", "payable", "predictable", "recoverable",
+        "padded", "creased", "congested", "savoury", "appetizing", "appetising",
     )
 
     // ------------------------------------------------------------
@@ -1449,6 +1617,9 @@ internal object EnglishMorphology {
         "separate", "simplify", "solve", "specify", "submit", "suggest", "summarize", "suspect",
         "tax", "tempt", "transform", "translate", "transport", "unify", "utilize", "vary",
         "verify",
+        "inhabit", "evict", "console", "recuperate", "ferment", "refrigerate", "strangle", "suffocate",
+        "evaporate", "disembark", "annotate", "expel", "suspend", "detain", "hibernate", "irrigate",
+        "menstruate", "urinate", "perspire",
     )
 
     // ------------------------------------------------------------
@@ -1502,6 +1673,7 @@ internal object EnglishMorphology {
         "tutor", "virus", "vision", "voice", "withdraw", "flower", "focus", "fund",
         "metal", "number", "part", "reason", "society", "type", "empire", "initiate",
         "judge", "sun", "element",
+        "term", "pivot", "texture", "algae", "comic",
     )
 
     // ------------------------------------------------------------
@@ -1523,6 +1695,10 @@ internal object EnglishMorphology {
         "dress", "fat", "head", "heart", "home", "length", "live", "love",
         "paste", "patch", "pig", "rose", "sauce", "shake", "shine", "snap",
         "trick", "winter", "tooth", "weight", "bubble", "wear",
+        "dimple", "freckle", "wart", "pimple", "blister", "fringe", "stubble", "germ",
+        "spice", "sponge", "spark", "chunk", "web", "knob", "syrup", "foam",
+        "slime", "froth", "dew", "breeze", "mint", "stripe", "satin", "marsh",
+        "swamp", "willow", "scale", "shrub", "dusk",
     )
 
     // ------------------------------------------------------------
@@ -1545,6 +1721,7 @@ internal object EnglishMorphology {
         "pedestrian", "fantasy", "rubber", "tranquil", "sterile", "neutral", "immortal", "sensational",
         "colony", "vile", "acid", "globe", "harmony", "immune", "material", "valid",
         "visual", "ample",
+        "polar", "prior",
     )
 
     // ------------------------------------------------------------
@@ -1567,6 +1744,7 @@ internal object EnglishMorphology {
         "adolescent", "observant", "vigilant", "prudent", "extravagant", "eminent", "affluent", "ambivalent",
         "radiant", "turbulent", "persistent", "prevalent", "temperate", "impotent", "benevolent", "redundant",
         "hesitant", "stagnant", "vibrant", "translucent", "pungent", "stringent",
+        "succulent", "resilient",
     )
 
     // ------------------------------------------------------------
@@ -1585,6 +1763,7 @@ internal object EnglishMorphology {
         "produce", "protect", "reflect", "relate", "represent", "respond", "restrict", "secret",
         "select", "sense", "submit", "support", "talk", "transform", "figure", "compare",
         "impulse", "repeat", "addict", "defect", "respect", "prospect", "legislate", "authority",
+        "recuperate",
     )
 
     // صيغ ive المولّدة وحدها، لا تُحسب أصولاً مصنفة ولا تُكرر في الاقتراحات.
@@ -1628,7 +1807,9 @@ internal object EnglishMorphology {
         "deter", "flop", "stem", "transmit", "glum", "squat", "swap", "hem",
         "skim", "screenshot", "format", "spam", "scam", "vlog", "wag", "bud",
         "lob", "sidestep", "sled", "spar", "infer", "pit", "jot", "sun",
-        "knot",
+        "knot", "grit", "rip", "trek", "prod", "flap", "throb", "enrol",
+        "rot", "peg", "expel", "thud", "web", "knob", "shrub", "sublet",
+        "enamel", "fan", "net",
     )
 
     // ------------------------------------------------------------
@@ -1680,6 +1861,11 @@ internal object EnglishMorphology {
         word.endsWith("s") || word.endsWith("x") || word.endsWith("z") ||
             word.endsWith("ch") || word.endsWith("sh") -> word + "es"
         word == "giraffe" -> "giraffes"
+        word == "fisherman" -> "fishermen"
+        word == "postman" -> "postmen"
+        word == "cameraman" -> "cameramen"
+        word == "salesperson" -> "salespeople"
+        word == "bookshelf" -> "bookshelves"
         word == "chilli" -> "chillies"
         word in setOf("hero", "tomato", "potato", "echo", "volcano", "veto", "mosquito") -> word + "es"
         word.endsWith("fe") -> word.dropLast(2) + "ves"
@@ -1697,6 +1883,7 @@ internal object EnglishMorphology {
         verb == "be" -> "being"
         verb == "dye" -> "dyeing"
         verb == "sync" -> "syncing"
+        verb == "singe" -> "singeing"
         verb.endsWith("ie") -> verb.dropLast(2) + "ying"
         verb.endsWith("c") -> verb + "king"
         verb.endsWith("e") && !verb.endsWith("ee") && !verb.endsWith("ye") &&
@@ -1825,6 +2012,7 @@ internal object EnglishMorphology {
         "replace" -> "replaceable"
         "control" -> "controllable"
         "skate" -> "skateable"
+        "rip" -> "rippable"
         else -> when {
         endsConsonantY(verb) -> verb.dropLast(1) + "iable"
         verb.endsWith("e") && verb !in setOf("see", "agree", "be") ->
@@ -1979,6 +2167,15 @@ internal object EnglishMorphology {
         "invite" -> "invitation"
         "occupy" -> "occupation"
         "relax" -> "relaxation"
+        "inhabit" -> "inhabitation"
+        "console" -> "consolation"
+        "ferment" -> "fermentation"
+        "strangle" -> "strangulation"
+        "disembark" -> "disembarkation"
+        "expel" -> "expulsion"
+        "suspend" -> "suspension"
+        "detain" -> "detention"
+        "perspire" -> "perspiration"
         else -> when {
             verb.endsWith("ify") -> verb.dropLast(3) + "ification"
             verb.endsWith("ize") -> verb.dropLast(3) + "ization"
@@ -2154,6 +2351,8 @@ internal object EnglishMorphology {
         "habit" -> "habitual"
         "portion" -> "proportional"
         "spirit" -> "spiritual"
+        "term" -> "terminal"
+        "algae" -> "algal"
         else -> when {
             endsConsonantY(base) -> base.dropLast(1) + "ical"
             base.endsWith("e") -> base.dropLast(1) + "al"
@@ -2232,6 +2431,7 @@ internal object EnglishMorphology {
         "globe" -> "globalize"
         "valid" -> "validate"
         "ample" -> "amplify"
+        "prior" -> "prioritize"
         else -> when {
             endsConsonantY(base) -> base.dropLast(1) + "ize"
             base.endsWith("e") -> base.dropLast(1) + "ize"
