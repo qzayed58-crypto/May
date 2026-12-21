@@ -7,7 +7,7 @@ package com.yaman.keyboard.ime
  * لماضي ed، والأسماء المعدودة وحدها للجمع والملكية، والصفات القصيرة
  * القابلة للتفضيل وحدها لـ er/est، وأدوات التعريف والتنكير كلمات عادية
  * لا دوال لها.
- * ثمانية آلاف كلمة بأهميتها من البدائية فالمتوسطة فالأعلى، و46 اسم برنامج مشهوراً بلا تصريف: 9022 كلمة مصنفة، والحد الأقصى عشرة آلاف.
+ * ثمانية آلاف كلمة بأهميتها من البدائية فالمتوسطة فالأعلى، و46 اسم برنامج مشهوراً بلا تصريف: 9264 كلمة مصنفة، والحد الأقصى عشرة آلاف.
  * قاعدة اللواحق: الأصل وحده في القائمة، والمشتق بأي لاحقة تولّده الدالة
  * ولا يوضع أصلاً مستقلاً: depress تولّد depressed، وdisgust تولّد
  * disgusting، وwonder تولّد wonderful بدالة ful.
@@ -19,7 +19,7 @@ package com.yaman.keyboard.ime
  * ============================================================
  * ENGLISH MORPHOLOGY — قواعد العمل لمن يعمل على هذا الملف
  * ============================================================
- * 1) الحد الأقصى عشرة آلاف كلمة مصنفة؛ العدد الآن 9022: ثمانية آلاف
+ * 1) الحد الأقصى عشرة آلاف كلمة مصنفة؛ العدد الآن 9264: ثمانية آلاف
  *    بأهميتها من البدائية فالمتوسطة فالأعلى حتى المستخدمة فعلاً، و46
  *    اسم برنامج مشهوراً في الكلمات الأساسية العادية بلا أي تصريف،
  *    مثل Facebook وWhatsApp وGemini وClaude وChatGPT، وأسماء علم
@@ -442,7 +442,7 @@ internal object EnglishMorphology {
     // ------------------------------------------------------------
     // أفعال منتظمة وحدها لماضي ed.
     private val regularVerbs = setOf(
-        "walk", "study", "play", "watch", "wash", "fix", "work", "live",
+        "object", "walk", "study", "play", "watch", "wash", "fix", "work", "live",
         "love", "help", "start", "stop", "plan", "travel", "die", "lie",
         "tie", "dance", "learn", "listen", "talk", "call", "ask", "answer",
         "open", "close", "wait", "need", "want", "like", "look", "use",
@@ -941,7 +941,7 @@ internal object EnglishMorphology {
             "photobomb", "crowdsource", "crowdfund", "telecommute", "mindmap", "flowchart", "storyboard", "prototype",
         "wireframe", "lag", "dox", "phish", "spoof", "sext", "hashtag", "airbrush",
         "videochat", "hitch", "roadtrip", "testdrive", "parallelpark", "deepfry", "purge", "drywall",
-        "shingle", "solder",
+        "shingle", "solder", "object",
     )
 
     // ------------------------------------------------------------
@@ -1280,6 +1280,12 @@ internal object EnglishMorphology {
         "strait", "harbor", "landmark", "frontier", "municipality", "steppe", "wilderness", "terrain",
         "altitude", "elevation", "foothill", "crater", "landslide", "watershed", "reservoir", "brook",
         "creek", "plantation", "tropic", "pole", "location", "route",
+        // كلمات مهمة من قاموس الكيبورد السابق: أسماء معدودة بدوالها.
+        "association", "collection", "construction", "movement", "edition", "capacity", "communication", "distribution",
+        "selection", "constitution", "creation", "legislation", "championship", "partnership", "assessment", "establishment",
+        "institution", "alliance", "enterprise", "exhibition", "impression", "compensation", "legacy", "summary",
+        "forum", "regulation", "user", "mile", "perspective", "interior", "color", "center",
+        "favorite",
         // المعدات وأدوات البناء وما في الشارع: أسماء معدودة تأخذ الجمع والملكية بدوالها.
         "air conditioner", "heater", "freezer", "washing machine", "dryer", "vacuum cleaner",
         "toaster", "blender", "mixer", "juicer", "coffee maker", "air fryer",
@@ -1436,6 +1442,10 @@ internal object EnglishMorphology {
         // كلمات الجغرافيا العامة غير المعدودة: بلا دالة جمع.
         "cartography", "topography", "navigation", "outskirts", "highlands", "lowlands", "wetlands", "tundra",
         "taiga", "outback", "equator",
+        // كلمات مهمة من قاموس الكيبورد السابق: غير معدودة بلا جمع.
+        "security", "evidence", "pressure", "intelligence", "personnel", "headquarters", "statistics", "infrastructure",
+        "architecture", "commerce", "corruption", "fame", "liberty", "glory", "heritage", "absence",
+        "fraud", "behavior", "labor", "honor", "favor", "defense",
         // المواد التي نصنع منها والمعادن الهامة: غير معدودة بلا دالة جمع.
         "cardboard", "aluminum", "chromium", "titanium", "silicon", "sulfur", "phosphorus", "uranium",
         "quartz", "tar", "pottery", "resin", "epoxy", "silicone", "melamine", "styrofoam",
@@ -1544,6 +1554,38 @@ internal object EnglishMorphology {
         "Christian", "Jewish", "Hindu", "Buddhist", "Allah", "Quran", "Africa", "Asia",
         "Europe", "Antarctica", "Arctic", "Pacific", "Atlantic", "Mediterranean", "Sahara", "Nile",
         "Everest",
+        // كلمات مهمة من قاموس الكيبورد السابق: اختصارات وأسماء علم وكلمات عادية بلا تصريف.
+        "it's", "don't", "i'm", "you're", "that's", "can't",
+        "i've", "didn't", "he's", "there's", "doesn't", "they're",
+        "i'll", "isn't", "we're", "won't", "she's", "you'll",
+        "i'd", "what's", "wouldn't", "let's", "wasn't", "haven't",
+        "couldn't", "aren't", "you've", "we've", "here's", "we'll",
+        "ain't", "who's", "you'd", "shouldn't", "they've", "hasn't",
+        "weren't", "it'll", "he'd", "he'll", "we'd", "they'd",
+        "hadn't", "would've", "gonna", "wanna", "gotta", "kinda",
+        "ok", "hey", "lol", "tv", "UK", "USA",
+        "BBC", "FBI", "NBA", "NFL", "PC", "CEO",
+        "DNA", "EU", "vs", "pm", "info", "tech",
+        "math", "auto", "mini", "pro", "anti", "non",
+        "pre", "mid", "semi", "multi", "ex", "dude",
+        "bro", "yep", "nah", "yo", "tho", "damn",
+        "crap", "according", "except", "somehow", "alongside", "forth",
+        "behalf", "American", "British", "European", "Australian", "Indian",
+        "African", "Canadian", "Asian", "Mexican", "Israeli", "Arab",
+        "Islamic", "Catholic", "Roman", "Soviet", "Scottish", "California",
+        "Texas", "Florida", "Virginia", "Ohio", "Michigan", "Colorado",
+        "Illinois", "Arizona", "Kansas", "Wisconsin", "Pennsylvania", "North Carolina",
+        "South Carolina", "Hong Kong", "Manchester", "Liverpool", "Moscow", "Philadelphia",
+        "Cambridge", "Oxford", "Hollywood", "Disney", "Korea", "York",
+        "John", "David", "James", "Michael", "George", "Paul",
+        "William", "Robert", "Thomas", "Jack", "Chris", "Mike",
+        "Richard", "Joe", "Charles", "Henry", "Martin", "Harry",
+        "Steve", "Ben", "Sam", "Alex", "Daniel", "Jim",
+        "Adam", "Andrew", "Kevin", "Matt", "Dan", "Tim",
+        "Eric", "Sarah", "Simon", "Brian", "Elizabeth", "Jason",
+        "Alan", "Jane", "Anthony", "Arthur", "Alexander", "Francis",
+        "Gary", "Roger", "Anna", "Kate", "Maria", "Matthew",
+        "Patrick", "Walter", "Ann", "Bruce", "Josh", "Chelsea",
         // الأشياء الجغرافية: دول وبحار ومحيطات وقطبان وقارات وأنهار وجبال وصحارٍ وجزر ومدن كبرى، بحرفها الكبير كما تُكتب وبلا تصريف.
         "Saudi Arabia", "United Arab Emirates", "United States", "United Kingdom",
         "South Korea", "North Korea", "New Zealand", "South Africa",
