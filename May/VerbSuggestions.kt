@@ -1524,7 +1524,11 @@ object VerbSuggestions {
         return result.toList()
     }
 
-    /** اقتراحات أثناء الكتابة من كل الدوال والأقسام، مرتبة ومصفاة من التكرار، وبحد أقصى يحدده المستدعي. */
+    /**
+     * اقتراحات أثناء الكتابة من كل الدوال والأقسام، مرتبة ومصفاة من التكرار،
+     * وبحد أقصى يحدده المستدعي. وقاعدة 25% مطبقة هنا: لا تُقترح صيغة كتب
+     * المستخدم أقل من ربع حروفها، والشدة والتشكيل والتطويل لا تُعد حروفاً.
+     */
     @JvmStatic
     fun suggestVerbCandidates(prefix: String, limit: Int = 5): List<String> {
         val typed = prefix.trim()
@@ -1536,8 +1540,15 @@ object VerbSuggestions {
         // مثل أكتب مضارعاً واكتب أمراً.
         val result = LinkedHashSet<String>()
 
+        fun countedLength(text: String): Int = text.count { char ->
+            char != 'ـ' && Character.getType(char.code) != Character.NON_SPACING_MARK.toInt() &&
+                Character.getType(char.code) != Character.COMBINING_SPACING_MARK.toInt() &&
+                Character.getType(char.code) != Character.ENCLOSING_MARK.toInt()
+        }
+        val typedLength = countedLength(typed)
         fun offer(word: String): Boolean {
-            if (word.startsWith(typed)) result.add(word)
+            // قاعدة 25%: المكتوب ربع حروف الصيغة على الأقل.
+            if (word.startsWith(typed) && typedLength * 4 >= countedLength(word)) result.add(word)
             return result.size >= limit
         }
         fun offerPrefixForms(root: String) {
