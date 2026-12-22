@@ -262,24 +262,22 @@ Possible topics include explaining a complete Quranic verse, an excerpt, or a wo
 يجب تسليم جميع العناصر التالية:
 
 1. الفيديو النهائي المدمج بجودة مناسبة لـ Facebook Reels.
-2. المقاطع المستقلة التي تكوّن الفيديو.
-3. النص الصوتي الكامل منفصلاً، جاهزاً للنسخ إلى تطبيق إنتاج الصوت الخارجي.
-4. جدول زمني دقيق يحدد بداية ونهاية كل جملة بالثواني.
-5. يجب أن يتطابق الجدول الزمني مع الفيديو النهائي بعد المونتاج، لا مع المسودة الأولية.
-6. التأكد من ظهور الترجمة الإنجليزية وتزامنها مع الصوت.
-7. التأكد من ثبات الشخصية واستخدام حالات الفم العشر وفق القواعد.
-8. مراجعة النص القرآني والمعلومات الدينية والمصادر قبل التسليم.
+2. النص الصوتي الكامل منفصلاً، جاهزاً للنسخ إلى تطبيق إنتاج الصوت الخارجي.
+3. جدول زمني دقيق يحدد بداية ونهاية كل جملة بالثواني.
+4. يجب أن يتطابق الجدول الزمني مع الفيديو النهائي بعد المونتاج، لا مع المسودة الأولية.
+5. التأكد من ظهور الترجمة الإنجليزية وتزامنها مع الصوت.
+6. التأكد من ثبات الشخصية واستخدام حالات الفم العشر وفق القواعد.
+7. مراجعة النص القرآني والمعلومات الدينية والمصادر قبل التسليم.
 
 Deliver all of the following:
 
 1. The final combined video, optimized for Facebook Reels.
-2. The separate clips that make up the video.
-3. The complete voice-over script as a separate text deliverable, ready to copy into an external audio-generation application.
-4. A precise timeline showing the start and end time, in seconds, of every spoken sentence.
-5. The timeline must match the final edited video, not an earlier draft.
-6. Verify that English subtitles appear and are synchronized with the narration.
-7. Verify character consistency and correct use of all ten mouth states.
-8. Review Quranic quotations, religious claims, and sources before delivery.
+2. The complete voice-over script as a separate text deliverable, ready to copy into an external audio-generation application.
+3. A precise timeline showing the start and end time, in seconds, of every spoken sentence.
+4. The timeline must match the final edited video, not an earlier draft.
+5. Verify that English subtitles appear and are synchronized with the narration.
+6. Verify character consistency and correct use of all ten mouth states.
+7. Review Quranic quotations, religious claims, and sources before delivery.
 
 ## 13. قائمة فحص ما قبل التسليم | Final quality-control checklist
 
@@ -295,7 +293,7 @@ Deliver all of the following:
 - [ ] الترجمة الإنجليزية كاملة، سطر واحد، ومتزامنة.
 - [ ] الرسوم متحركة تدريجياً ولا تحجب النصوص.
 - [ ] جدول التوقيت مطابق للفيديو النهائي.
-- [ ] تم تسليم الفيديو والمقاطع والنص الصوتي والجدول الزمني.
+- [ ] تم تسليم الفيديو والنص الصوتي (ملف نصي) والجدول الزمني.
 
 - [ ] Video is vertical 9:16 and suitable for Reels.
 - [ ] No background music is present.
@@ -309,7 +307,7 @@ Deliver all of the following:
 - [ ] English subtitles are complete, single-line, and synchronized.
 - [ ] Drawings are progressively animated and do not obscure text.
 - [ ] Timing sheet matches the final video.
-- [ ] Video, component clips, voice-over script, and timing sheet are delivered.
+- [ ] Video, voice-over script (text file), and timing sheet are delivered.
 
 
 ## 14. الصورة المرجعية المرفقة وتحديد موضع الفم | Uploaded reference and mouth placement
