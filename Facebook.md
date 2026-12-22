@@ -310,3 +310,23 @@ Deliver all of the following:
 - [ ] Drawings are progressively animated and do not obscure text.
 - [ ] Timing sheet matches the final video.
 - [ ] Video, component clips, voice-over script, and timing sheet are delivered.
+
+
+## 14. الصورة المرجعية المرفقة وتحديد موضع الفم | Uploaded reference and mouth placement
+
+- الصورة التي قدمها المستخدم تحتوي على 10 نماذج للشخصية مرتبة في صفين، خمسة نماذج في كل صف. تُعتمد هذه الصورة مرجعاً بصرياً أساسياً لأشكال الفم العشرة.
+- الترقيم يكون من اليسار إلى اليمين: 1–5 في الصف العلوي، ثم 6–10 في الصف السفلي.
+- منطقة استبدال الفم ثابتة في جميع الحالات: في منتصف الوجه أفقياً، وأسفل خط العينين بوضوح.
+- عند قياس الموضع نسبةً إلى حدود الوجه الدائري، يكون مركز منطقة الفم تقريباً عند 50% من عرض الوجه و75% من ارتفاعه، بعرض يقارب 50% من عرض الوجه وارتفاع يقارب 27% من ارتفاعه. هذه نسب مرجعية أولية من الصورة المرفقة؛ يجب ضبط الحواف على حدود الفم الفعلية بدقة عند تجهيز الأصول النهائية.
+- لا تمتد منطقة الاستبدال إلى العينين أو الحاجبين أو حافة الوجه. تُزال/تُستبدل بكسلات الفم وحدها، مع إبقاء بقية الوجه مطابقة للأصل.
+- يجب الحفاظ على موضع وحجم كل فم كما في النموذج المرجعي، وعدم تحريك الفم أو تكبيره وتصغيره بين الحالات.
+- الصورة الأصلية المرفقة من المستخدم والنسخة التوضيحية ذات حدود الفم الحمراء يجب أن تُحفظا في المستودع كملفين صوريين فعليين. لا يُعد هذا الوصف النصي أو رابط محلي بديلاً عن رفعهما إلى GitHub.
+
+- The user-provided image contains exactly 10 character samples arranged in two rows of five. Use it as the primary visual reference for the ten mouth shapes.
+- Number the samples from left to right: 1–5 on the top row, then 6–10 on the bottom row.
+- The mouth replacement area is fixed in every state: horizontally centered on the face and clearly below the eye line.
+- Relative to the circular face bounds, use an initial reference center at approximately 50% of face width and 75% of face height, with a region approximately 50% of face width and 27% of face height. These are initial measurements from the supplied image; refine the boundary against the actual mouth pixels when preparing final assets.
+- The replacement region must not extend into the eyes, eyebrows, or face outline. Replace only the mouth pixels and keep the rest of the face identical to the source.
+- Preserve each mouth's position and scale as shown in the reference. Do not shift, enlarge, or shrink the mouth between states.
+- Both the user's original reference image and an annotated copy showing the red mouth-region boundaries must be stored as actual image files in the repository. This written description or a local-only link is not a substitute for uploading them to GitHub.
+
