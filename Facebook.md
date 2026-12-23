@@ -122,12 +122,14 @@ Possible topics include explaining a complete Quranic verse, an excerpt, or a wo
 3. بعد التحية: تنتقل بسلاسة إلى الزاوية السفلية اليمنى وتصغر لتترك مساحة واسعة للشرح.
 4. أثناء الشرح: تبقى الشخصية كاملة الجسم في موضعها ولا تختفي.
 5. النهاية: تعود إلى منتصف الشاشة للوداع وطلب المتابعة والتفاعل.
+   - عبارة الخاتمة الثابتة في كل فيديو: «ضَعْ إِعْجَابًا وَتَعْلِيقًا، فَذَلِكَ يُسَاعِدُ عَلَى نَشْرِ الْعِلْمِ. جَزَاكَ اللَّهُ خَيْرًا». ولا تُختم الفيديوهات بسؤال للمشاهد.
 
 1. Opening: show the full-body character large and centered.
 2. Greeting: it says only “السلام عليكم” (“Peace be upon you”), without adding “ورحمة الله وبركاته”, for approximately one to two seconds.
 3. After the greeting: smoothly move and scale the character down to the bottom-right corner, leaving generous room for the explanation.
 4. During the explanation: keep the full-body character visible in its position; it must never disappear.
 5. Ending: return the character to the center for the farewell and a request to follow and engage.
+   - Fixed closing line in every video: «ضَعْ إِعْجَابًا وَتَعْلِيقًا، فَذَلِكَ يُسَاعِدُ عَلَى نَشْرِ الْعِلْمِ. جَزَاكَ اللَّهُ خَيْرًا». Do not end with a question to the viewer.
 
 ## 7. الصور المرجعية الثلاث المطلوبة | Three required reference images
 
