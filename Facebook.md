@@ -330,3 +330,34 @@ Deliver all of the following:
 - Preserve each mouth's position and scale as shown in the reference. Do not shift, enlarge, or shrink the mouth between states.
 - Both the user's original reference image and an annotated copy showing the red mouth-region boundaries must be stored as actual image files in the repository. This written description or a local-only link is not a substitute for uploading them to GitHub.
 
+
+
+## 15. مهارة إنتاج التعليق الصوتي العربي | Arabic voice-generation skill
+
+- يجب أن يكون التعليق الصوتي في جميع الفيديوهات بصوت رجل حصراً. يُمنع استخدام أي صوت نسائي.
+- الصوت الافتراضي: حامد، `ar-SA-HamedNeural`، بصوت رجالي واضح ورصين.
+- الصوت الرجالي البديل: شاكر، `ar-EG-ShakirNeural`. لا يُستخدم إلا إذا طُلب صراحةً أو إذا ثبت بعد الاختبار أنه أنسب للنص.
+- لا تستخدم زارية أو سلمى أو أي صوت نسائي.
+- استخدم مهارة `fusha-voice-pro` عند توفرها، مع محرك Edge-TTS، لتجهيز النص العربي الفصيح وإنتاج ملف الصوت.
+- احتفظ بالنص الأصلي دون تغيير لاستخدامه في العرض والترجمة. أنشئ نسخة صوتية منفصلة للتشكيل وضبط الأرقام والرموز وعلامات الوقف.
+- راجع التشكيل نحوياً وصرفياً، ولا تعتمد على التشكيل الآلي وحده، خصوصاً في الآيات القرآنية والأحاديث. النص القرآني يُنسخ من مصدر موثوق ويُتحقق منه ولا يُعاد تشكيله أو توليده تخميناً.
+- حوّل الأرقام والتواريخ والرموز إلى كلمات عربية مناسبة للسياق والإعراب قبل التوليد.
+- قسّم النص إلى جمل أو مقاطع مناسبة للتنفس والأداء الطبيعي، مع الحفاظ على المعنى وعدم إسقاط أي جزء.
+- أنشئ ملف MP3 باستخدام الصوت الرجالي المعتمد. إذا طُلب ملف ترجمة، أنشئ VTT من النص الأصلي غير المشكول.
+- سجّل توقيت بداية ونهاية كل جملة بعد إنتاج الصوت النهائي، ثم طابق التوقيت مع الفيديو بعد المونتاج.
+- لا تصف الخدمة بأنها مجانية أو غير محدودة على نحو مضمون؛ تحقق من توفر Edge-TTS وإمكانية تشغيله في بيئة التنفيذ، واذكر أي قيود فعلية.
+- بعد إتمام الإنتاج، احذف الملفات المؤقتة غير اللازمة، واذكر مدة ملف الصوت الناتج.
+
+- The voice-over in every video must be male only. Female voices are prohibited.
+- Default voice: Hamed, `ar-SA-HamedNeural`, a clear and dignified male voice.
+- Alternative male voice: Shakir, `ar-EG-ShakirNeural`. Use it only when explicitly requested or when testing confirms it is more suitable for the script.
+- Do not use Zariyah, Salma, or any other female voice.
+- Use the `fusha-voice-pro` skill when available, with the Edge-TTS engine, to prepare the Arabic script and generate the audio.
+- Preserve the original script unchanged for on-screen text and subtitles. Create a separate audio-only copy for diacritics, number and symbol expansion, and punctuation for natural pauses.
+- Review grammatical and morphological diacritics; do not rely on automatic vocalization alone, especially for Quranic verses and Hadith. Quranic text must be copied from and verified against a trusted source, never guessed or reconstructed.
+- Convert numbers, dates, and symbols into contextually and grammatically appropriate Arabic words before synthesis.
+- Divide the script into suitable sentences or segments for natural breathing and delivery without changing meaning or omitting content.
+- Generate an MP3 using the approved male voice. If subtitles are requested, generate a VTT from the original unvocalized script.
+- Record each sentence's start and end time after final audio generation, then synchronize those timings with the edited video.
+- Do not promise that the service is guaranteed free or unlimited. Check Edge-TTS availability and execution-environment access, and disclose any actual limitations.
+- Remove unnecessary temporary files after production and report the resulting audio duration.
