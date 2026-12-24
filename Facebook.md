@@ -189,7 +189,7 @@ Possible topics include explaining a complete Quranic verse, an excerpt, or a wo
 - يتغير المشهد أو التخطيط عند الانتقال إلى نقطة شرح جديدة؛ لا تتراكم جميع العناصر في شاشة واحدة.
 - لا تبقَ الشاشة فارغة أو ساكنة بينما يستمر الصوت.
 - تظهر الرسوم والمخططات كجزء من الشرح، لا كزينة خلفية.
-- تُرسم العناصر تدريجياً كما لو أن قلماً يرسمها فعلياً، لا أن تظهر كاملة فجأة.
+- تُرسم العناصر تدريجياً كما لو أن قلماً يرسمها فعلياً، لا أن تظهر كاملة فجأة. ويُستثنى من ذلك البطاقات الملونة (القسم 16).
 - يختار Claude ما يستحق الرسم، ويصور المعاني المجردة بمخططات وأسهم ودوائر ورموز واضحة عند الحاجة.
 - تستخدم الرسوم ألواناً طبيعية مناسبة للموضوع، لا لوناً واحداً لكل شيء.
 - القلم يدخل من أسفل الشاشة من جهة اليسار، أي الجهة المقابلة للشخصية الموجودة أسفل اليمين.
@@ -203,7 +203,7 @@ Possible topics include explaining a complete Quranic verse, an excerpt, or a wo
 - Move to a new scene or layout for each new explanation point; do not accumulate every element on one screen.
 - Never leave the screen empty or static while narration continues.
 - Drawings and diagrams must support the explanation, not act as decoration.
-- Reveal drawings progressively as if a real pen is drawing them; do not pop in fully completed.
+- Reveal drawings progressively as if a real pen is drawing them; do not pop in fully completed. Colored cards are the exception (section 16).
 - Claude decides what should be illustrated and uses clear diagrams, arrows, circles, and symbols for abstract ideas when helpful.
 - Use natural, subject-appropriate colors rather than making every drawing monochrome.
 - The pen enters from the bottom-left, opposite the character in the bottom-right.
@@ -361,3 +361,37 @@ Deliver all of the following:
 - Record each sentence's start and end time after final audio generation, then synchronize those timings with the edited video.
 - Do not promise that the service is guaranteed free or unlimited. Check Edge-TTS availability and execution-environment access, and disclose any actual limitations.
 - Remove unnecessary temporary files after production and report the resulting audio duration.
+
+## 16. تنويع أساليب العرض | Varying the presentation style
+
+- لا يتكرر قالب واحد في كل فيديو: غيّر طريقة البداية وترتيب المشاهد ونوع الرسوم من فيديو إلى آخر.
+- من أساليب البداية: سؤال مباشر، لغز، حوار في فقاعتين، فهم شائع يحتاج إلى تصحيح.
+- من أساليب الشرح: بطاقات ملونة تقفز بصوت خفيف، شبكة من أربع بطاقات، كلمات تتحرك لتعيد ترتيب الجملة، رسوم توضيحية (حقل، هدف، مئذنة، جبال)، وتغيير لون الخلفية بين بعض المشاهد.
+- يمكن إضافة اختبار قصير قبل الخاتمة (ثلاثة خيارات ثم إظهار الصحيح).
+- الثوابت في كل فيديو: الشخصية وحركة فمها، التحية، عبارة الخاتمة، الترجمة الإنجليزية مرفوعة قليلاً عن أسفل الشاشة.
+- شريط تقدم في الأسفل يمتلئ من اليمين إلى اليسار، عليه دائرة تتحرك معه.
+- صوت خفيف للقلم أثناء الكتابة والرسم، وصوت لتغيير الصفحة عند الانتقال.
+- حالياً يسجل المستخدم التعليق الصوتي بنفسه: يُسلَّم الفيديو بالمؤثرات فقط، ومعه النص مشكولاً في ملف نصي وملف التوقيت، دون توليد صوت آلي ما لم يطلبه. وعند وصول تسجيله تُطابق المشاهد عليه ويُدمج.
+
+- Do not reuse one template: vary the opening, scene order, and drawing types between videos.
+- Openings may be a direct question, a riddle, a two-bubble dialogue, or a common misunderstanding to correct.
+- Explanation devices may include colored cards that pop in with a soft sound, a four-card grid, words that move to reorder a sentence, illustrations (field, target, minaret, mountains), and a different background color for some scenes.
+- A short quiz may precede the ending (three choices, then reveal the right one).
+- Constants in every video: the character and its moving mouth, the greeting, the fixed closing line, and English subtitles raised slightly from the bottom edge.
+- A progress bar at the bottom fills from right to left, with a circle moving along it.
+- Soft pen sound while writing or drawing, and a page-turn sound at transitions.
+- For now the user records the voice-over: deliver the video with sound effects only, plus the diacritized script as a text file and the timing sheet; do not generate synthetic speech unless asked. When the recording arrives, sync the scenes to it and merge it.
+
+## 17. دروس تبسيط الإعراب | Simplified grammar lessons
+
+- نوع إضافي من المحتوى: تبسيط قاعدة إعرابية واحدة في كل فيديو، في مدة من دقيقة إلى دقيقة ونصف.
+- قاعدة واحدة فقط، دون تفريعات أو خلافات النحويين إلا ما لا يتم الفهم بدونه.
+- الترتيب المقترح (ويُنوَّع): مثال يثير السؤال، ثم القاعدة في جملة قصيرة، ثم علامة الإعراب بلون مميز، ثم مثال من القرآن الكريم، ثم مثال من الكلام اليومي الفصيح، ثم اختبار قصير.
+- يُستعمل لكل وظيفة إعرابية لون ثابت داخل الفيديو الواحد، مع إبراز حركة آخر الكلمة.
+- يُتحقق من القاعدة وإعراب الشواهد القرآنية من مصدر موثوق.
+
+- An additional content type: simplify one grammar (i'rab) rule per video, in 60 to 90 seconds.
+- One rule only, without side branches or grammarians' disputes unless needed for understanding.
+- Suggested order (vary it): an example that raises the question, the rule in one short sentence, the case marker in a distinct color, a Quranic example, an everyday Standard Arabic example, then a short quiz.
+- Keep one color per grammatical role within a video and highlight the word's final vowel.
+- Verify the rule and the parsing of Quranic examples against a reliable source.
