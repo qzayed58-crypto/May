@@ -2,12 +2,12 @@ import math
 from PIL import Image,ImageDraw
 FILL=(251,205,68); FAR=(232,180,50); EDGE=(214,146,20); LIGHT=(255,232,140); DARK=(62,26,14); K=3
 def side(mouth,legA=(0,0),legB=(0,0),arm=0.0):
-    """3/4 view facing left, 260x440; each leg = (thigh angle, knee bend) in degrees, + is forward"""
-    im=Image.new('RGBA',(260*K,440*K)); d=ImageDraw.Draw(im)
-    S=lambda *p:[v*K for v in p]
+    """3/4 view facing left, 300x440; each leg = (thigh angle, knee bend) in degrees, + is forward"""
+    im=Image.new('RGBA',(300*K,440*K)); d=ImageDraw.Draw(im)
+    S=lambda *p:[(v+(20 if i%2==0 else 0))*K for i,v in enumerate(p)]
     def limb(pts,w,col):
         for width,c in ((w+9,EDGE),(w,col)):
-            q=[(x*K,y*K) for x,y in pts]; d.line(q,fill=c,width=width*K,joint='curve')
+            q=[((x+20)*K,y*K) for x,y in pts]; d.line(q,fill=c,width=width*K,joint='curve')
             for x,y in (q[0],q[-1]): r=width*K/2; d.ellipse((x-r,y-r,x+r,y+r),fill=c)
     def oval(x0,y0,x1,y1,col): d.ellipse(S(x0-4,y0-4,x1+4,y1+4),fill=EDGE); d.ellipse(S(x0,y0,x1,y1),fill=col)
     def leg(a,col,hx):
@@ -32,4 +32,4 @@ def side(mouth,legA=(0,0),legB=(0,0),arm=0.0):
         if o>12: d.chord(S(58,134+o*.45,90,134+o*1.05),0,360,fill=(232,96,80))
     d.ellipse(S(122,116,148,132),fill=(250,160,70))
     arm_(arm,FILL,112)
-    return im.resize((260,440),Image.LANCZOS)
+    return im.resize((300,440),Image.LANCZOS)
