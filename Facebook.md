@@ -395,3 +395,11 @@ Deliver all of the following:
 - Suggested order (vary it): an example that raises the question, the rule in one short sentence, the case marker in a distinct color, a Quranic example, an everyday Standard Arabic example, then a short quiz.
 - Keep one color per grammatical role within a video and highlight the word's final vowel.
 - Verify the rule and the parsing of Quranic examples against a reliable source.
+
+## 18. حركة الشخصية والخلفيات | Character movement and backgrounds
+
+- لكل فيديو خلفية معبرة عن موضوعه، تتغير مع تقدم الشرح، والرسم يبقى فوقها.
+- عند تغير المشهد: تلتفت الشخصية نحو الاتجاه، وتقفز برجل إلى الصخرة (أو المحطة) الأولى، ثم بالرجل الأخرى إلى الثانية، ثم تلتفت إلى المشاهد.
+- فم الشخصية يبقى متحركاً أثناء القفز، والكلام مستمر بلا انقطاع.
+- وضعيات الشخصية الجانبية محفوظة في مجلد `character/`: ملف الرسم `puppet.py`، وصورة جامعة `walk-sheet.png`، وصور شفافة لكل وضعية يميناً ويساراً.
+- من 2026-12-25: لا صوت قلم، وأي صوت مضاف (مطر، موج، نسيم) خافت جداً: المتوسط نحو -68 dB والذروة نحو -53 dB على الأكثر.
