@@ -1,0 +1,248 @@
+def man(d, x, y, s, col=(25,18,22), ears=False, walk=0.0):
+    ph = math.sin(walk*7) if walk else 0
+    for sd in (-1, 1):
+        d.line([(x, y-70*s), (x+sd*22*s+sd*ph*24*s, y)], fill=col, width=int(20*s))
+    d.rounded_rectangle([x-36*s, y-175*s, x+36*s, y-60*s], int(30*s), fill=col)
+    d.ellipse([x-38*s, y-255*s, x+38*s, y-179*s], fill=col)
+    for sd in (-1, 1):
+        if ears: d.line([(x+sd*30*s, y-150*s), (x+sd*78*s, y-170*s), (x+sd*38*s, y-217*s)], fill=col, width=int(17*s), joint='curve')
+        else: d.line([(x+sd*30*s, y-150*s), (x+sd*58*s, y-85*s)], fill=col, width=int(17*s))
+
+def flames(d, x, y, s, u):
+    for k, (col, h, w) in enumerate((((235,80,30,235), 260, 120), ((255,150,30,245), 190, 85), ((255,230,110,255), 115, 48))):
+        pts = [(x-w*s, y)]
+        for i in range(1, 8):
+            f = i/8
+            pts.append((x-w*s+2*w*s*f, y - h*s*math.sin(math.pi*f)*(.75+.25*math.sin(u*9+i*2.3+k)) - (30*s if i % 2 else 0)))
+        pts.append((x+w*s, y))
+        d.polygon(pts, fill=col)
+        d.ellipse([x-w*s, y-w*s*.45, x+w*s, y+w*s*.45], fill=col)
+
+def logs(d, x, y):
+    d.line([(x-150, y+55), (x+140, y)], fill=(90,55,30), width=34)
+    d.line([(x+150, y+55), (x-140, y)], fill=(70,42,24), width=34)
+
+def campsite(d, u, lit):
+    mix = lambda a, b: tuple(int(p+(q-p)*lit) for p, q in zip(a, b))
+    vgrad(d, mix((2,3,8), (25,20,55)), mix((6,6,12), (110,60,45)))
+    stars(d, u, 22, 450)
+    d.ellipse([-300, 780, 1260, 1600], fill=mix((10,10,14), (130,85,50)))
+    for x, h in ((110, 260), (860, 310)):
+        d.line([(x, 870), (x, 870-h)], fill=mix((12,12,16), (60,40,30)), width=26)
+        for dx, dy, r in ((-50,0,70), (0,-50,85), (55,5,65)):
+            d.ellipse([x+dx-r, 870-h+dy-r, x+dx+r, 870-h+dy+r], fill=mix((12,14,18), (50,85,45)))
+
+
+def trio(sp):
+    o = [w for w in (5, 4, 1, 6, 2) if w != sp][:2]
+    return ((o[0], 75), (sp, 405), (o[1], 735))
+
+def temple(d, u):
+    vgrad(d, (35,18,50), (120,70,50))
+    for x in (60, 900):
+        d.rectangle([x-45, 150, x+45, 900], fill=(90,60,50)); d.rectangle([x-70, 120, x+70, 165], fill=(120,85,60))
+        glow(d, x, 420, 90, (255,170,60), 22); flames(d, x, 440, .25, u)
+    d.rectangle([0, 900, 960, 1200], fill=(70,45,35))
+
+GD, GD2, ED = (228,176,52), (190,140,40), (120,82,20)
+def idol(d, u, x=480):
+    glow(d, x, 420, 300, (255,215,110), 14)
+    d.rectangle([x-230, 780, x+230, 900], fill=(110,80,65), outline=ED, width=6); d.rectangle([x-190, 730, x+190, 780], fill=(135,100,80))
+    d.rounded_rectangle([x-150, 430, x+150, 740], 60, fill=GD, outline=ED, width=8)
+    for sd in (-1, 1):
+        d.line([(x+sd*140, 480), (x+sd*195, 640), (x+sd*80, 690)], fill=GD2, width=52, joint='curve')
+    d.rounded_rectangle([x-120, 180, x+120, 450], 80, fill=GD, outline=ED, width=8)
+    d.polygon([(x-130, 220), (x-100, 90), (x-45, 180), (x, 60), (x+45, 180), (x+100, 90), (x+130, 220)], fill=(255,205,70), outline=ED)
+    d.ellipse([x-18, 130, x+18, 166], fill=(200,40,60))
+    for sd in (-1, 1):
+        d.ellipse([x+sd*55-30, 270, x+sd*55+30, 305], fill=(245,240,220), outline=ED, width=5); d.ellipse([x+sd*55-10, 276, x+sd*55+10, 300], fill=(40,25,20))
+    d.polygon([(x, 290), (x-24, 362), (x+24, 362)], fill=GD2)
+    d.line([(x-50, 400), (x+50, 400)], fill=ED, width=10)
+    d.arc([x-90, 420, x+90, 520], 20, 160, fill=(60,160,200), width=18)
+
+def plate(d, bite=False):
+    d.ellipse([540, 930, 860, 1020], fill=(215,215,225), outline=(130,130,145), width=6)
+    for i, (x, y) in enumerate(((620,950), (690,935), (765,955), (660,975), (730,980))):
+        if bite and i == 1: continue
+        d.ellipse([x-38, y-30, x+38, y+26], fill=[(240,160,40), (200,60,50), (235,180,50)][i % 3])
+
+def crowd(d, u):
+    for i, x in enumerate((130, 300)):
+        b = 30*math.sin(u*2 + i)
+        d.ellipse([x-85, 1000+b, x+85, 1150+b*.3], fill=(25,18,28))
+        d.ellipse([x+30, 970+b*1.3, x+110, 1050+b*1.3], fill=(25,18,28))
+        d.line([(x-60, 1140), (x+110, 1140)], fill=(25,18,28), width=34)
+
+def b_blank(d, u, D):
+    vgrad(d, (2,3,8), (12,10,22)); stars(d, u, 30, 1150)
+
+def land(d, u):
+    vgrad(d, (130,185,230), (245,220,170))
+    glow(d, 790, 200, 150, (255,230,140), 30); d.ellipse([735,145,845,255], fill=(255,220,90))
+    d.ellipse([-200,760,560,1150], fill=(205,165,100)); d.ellipse([350,800,1200,1180], fill=(192,150,90))
+    d.rectangle([0,900,960,1200], fill=(176,136,82))
+
+def book(d, x, y, w, col, h=58):
+    d.rounded_rectangle([x, y, x+w, y+h], 10, fill=col, outline=(70,40,25), width=4)
+    d.rectangle([x+w-30, y+7, x+w-8, y+h-7], fill=(245,235,210))
+    d.line([(x+26, y+4), (x+26, y+h-4)], fill=(255,215,90), width=6)
+
+BC = ((140,60,50), (50,100,80), (60,75,125), (125,85,45), (100,55,100))
+
+def donkey(d, x, y, u, walk=False, load=True, q=False):
+    g, dk, lt = (135,128,122), (85,78,74), (205,198,188)
+    bob = 7*math.sin(u*8) if walk else 0
+    for i, lx in enumerate((-150, -95, 70, 125)):
+        sw = 34*math.sin(u*8 + (i % 2)*math.pi) if walk else 0
+        d.line([(x+lx, y+30+bob), (x+lx+sw, y+215)], fill=dk, width=34)
+        d.ellipse([x+lx+sw-24, y+200, x+lx+sw+24, y+232], fill=(45,38,35))
+    d.ellipse([x-200, y-75+bob, x+180, y+100+bob], fill=g)
+    d.line([(x-190, y-20+bob), (x-245, y+90+bob)], fill=dk, width=14); d.ellipse([x-268, y+70+bob, x-228, y+125+bob], fill=(50,42,40))
+    d.line([(x+115, y+bob), (x+180, y-85+bob)], fill=g, width=105)
+    hx, hy = x+200, y-105+bob
+    for ex, ang in ((-30, -.35), (20, .2)):
+        d.polygon([(hx+ex-22, hy-40), (hx+ex+ang*120, hy-175), (hx+ex+24, hy-45)], fill=dk)
+    d.ellipse([hx-70, hy-60, hx+80, hy+55], fill=g)
+    d.ellipse([hx+30, hy-15, hx+120, hy+70], fill=lt)
+    d.ellipse([hx+82, hy+18, hx+96, hy+32], fill=dk)
+    d.ellipse([hx+5, hy-28, hx+33, hy], fill=(255,255,255)); d.ellipse([hx+17, hy-18, hx+31, hy-4], fill=(20,15,15))
+    if load:
+        d.rounded_rectangle([x-150, y-90+bob, x+100, y-60+bob], 12, fill=(150,60,45))
+        for k in range(5):
+            book(d, x-145 + (k % 2)*18, y-150 - k*60 + bob + (4*math.sin(u*8+k) if walk else 0), 220, BC[k])
+    if q: T(d, (hx+80, hy-190), '؟', 120, (255,255,255), stroke_width=5, stroke_fill=(30,30,50))
+
+def b_donkey(d, u, D):
+    land(d, u)
+    q = ease(u/D) if D else 0
+    donkey(d, 270 + 220*q, 760, u, walk=0 < u < D)
+    if u > D*.6: lab(d, 480, 130, 'حِمْلٌ ثَقِيلٌ!', (255,230,150), 62)
+
+def b_books(d, u, D):
+    land(d, u)
+    donkey(d, 440, 760, u, q=u > D*.45)
+    lab(d, 480, 130, 'كُتُبٌ!', (255,230,150), 72)
+    if u > D*.6: lab(d, 480, 1045, 'وَلَا يَدْرِي مَا فِيهَا', (170,215,255), 54)
+
+def verse_(d, u, D, L, top, step):
+    vgrad(d, (12,14,30), (50,36,28)); stars(d, u, 12, 130)
+    for i, (l, c) in enumerate(L):
+        if u > D*.88*i/len(L): T(d, (480, top + i*step), l, 54, c)
+
+def b_verse(d, u, D):
+    w, g, b = (255,255,255), (255,215,90), (170,215,255)
+    verse_(d, u, D, [('﴿مَثَلُ الَّذِينَ حُمِّلُوا التَّوْرَاةَ', w), ('ثُمَّ لَمْ يَحْمِلُوهَا', (255,170,140)), ('كَمَثَلِ الْحِمَارِ يَحْمِلُ أَسْفَارًا', g),
+        ('بِئْسَ مَثَلُ الْقَوْمِ', b), ('الَّذِينَ كَذَّبُوا بِآيَاتِ اللَّهِ', b), ('وَاللَّهُ لَا يَهْدِي الْقَوْمَ الظَّالِمِينَ﴾', w)], 220, 150)
+
+def b_sifr(d, u, D):
+    vgrad(d, (30,22,40), (85,58,40))
+    glow(d, 480, 620, 380, (255,215,120), 22)
+    for k in range(3): book(d, 230 + 25*(k % 2), 760 - k*120, 500, BC[k], 112)
+    lab(d, 480, 160, 'أَسْفَارٌ: جَمْعُ سِفْرٍ', (255,230,150), 62)
+    if u > D*.5: lab(d, 480, 960, 'وَهُوَ الْكِتَابُ الْكَبِيرُ', (170,215,255), 58)
+
+def b_scale(d, u, D):
+    vgrad(d, (10,18,35), (35,45,75))
+    q = ease(u/(D*.7))
+    tl = 120*q
+    d.polygon([(480,480), (420,900), (540,900)], fill=(190,150,80)); d.rectangle([340,900,620,940], fill=(150,115,60))
+    for sgn, name in ((-1, 'حِفْظٌ'), (1, 'عَمَلٌ')):
+        x, y = 480 + sgn*300, 480 - sgn*tl
+        d.line([(480,480), (x, y)], fill=(215,175,95), width=20)
+        d.line([(x, y), (x-105, y+190)], fill=(215,175,95), width=6); d.line([(x, y), (x+105, y+190)], fill=(215,175,95), width=6)
+        d.pieslice([x-130, y+120, x+130, y+260], 0, 180, fill=(215,175,95))
+        lab(d, x, y+310, name, (170,215,255) if sgn < 0 else (255,215,90), 56)
+    d.ellipse([455,455,505,505], fill=(255,230,150))
+    if u > D*.55: lab(d, 480, 170, 'الْعِلْمُ بِلَا عَمَلٍ لَا يَنْفَعُ صَاحِبَهُ', (255,255,255), 50)
+
+def b_warn(d, u, D):
+    night(d, u)
+    glow(d, 480, 640, 360, (255,215,110), 26)
+    d.polygon([(480,570), (180,520), (180,780), (480,840)], fill=(245,235,210)); d.polygon([(480,570), (780,520), (780,780), (480,840)], fill=(235,222,195))
+    for k in range(5):
+        d.line([(225, 580+k*45), (440, 615+k*45)], fill=(90,70,50), width=6); d.line([(520, 615+k*45), (735, 580+k*45)], fill=(90,70,50), width=6)
+    d.line([(480,570), (480,840)], fill=(120,85,50), width=8)
+    lab(d, 480, 160, 'وَالْقُرْآنُ؟', (255,230,150), 70)
+    if u > D*.45: lab(d, 480, 990, 'حُجَّةٌ لَكَ أَوْ عَلَيْكَ', (170,240,170), 58)
+
+def b_saff(d, u, D):
+    vgrad(d, (25,12,30), (60,30,40))
+    T(d, (480, 260), '﴿لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ', 58, (255,255,255))
+    if u > D*.4: T(d, (480, 470), 'كَبُرَ مَقْتًا عِندَ اللَّهِ', 60, (255,170,140))
+    if u > D*.65: T(d, (480, 650), 'أَن تَقُولُوا مَا لَا تَفْعَلُونَ﴾', 58, (255,215,90))
+
+def b_steps(d, u, D):
+    vgrad(d, (90,140,200), (240,220,180))
+    d.rectangle([0,1000,960,1200], fill=(90,125,70))
+    for i, t in enumerate(('تَعَلَّمْ', 'اِفْهَمْ', 'اِعْمَلْ')):
+        p = ease((u - D*.2*i)*2)
+        if p <= 0: continue
+        x = 640 - i*250; y = 820 - i*200
+        d.rounded_rectangle([x, y + (1-p)*500, x+260, 1010 + (1-p)*500], 18, fill=(215,190,150), outline=(140,110,75), width=6)
+        lab(d, x+130, y - 55 + (1-p)*500, t, (255,230,150), 56)
+    if u > D*.7:
+        man(d, 270, 420, 1.0, (235,190,60))
+        for i in range(8): sparkle(d, 150 + (i*53) % 260, 190 + (i*71) % 180, 10 + 5*math.sin(u*5+i), (255,250,200))
+
+def b_dua(d, u, D):
+    g = ease(u/(D*.7))
+    mix = lambda a, b: tuple(int(p+(q-p)*g) for p, q in zip(a, b))
+    vgrad(d, mix((8,10,26), (90,140,210)), mix((25,22,45), (255,220,165)))
+    glow(d, 480, 900 - 200*g, 260, (255,240,180), 30); d.ellipse([350, 770 - 200*g, 610, 1030 - 200*g], fill=(255,230,130))
+    d.rectangle([0, 960, 960, 1200], fill=(40,60,70))
+    man(d, 480, 1030, 1.3, (25,20,30))
+    T(d, (480, 180), '«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ', 56, (255,255,255), stroke_width=3, stroke_fill=(20,20,40))
+    T(d, (480, 300), 'مِنْ عِلْمٍ لَا يَنْفَعُ»', 60, (255,230,150), stroke_width=3, stroke_fill=(20,20,40))
+
+SC = dict(blank=b_blank, donkey=b_donkey, books=b_books, verse=b_verse, sifr=b_sifr, scale=b_scale, warn=b_warn, saff=b_saff, steps=b_steps, dua=b_dua)
+PTR = {}
+
+def board(key, t):
+    im = Image.new('RGB', (960, 1200), (250, 249, 245))
+    d = ImageDraw.Draw(im, 'RGBA')
+    a, b = spans.get(key, (0, 1))
+    u = min(max(0, t - a), b - a)      # the screen freezes while the members talk
+    SC[key](d, u, b - a)
+    z = 1 + .07*ease(u/max(1, b - a)) if key != 'blank' else 1
+    nw, nh = int(960*z), int(1200*z)
+    im = im.resize((nw, nh), Image.BILINEAR).crop(((nw-960)//2, (nh-1200)//2, (nw-960)//2+960, (nh-1200)//2+1200))
+    ImageDraw.Draw(im).rectangle([0, 0, 959, 1199], outline=(255, 207, 58), width=14)
+    return im
+
+def popout(fr, key, u, t):
+    d = ImageDraw.Draw(fr, 'RGBA')
+    if key in ('books', 'steps'):
+        for i in range(34):
+            x = (i*173 + t*120) % 1100; y = 1500 - (t*60 + i*97) % 1250
+            d.ellipse([x-4, y-4, x+4, y+4], fill=(240,200,130,150))
+    if key == 'ask':
+        for i in range(22):
+            p = (t*.22 + i/22) % 1
+            sparkle(d, (i*263) % 1080, 1500 - 1400*p, 18*(1-p)+4, (255,225,120))
+    if key == 'warn':
+        for i in range(26):
+            p = (t*.2 + i/26) % 1
+            sparkle(d, (i*263) % 1080, 1500 - 1400*p, 16*(1-p)+4, (255,225,120))
+
+def pause_icon(d):
+    d.ellipse([130, 450, 230, 550], fill=(0,0,0,190), outline=(255,255,255), width=5)
+    for x in (158, 190): d.rounded_rectangle([x, 475, x+14, 525], 6, fill=(255,255,255))
+
+# surprised members around the board (the hook)
+def gasp(fr, c, t):
+    u = t - c['a'] + .75
+    
+    if u < .75: return fr
+    for k, (who, x) in enumerate(trio(c['sp'])):
+        p = ease((u - .75 - .15*k)/.3)
+        if p <= 0: continue
+        m = mouth_at(c, t) if who == c['sp'] else 3
+        s = int(270*(.4 + .6*p))
+        av = head_crop('c%d_%d' % (who, m), t).resize((s, s), Image.LANCZOS)
+        cx, cy = x + 135, 195 + int(6*math.sin(t*8+k))
+        fr.paste(av, (cx - s//2, cy - s//2), CIRC.resize((s, s)))
+        d = ImageDraw.Draw(fr, 'RGBA')
+        d.ellipse([cx-s//2, cy-s//2, cx+s//2, cy+s//2], outline=(255, 90, 60) if who != c['sp'] else (255, 207, 58), width=8)
+        T(d, (cx + 118, cy - 105), '!', 90, (255, 207, 58), stroke_width=4, stroke_fill=(0,0,0))
+    pill(ImageDraw.Draw(fr, 'RGBA'), 540, 380, NAMES[c['sp']], 42)
+    return fr

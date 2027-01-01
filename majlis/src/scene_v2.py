@@ -1,0 +1,210 @@
+import math,subprocess,sys
+from PIL import Image,ImageDraw,ImageFont
+MATS=[];IDX={}
+def mat(name,col,spec=0.04,gloss=20,tex=0):
+    IDX[name]=len(MATS); MATS.append((col,spec,gloss,tex))
+mat('floor',(0.16,0.075,0.028),0.08,40,1); mat('wall',(0.035,0.11,0.12),0.0,10,2); mat('side',(0.30,0.17,0.085),0,10)
+mat('skin',(1.0,0.56,0.025),0.45,45,3)
+C=dict(black=(0.012,0.012,0.016),white=(0.80,0.78,0.72),red=(0.45,0.018,0.012),brown=(0.13,0.055,0.018),green=(0.018,0.17,0.075),
+ blue=(0.022,0.09,0.36),maroon=(0.17,0.01,0.035),gold=(0.75,0.43,0.05),dgray=(0.06,0.065,0.08),teal=(0.012,0.12,0.15),
+ cush=(0.46,0.21,0.035),sofa=(0.19,0.018,0.028),wood=(0.11,0.042,0.014),leaf=(0.03,0.17,0.035),pot=(0.42,0.13,0.05),beard=(0.62,0.6,0.57),cream=(0.62,0.48,0.3))
+for k,v in C.items(): mat(k,v,0.6 if k=='gold' else 0.05,50 if k=='gold' else 16)
+mat('glow',(1.0,0.72,0.34),0,10,4)
+M=IDX.__getitem__
+groups=[];who=[]
+def G(): groups.append([])
+def P(t,a,b=(0,0,0),r=0,r2=0,yaw=0,m='white',k=0.0,w=-1): groups[-1].append((t,*a,*b,r,r2,yaw,M(m),k,w))
+def frame(o,yaw):
+    f=(math.sin(yaw),0,math.cos(yaw)); r=(math.cos(yaw),0,-math.sin(yaw))
+    return lambda x,y,z:(o[0]+r[0]*x+f[0]*z, o[1]+y, o[2]+r[2]*x+f[2]*z), f, r
+
+def vn(v):
+    l=math.sqrt(sum(x*x for x in v)); return tuple(x/l for x in v)
+GEST=dict(rest=((.22,.28,.34,.42),.2),open=((0,0,0,0),0),point=((0,1,1,1),.9),two=((0,0,1,1),.9),three=((0,0,0,1),.9),
+          four=((0,0,0,0),1),fist=((1,1,1,1),.8),thumb=((1,1,1,1),-1),ok=((.62,0,.05,.1),.55),hold=((.55,.6,.65,.7),.4))
+def hand(T,i,pos,c,b,t,g='rest',S=1.3):
+    """cartoon hand with four fingers and a thumb; c = finger direction, b = back of hand, t = thumb side"""
+    c,b,t=vn(c),vn(b),vn(t); curls,th=GEST[g]
+    at=lambda x,y,z:T(*(pos[k]+S*(t[k]*x+b[k]*y+c[k]*z) for k in range(3)))
+    cap=lambda p,q,r1,r2,k=0.008:P(1,at(*p),at(*q),r1*S,r2*S,m='skin',k=k,w=i)
+    cap((0.022,0,-0.025),(0.022,0,0.028),0.031,0.031,0.012); cap((-0.022,0,-0.025),(-0.022,0,0.028),0.031,0.031,0.02)
+    cap((0,0,-0.055),(0,0,0.01),0.036,0.038,0.02)
+    for n,x in enumerate((0.045,0.015,-0.015,-0.045)):
+        q=curls[n]; L=(0.046,0.05,0.047,0.038)[n]; spread=x*(0.55 if g=='open' else 0.18)
+        a1=math.radians(q*80); a2=math.radians(q*175)
+        k0=(x,0,0.038); k1=(x+spread*.5,-math.sin(a1)*L,0.038+math.cos(a1)*L)
+        k2=(k1[0]+spread*.5,k1[1]-math.sin(a2)*L*.85,k1[2]+math.cos(a2)*L*.85)
+        cap(k0,k1,0.0165,0.0155,0.004); cap(k1,k2,0.0155,0.0145,0.004)
+    b0=(0.040,-0.004,-0.022)
+    if th<0: k1=(0.084,0.004,-0.014); k2=(0.136,0.006,-0.008)
+    else:
+        k1=(0.078-th*0.012,-0.008-th*0.022,0.006+th*0.012); k2=(k1[0]+0.022-th*0.06,k1[1]-th*0.016,k1[2]+0.034-th*0.008)
+    cap(b0,k1,0.023,0.019,0.012); cap(k1,k2,0.019,0.0165,0.005)
+def person(c,hip,yaw,mouth=0,eyes=0,stand=False,gest=None):
+    T,f,r=frame(hip,yaw); G(); i=len(who)
+    w=c.get('w',1.0); h=c.get('h',1.0); hr=c.get('hr',0.37)
+    body=c.get('body','skin'); legs=c.get('legs','skin'); sleeve=c.get('sleeve',body)
+    ell=lambda p,rad,m,k=0.0:P(0,T(*p),rad,m=m,k=k,w=i)
+    cap=lambda a,b,r1,r2,m,k=0.0:P(1,T(*a),T(*b),r1,r2,m=m,k=k,w=i)
+    chest=0.46*h
+    cap((0,0.03,-0.02),(0,chest*0.78,-0.03),0.215*w,0.165*(0.5+w/2),body)
+    if w>1.15: ell((0,0.17*h,0.04),(0.24*w,0.21,0.22*w),body,0.09)
+    cap((0,chest*0.8,-0.02),(0,chest+0.12,0),0.085,0.08,'skin')
+    lw=0.092*(0.45+0.55*w); foot_y=-hip[1]+0.07
+    for sd in (-1,1):
+        kx=sd*(0.12 if stand else 0.155)*w
+        knee=(kx,-0.35,0.01) if stand else (kx,0.0,0.43*h)
+        ankle=(kx*1.04,foot_y+0.07,0.0) if stand else (kx,foot_y+0.06,0.49*h)
+        cap((sd*0.11*w,0.0,0.0),knee,lw*1.15,lw,legs,0.03); cap(knee,ankle,lw,lw*0.85,legs,0.03)
+        ell((kx*1.08,foot_y,0.06 if stand else 0.56*h),(0.105,0.07,0.15),c.get('shoe','skin'))
+    if c.get('thobe') and stand:
+        cap((0,0.04,-0.01),(0,foot_y+0.30,0.0),0.215*w,0.215*w,c['thobe'],0.06)
+    elif c.get('thobe'):
+        t=c['thobe']
+        cap((0,0.0,0.06),(0,0.01,0.41*h),0.175*w,0.14*w,t,0.07)
+        cap((0,-0.02,0.43*h),(0,foot_y+0.17,0.50*h),0.14*w,0.13*w,t,0.07)
+    hy_=(0.215*w if c.get('thobe') else 0.135*(0.6+0.4*w))
+    for sd in (-1,1):
+        sh=(sd*0.185*(0.4+0.6*w),chest*0.82,-0.02)
+        g='rest'; cdir=(-sd*0.15,-0.12,1); bdir=(0,1,0.1); tdir=(-sd,0,0.15)
+        if stand:
+            el=(sd*(0.215*w+0.115),0.19,0.0); hp=(sd*(0.215*w+0.15),-0.01,0.03)
+            cdir=(0,-1,0.12); bdir=(sd,0,0); tdir=(0,0,1)
+        else:
+            hp=(sd*0.11,hy_,0.27); el=(sd*0.30*w,max(0.19,(sh[1]+hp[1])/2-0.07),0.05)
+        key='R' if sd>0 else 'L'
+        custom=(gest or {}).get(key) or (c.get('pose') or {}).get(key)
+        if custom:
+            g=custom
+            if g!='rest':  # hand raised in front of the shoulder
+                hp=(sd*(0.215*w+0.17),0.46*h,0.27); el=(sd*(0.215*w+0.14),0.17,0.08)
+                if g=='thumb': cdir=(-sd,0,0.25); bdir=(0,0.05,1); tdir=(0,1,0)
+                else: cdir=(0,1,0.12); bdir=(0,0.1,-1); tdir=(-sd,0,0)
+        cap(sh,el,0.078*(0.6+0.4*w),0.066,sleeve,0.035); cap(el,hp,0.062,0.042,sleeve,0.02)
+        L=math.sqrt(sum(x*x for x in vn(cdir)))
+        hand(T,i,tuple(hp[k]+vn(cdir)[k]*0.055 for k in range(3)),cdir,bdir,tdir,g)
+    if c.get('vest'):
+        for s in (-1,1): cap((s*0.11*w,0.06,0.155*w),(s*0.10*w,chest*0.8,0.09*w),0.075*w,0.06,c['vest'],0.02)
+    if c.get('bisht'):
+        b=c['bisht']
+        for s in (-1,1):
+            cap((s*0.185*w,chest*0.86,-0.02),(s*0.25*w,-0.36 if stand else 0.02,0.02),0.085,0.12,b,0.05)
+            cap((s*0.155*w,chest*0.82,0.07),(s*0.13*w,0.05,0.19*w),0.03,0.035,'gold')
+        cap((0,chest*0.75,-0.11),(0,-0.38 if stand else 0.0,-0.12),0.18*w,0.23*w,b,0.06)
+    if c.get('buttons'):
+        for j in range(3): ell((0,0.12+j*0.09,0.215*w-j*0.012+(0.03 if w>1.15 else 0)),(0.017,0.017,0.017),c['buttons'])
+    if c.get('collar'): P(3,T(0,chest*0.9,-0.015),(0,1,0),0.095,0.028,m=c['collar'],w=i)
+    hy=chest+0.10+hr*0.92
+    head=T(0,hy,0.01)
+    ell((0,hy,0.01),(hr,hr*0.98,hr*0.96),'skin')
+    H=lambda x,y,z:(x*hr,hy+y*hr,0.01+z*hr)
+    hat=c.get('hat'); col=c.get('hatcol','white')
+    if hat=='taqiyah': ell(H(0,0.66,-0.06),(0.83*hr,0.47*hr,0.83*hr),col); P(3,T(*H(0,0.62,-0.06)),(0,1,0),0.77*hr,0.028*hr/0.37,m=c.get('band','gold'),w=i)
+    if hat=='cap':
+        ell(H(0,0.62,-0.04),(0.95*hr,0.52*hr,0.95*hr),col); ell(H(0,0.60,0.88),(0.55*hr,0.075*hr,0.45*hr),col); ell(H(0,1.14,-0.04),(0.09*hr,0.06*hr,0.09*hr),'white')
+    if hat=='ghutra':
+        ell(H(0,0.17,-0.30),(1.14*hr,1.04*hr,1.0*hr),col)
+        for s in (-1,1):
+            cap(H(s*0.92,0.2,-0.2),H(s*1.02,-0.95,0.05),0.27*hr,0.20*hr,col,0.05)
+        cap(H(0,0.0,-0.85),H(0,-1.15,-0.65),0.55*hr,0.6*hr,col,0.08)
+        for yy,rr in ((0.73,0.80),(0.86,0.69)): P(3,T(*H(0,yy,-0.14)),(0,1,0),rr*hr,0.062*hr,m=c.get('agal','black'),w=i)
+    if c.get('beard'):
+        ell(H(0,-0.80,0.52),(0.55*hr,0.30*hr,0.36*hr),'beard',0.04); ell(H(0,-0.98,0.55),(0.3*hr,0.28*hr,0.24*hr),'beard',0.06)
+    if c.get('glasses'):
+        for s in (-1,1):
+            P(3,T(*H(s*0.34,0.07,1.01)),f,0.205*hr,0.022*hr,m=c['glasses'],w=i)
+            cap(H(s*0.545,0.09,0.99),H(s*0.97,0.12,0.25),0.016,0.016,c['glasses'])
+        cap(H(-0.135,0.11,1.02),H(0.135,0.11,1.02),0.011,0.011,c['glasses'])
+    who.append((*head,hr,yaw,mouth,eyes,c.get('blush',0.55)))
+
+CAST=[
+ dict(name='المقدِّم'),
+ dict(name='أبو ثابت',w=1.40,thobe='black',body='black',legs='black',shoe='dgray',hat='taqiyah',hatcol='white',buttons='gold',collar='black'),
+ dict(name='سالم',w=0.78,h=1.14,hr=0.34,thobe='white',body='white',legs='white',shoe='brown',hat='ghutra',hatcol='red',buttons='white',collar='white'),
+ dict(name='الشيخ حكيم',w=1.08,thobe='white',body='white',legs='white',shoe='brown',bisht='brown',sleeve='brown',hat='ghutra',hatcol='white',beard=True,glasses='gold',blush=0.4),
+ dict(name='بدر',w=1.28,h=0.96,hr=0.39,body='green',sleeve='white',legs='dgray',shoe='black',glasses='black',hat='taqiyah',hatcol='green',collar='white'),
+ dict(name='مازن',w=0.82,h=0.84,hr=0.355,body='blue',legs='dgray',shoe='white',hat='cap',hatcol='red',collar='blue',blush=0.75),
+ dict(name='نايف',w=1.02,h=1.05,thobe='maroon',body='maroon',legs='maroon',shoe='black',hat='taqiyah',hatcol='black',buttons='gold',collar='maroon'),
+]
+
+def sofa(o,yaw,half,cushions):
+    T,f,r=frame(o,yaw); G()
+    box=lambda p,b,rad,m:P(2,T(*p),b,rad,yaw=yaw,m=m)
+    box((0,0.29,0),(half,0.19,0.50),0.08,'sofa'); box((0,0.80,-0.55),(half,0.50,0.16),0.14,'sofa')
+    for s in (-1,1):
+        box((s*(half+0.12),0.47,-0.06),(0.15,0.34,0.62),0.11,'sofa'); box((s*(half+0.12),0.83,-0.06),(0.17,0.035,0.62),0.03,'gold')
+        for z in (-0.5,0.4): P(4,T(s*(half-0.05),0.07,z),r=0.05,r2=0.07,m='wood')
+    box((0,0.135,0.49),(half,0.025,0.025),0.015,'gold')
+    for x,col in cushions: box((x,0.73,-0.34),(0.24,0.23,0.085),0.08,col)
+
+def furniture():
+    hx=(0,0,-2.45)
+    sofa(hx,0,0.72,[(-0.42,'cush'),(0.42,'cush')])
+    sofa((-2.35,0,-0.55),1.12,1.55,[(-1.2,'teal'),(-0.4,'cush'),(0.4,'teal'),(1.2,'cush')])
+    sofa((2.35,0,-0.55),-1.12,1.55,[(-1.2,'cush'),(-0.4,'teal'),(0.4,'cush'),(1.2,'teal')])
+    G()  # coffee table
+    P(4,(0,0.40,-0.55),r=0.60,r2=0.035,m='wood'); P(3,(0,0.40,-0.55),(0,1,0),0.60,0.024,m='gold'); P(4,(0,0.2,-0.55),r=0.10,r2=0.2,m='wood'); P(4,(0,0.03,-0.55),r=0.34,r2=0.03,m='wood')
+    G()  # dallah, cups, dates
+    bx,by,bz=-0.17,0.435,-0.62
+    P(4,(bx,by+0.015,bz),r=0.085,r2=0.015,m='gold'); P(0,(bx,by+0.11,bz),(0.12,0.095,0.12),m='gold'); P(1,(bx,by+0.17,bz),(bx,by+0.28,bz),0.052,0.07,m='gold',k=0.03)
+    P(1,(bx,by+0.30,bz),(bx,by+0.40,bz),0.06,0.012,m='gold'); P(0,(bx,by+0.41,bz),(0.02,0.024,0.02),m='gold')
+    P(1,(bx+0.08,by+0.12,bz),(bx+0.25,by+0.30,bz+0.02),0.03,0.012,m='gold',k=0.02); P(3,(bx-0.12,by+0.18,bz),(0,0,1),0.085,0.015,m='gold')
+    for cx,cz in ((0.12,-0.36),(0.27,-0.45),(0.05,-0.22),(-0.3,-0.3)):
+        P(4,(cx,by+0.035,cz),r=0.038,r2=0.037,m='white'); P(3,(cx,by+0.07,cz),(0,1,0),0.035,0.005,m='gold')
+    P(4,(0.23,by+0.025,-0.72),r=0.15,r2=0.028,m='white')
+    for j in range(9): a=j*2.4; rr=0.03+0.075*(j/9); P(0,(0.23+rr*math.cos(a),by+0.07+(0.03 if j<3 else 0),-0.72+rr*math.sin(a)),(0.042,0.027,0.03),m='brown')
+    for s in (-1,1):  # floor lamps
+        G(); x=s*2.0; z=-3.15
+        P(4,(x,0.02,z),r=0.2,r2=0.03,m='gold'); P(1,(x,0,z),(x,1.55,z),0.022,0.022,m='gold'); P(4,(x,1.66,z),r=0.19,r2=0.17,m='glow')
+        P(3,(x,1.83,z),(0,1,0),0.19,0.018,m='gold'); P(3,(x,1.49,z),(0,1,0),0.19,0.018,m='gold')
+        G(); x=s*3.75; z=-2.7  # plants
+        P(1,(x,0.08,z),(x,0.45,z),0.17,0.25,m='pot'); P(3,(x,0.6,z),(0,1,0),0.21,0.03,m='pot')
+        for j in range(16):
+            a=j*2.39; h_=0.8+0.55*((j*7)%10)/10; d=0.16+0.28*((j*3)%7)/7
+            P(1,(x,0.55,z),(x+d*math.cos(a),h_+0.1,z+d*math.sin(a)),0.012,0.008,m='leaf'); P(0,(x+d*math.cos(a),h_+0.12,z+d*math.sin(a)),(0.13,0.055,0.09),m='leaf')
+    G()  # hanging lantern and frame
+    P(1,(0,3.6,-2.2),(0,2.98,-2.2),0.008,0.008,m='gold'); P(0,(0,2.82,-2.2),(0.14,0.17,0.14),m='glow')
+    P(3,(0,2.98,-2.2),(0,1,0),0.09,0.022,m='gold'); P(3,(0,2.68,-2.2),(0,1,0),0.09,0.022,m='gold'); P(3,(0,2.82,-2.2),(0,1,0),0.145,0.012,m='gold')
+    G()  # shelf with books
+    for s in (-1,1):
+        x=s*4.35
+        for y in (1.55,2.25): P(2,(x,y,-1.6),(0.2,0.03,0.9),0.01,m='wood')
+        cols=['red','teal','cream','green','blue','maroon']
+        for j in range(14):
+            z=-2.35+j*0.1; hh=0.17+0.07*((j*5)%4)/4; P(2,(x,1.58+hh,z),(0.14,hh,0.038),0.008,m=cols[(j+(s>0)*2)%6])
+
+def build(mouths=(0,)*7):
+    groups.clear(); who.clear(); furniture()
+    seats=[((0,0.64,-2.42),0)]
+    for side,yaw,offs in ((-1,1.12,(-1.05,0.02,1.08)),(1,-1.12,(1.05,-0.02,-1.08))):
+        T,f,r=frame((side*2.35,0,-0.55),yaw)
+        for o in offs: seats.append((T(o,0.64,-0.06),yaw))
+    # order: left sofa back->front, then right sofa back->front
+    for i,(c,(hip,yaw)) in enumerate(zip(CAST,seats)):
+        cc=dict(c)
+        if i==0: cc['pose']={'R':'point'}
+        person(cc,hip,yaw,mouths[i])
+    return seats
+
+def solo(idx,mouth=0,eyes=0,stand=True,gest=None):
+    groups.clear(); who.clear()
+    person(CAST[idx],(0,0.75,0),0,mouth,eyes,stand,gest)
+    if not stand: G(); P(4,(0,0.55,0),r=0.34,r2=0.05,m='wood'); P(4,(0,0.27,0),r=0.06,r2=0.27,m='gold'); P(4,(0,0.02,0),r=0.26,r2=0.02,m='gold')
+def render(name,cam,ta,fov,W,H,mouths=(1,0,0,0,0,0,0),studio=False,keep=False):
+    seats=None if keep else build(mouths)
+    L=['cam %f %f %f %f %f %f %f %d %d'%(*cam,*ta,fov,W,H)]
+    L+=['mat %f %f %f %f %f %d'%(*c,s,g,t) for c,s,g,t in MATS]
+    L+=['who %f %f %f %f %f %d %d %f'%w for w in who]
+    if studio: L.append('studio %d'%M('dgray')); L.append('lamp -1.8 2.2 -1.2 0.5 0.6 1.0 1.4')
+    else:
+        for s in (-1,1): L.append('lamp %f 1.75 -2.85 1.0 0.55 0.2 0.85'%(s*2.0))
+        L.append('lamp 0 2.7 -1.9 1.0 0.66 0.3 0.9')
+    for g in groups:
+        L.append('g')
+        L+=['p %d %f %f %f %f %f %f %f %f %f %d %f %d'%p for p in g]
+    open(name+'.txt','w').write('\n'.join(L))
+    subprocess.run(['./r',name+'.txt',name+'.ppm'],check=True)
+    Image.open(name+'.ppm').save(name+'.png')
+    return seats
+if __name__=='__main__':
+    pass
